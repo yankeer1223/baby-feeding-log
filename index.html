@@ -125,6 +125,11 @@
       flex: 0 0 auto;
     }
 
+    .topbar.is-home {
+      min-height: 57px;
+      padding: 6px 18px 0;
+    }
+
     .topbar-left {
       grid-column: 1;
       justify-self: start;
@@ -3003,6 +3008,7 @@
     /* 首页：日期、汇总、时间线与快捷栏 */
     #homeView .scroll {
       padding-bottom: 112px;
+      padding-top: 0;
     }
 
     .date-switcher {
@@ -3010,7 +3016,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 2px 0 12px;
+      margin: 0 0 9px;
     }
 
     .date-switcher > button {
@@ -3103,39 +3109,30 @@
       background: #d6a04c;
     }
 
-    .timeline-heading {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin: 18px 4px 6px;
-    }
-
-    .timeline-heading h2 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 740;
-    }
-
-    .timeline-heading span {
-      color: var(--muted);
-      font-size: 10.5px;
+    .timeline-divider {
+      height: 1px;
+      margin: 13px 4px 10px;
+      background: rgba(112, 82, 97, 0.12);
     }
 
     .day-timeline {
       position: relative;
       min-height: 70px;
-      padding: 6px 12px 8px;
+      padding: 10px 12px;
       border-radius: 24px;
       background: rgba(255, 255, 255, 0.74);
       box-shadow: 0 7px 24px rgba(107, 65, 84, 0.045);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .day-timeline::before {
       content: "";
       position: absolute;
       left: 78px;
-      top: 24px;
-      bottom: 24px;
+      top: 30px;
+      bottom: 30px;
       width: 1px;
       background: rgba(138, 108, 124, 0.16);
       pointer-events: none;
@@ -3143,7 +3140,8 @@
 
     .day-timeline .record-row {
       position: relative;
-      padding: 11px 0;
+      min-height: 74px;
+      padding: 0;
       border-radius: 0;
       background: transparent;
       gap: 7px;
@@ -4433,10 +4431,7 @@
           </div>
         </section>
 
-        <div class="timeline-heading">
-          <h2 id="homeTimelineTitle">今天</h2>
-          <span id="homeTimelineCount">共 0 条</span>
-        </div>
+        <div class="timeline-divider" aria-hidden="true"></div>
         <div class="day-timeline" id="homeTimeline"></div>
       </div>
 
@@ -5388,18 +5383,6 @@
       </div>
     </section>
 
-    <section class="view success-view" id="successView" hidden>
-      <div class="success-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M5 12.5l4.2 4.2L19 7"></path>
-        </svg>
-      </div>
-      <h2>这次喂养已保存</h2>
-      <p id="successMessage">记录已放进今天的喂养日志。</p>
-      <div class="success-summary" id="successSummary"></div>
-      <button class="primary-button" id="successDoneButton" type="button">完成</button>
-    </section>
-
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
 
@@ -5540,7 +5523,6 @@
         editRecordView: $("#editRecordView"),
         todayView: $("#todayView"),
         profileView: $("#profileView"),
-        successView: $("#successView"),
         profileEntryButton: $("#profileEntryButton"),
         homePrevDateButton: $("#homePrevDateButton"),
         homeNextDateButton: $("#homeNextDateButton"),
@@ -5550,8 +5532,6 @@
         homeBottleSummary: $("#homeBottleSummary"),
         homeFormulaSummary: $("#homeFormulaSummary"),
         homeDiaperSummary: $("#homeDiaperSummary"),
-        homeTimelineTitle: $("#homeTimelineTitle"),
-        homeTimelineCount: $("#homeTimelineCount"),
         homeTimeline: $("#homeTimeline"),
         homeActionButtons: $$("[data-home-action]"),
         bottlePageHeading: $("#bottlePageHeading"),
@@ -5724,9 +5704,6 @@
         profileFeeds: $("#profileFeeds"),
         profileAgeHint: $("#profileAgeHint"),
         saveProfileButton: $("#saveProfileButton"),
-        successMessage: $("#successMessage"),
-        successSummary: $("#successSummary"),
-        successDoneButton: $("#successDoneButton"),
         toast: $("#toast")
       };
 
@@ -6092,7 +6069,6 @@
         elements.homeDateInput.max = todayKey;
         elements.homeDateLabel.textContent = dateLabel;
         elements.homeNextDateButton.disabled = state.selectedDate >= todayKey;
-        elements.homeTimelineTitle.textContent = state.selectedDate === todayKey ? "今天" : dateLabel;
 
         let directText = `母乳亲喂 ${summary.direct.length}次`;
         if (summary.direct.length) {
@@ -6111,7 +6087,6 @@
           `换尿布 ${summary.diaperCount}次` +
           (summary.diaperCount > 0 ? `（尿尿 ${summary.peeCount} · 便便 ${summary.poopCount}）` : "");
 
-        elements.homeTimelineCount.textContent = `共 ${records.length} 条`;
         elements.homeTimeline.replaceChildren();
         if (!records.length) {
           const empty = document.createElement("div");
@@ -8169,6 +8144,7 @@
       function showView(view) {
         hideToast();
         state.view = view;
+        elements.topbar.classList.toggle("is-home", view === "home");
         elements.homeView.hidden = view !== "home";
         elements.timerView.hidden = view !== "timer";
         elements.summaryView.hidden = view !== "summary";
@@ -8180,9 +8156,7 @@
         elements.editRecordView.hidden = view !== "edit-record";
         elements.todayView.hidden = view !== "today";
         elements.profileView.hidden = view !== "profile";
-        elements.successView.hidden = view !== "success";
-        elements.topbar.hidden = view === "success";
-        elements.backButton.hidden = view === "home" || view === "success";
+        elements.backButton.hidden = view === "home";
         elements.profileEntryButton.hidden = view !== "home";
         elements.topbarActions.hidden = view !== "home";
         elements.lastFeedText.hidden = view === "home";
@@ -8238,8 +8212,7 @@
           analysis: elements.analysisView,
           "edit-record": elements.editRecordView,
           today: elements.todayView,
-          profile: elements.profileView,
-          success: elements.successView
+          profile: elements.profileView
         };
         const activeView = viewMap[view] || elements.homeView;
         const scroll = $(".scroll", activeView);
@@ -8276,11 +8249,6 @@
           : sums.bySide.left > 0
             ? "左侧"
             : "右侧";
-        const postFeedText = state.postFeedCue ? ` · 喂后${CUE_LABELS[state.postFeedCue]}` : "";
-        const topUpLine = state.topUp && state.topUp.saveText
-          ? `<br>本餐补配方奶参考：${state.topUp.saveText}`
-          : "";
-
         if (!state.summary.saved) {
           const formulaTopUpMl = state.topUp && Number.isFinite(state.topUp.actualConsumed)
             ? state.topUp.actualConsumed
@@ -8309,24 +8277,18 @@
           state.summary.saved = true;
         }
 
-        elements.successSummary.innerHTML =
-          `<strong>共 ${formatTime(sums.total)}</strong> · 有效吃奶 ${formatTime(sums.effective)}<br>` +
-          `${sideText}${postFeedText}${topUpLine}`;
-        elements.successMessage.textContent = state.topUp && Number.isFinite(state.topUp.actualConsumed)
+        const saveMessage = state.topUp && Number.isFinite(state.topUp.actualConsumed)
           ? "实际补喂已记入历史，下一次相似亲喂会自动参考。"
           : state.topUp && state.topUp.kind === "value"
             ? "补奶参考已随本次记录保存。实际喂了多少，以宝宝状态和当次选择为准。"
             : "记录已放进今天的喂养日志。";
         currentLastFeedText = `上次：${sideText} · 刚刚`;
-        showView("success");
-      }
-
-      function finishSuccess() {
         resetSession();
         state.mode = "timer";
         setMode("timer");
         renderHome();
         showView("home");
+        showToast(saveMessage);
       }
 
       function resetSession() {
@@ -8400,7 +8362,6 @@
       elements.saveButton.addEventListener("click", saveSummary);
       elements.openCalculatorButton.addEventListener("click", openCalculator);
       elements.calculatorSaveButton.addEventListener("click", saveCalculatorRecord);
-      elements.successDoneButton.addEventListener("click", finishSuccess);
       elements.homeActionButtons.forEach((button) => {
         button.addEventListener("click", () => {
           const action = button.dataset.homeAction;
