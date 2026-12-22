@@ -125,9 +125,12 @@
       flex: 0 0 auto;
     }
 
-    #backButton {
+    .topbar-left {
       grid-column: 1;
       justify-self: start;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .icon-button {
@@ -4076,11 +4079,20 @@
 <body>
   <main class="phone" id="app">
     <header class="topbar" id="topbar">
-      <button class="icon-button" id="backButton" type="button" aria-label="返回">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M15 18l-6-6 6-6"></path>
-        </svg>
-      </button>
+      <div class="topbar-left" id="topbarLeft">
+        <button class="icon-button" id="backButton" type="button" aria-label="返回">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+        <button class="profile-entry" id="profileEntryButton" type="button" aria-label="打开我的页面">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.4"></circle>
+            <path d="M5.5 19.2c.8-3.2 3.2-5 6.5-5s5.7 1.8 6.5 5"></path>
+          </svg>
+          我的
+        </button>
+      </div>
       <div class="topbar-copy">
         <h1 id="pageTitle">母乳喂养</h1>
         <p id="lastFeedText">上次：右侧 · 2小时48分前</p>
@@ -4091,13 +4103,6 @@
             <path d="M5 19V9M12 19V5M19 19v-7"></path>
           </svg>
           <span>分析</span>
-        </button>
-        <button class="profile-entry" id="profileEntryButton" type="button" aria-label="打开我的页面">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="8" r="3.4"></circle>
-            <path d="M5.5 19.2c.8-3.2 3.2-5 6.5-5s5.7 1.8 6.5 5"></path>
-          </svg>
-          我的
         </button>
       </div>
     </header>
@@ -7671,7 +7676,8 @@
         elements.profileView.hidden = view !== "profile";
         elements.successView.hidden = view !== "success";
         elements.topbar.hidden = view === "success";
-        elements.backButton.style.visibility = view === "home" || view === "success" ? "hidden" : "visible";
+        elements.backButton.hidden = view === "home" || view === "success";
+        elements.profileEntryButton.hidden = view !== "home";
         elements.topbarActions.hidden = view !== "home";
         elements.lastFeedText.hidden = view === "home";
 
