@@ -3552,9 +3552,20 @@
     .feeding-matrix {
       margin-top: 13px;
       display: grid;
-      grid-template-columns: 42px repeat(7, minmax(0, 1fr));
-      gap: 4px;
+      grid-template-columns: 34px 46px repeat(7, minmax(0, 1fr));
+      gap: 2px;
       align-items: stretch;
+    }
+
+    .matrix-summary-header {
+      padding: 3px 2px;
+      border-radius: 8px;
+      color: var(--rose-deep);
+      background: #fff0f5;
+      font-size: 8px;
+      font-weight: 720;
+      line-height: 1.25;
+      text-align: center;
     }
 
     .matrix-day {
@@ -3571,11 +3582,11 @@
     }
 
     .matrix-time {
-      min-height: 36px;
+      min-height: 24px;
       display: flex;
       align-items: center;
       color: var(--muted);
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 620;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
@@ -3583,6 +3594,80 @@
 
     .matrix-time.is-night {
       color: #776bb2;
+    }
+
+    .matrix-summary-cell,
+    .matrix-detail-cell {
+      position: relative;
+      min-height: 24px;
+      border-radius: 7px;
+    }
+
+    .matrix-summary-cell {
+      border: 1px solid rgba(205, 83, 125, 0.12);
+      color: var(--ink-soft);
+      background: #fff7fa;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 760;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .matrix-summary-cell.heat-1 {
+      color: #954763;
+      background: #ffe3ed;
+    }
+
+    .matrix-summary-cell.heat-2 {
+      color: #783a54;
+      background: #f8b8ce;
+    }
+
+    .matrix-summary-cell.heat-3 {
+      color: #6c2d48;
+      background: #ef8bb0;
+    }
+
+    .matrix-summary-cell.heat-4 {
+      color: #fff;
+      background: #df4e7c;
+    }
+
+    .matrix-summary-cell.is-peak {
+      box-shadow: inset 0 0 0 2px rgba(180, 44, 91, 0.5), 0 3px 9px rgba(210, 67, 113, 0.14);
+    }
+
+    .matrix-detail-cell {
+      border: 1px solid rgba(120, 86, 103, 0.05);
+      background: #fff9fb;
+      overflow: hidden;
+    }
+
+    .matrix-detail-cell.is-night {
+      background: #f3f1fb;
+    }
+
+    .feed-dot {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border: 1.5px solid #fff;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 3px rgba(71, 45, 59, 0.17);
+    }
+
+    .feed-dot.breast-direct {
+      background: var(--effective);
+    }
+
+    .feed-dot.breast-bottle {
+      background: #e7a13e;
+    }
+
+    .feed-dot.formula {
+      background: #8473c9;
     }
 
     .matrix-cell {
@@ -3661,14 +3746,14 @@
     }
 
     .matrix-total {
-      min-height: 30px;
-      border-radius: 9px;
+      min-height: 25px;
+      border-radius: 7px;
       color: var(--ink-soft);
       background: #fff;
       border: 1px solid rgba(120, 86, 103, 0.07);
       display: grid;
       place-items: center;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 720;
       font-variant-numeric: tabular-nums;
     }
@@ -4759,7 +4844,7 @@
           <div class="analysis-card-head">
             <div>
               <h3>最近7天的喂养时段规律</h3>
-              <p>每天一列、每3小时一行；格子颜色越深，表示这个时段吃得越频繁</p>
+              <p>左侧是7天汇总热度，右侧是分日明细；纵轴按1小时展开，圆点位置保留具体分钟</p>
             </div>
             <span class="analysis-tag" id="analysisRhythmTag">最近7天</span>
           </div>
@@ -5878,35 +5963,37 @@
         elements.analysisRhythmTag.textContent = "最近7天";
         const dateKeys = getLastDateKeys(7);
         const todayKey = localDateKey(Date.now());
-        const rowStarts = [0, 3, 6, 9, 12, 15, 18, 21];
-        const matrix = rowStarts.map((startHour) =>
-          dateKeys.map((dateKey) => {
-            const binRecords = getFeedingRecords(getRecordsForDate(dateKey)).filter(
-              (record) => Math.floor(new Date(record.at).getHours() / 3) * 3 === startHour
-            );
-            const direct = binRecords.filter((record) => record.type === "breast-direct").length;
-            const bottle = binRecords.filter((record) => record.type === "breast-bottle").length;
-            const formula = binRecords.filter((record) => record.type === "formula").length;
-            return { direct, bottle, formula, total: binRecords.length };
-          })
+        const dayFeeds = new Map(dateKeys.map((dateKey) => [dateKey, getFeedingRecords(getRecordsForDate(dateKey))]));
+        const hourlyTotals = Array.from({ length: 24 }, (_, hour) =>
+          dateKeys.reduce(
+            (sum, dateKey) => sum + dayFeeds.get(dateKey).filter((record) => new Date(record.at).getHours() === hour).length,
+            0
+          )
         );
-        const rowStats = rowStarts.map((startHour, rowIndex) => ({
-          startHour,
-          total: matrix[rowIndex].reduce((sum, cell) => sum + cell.total, 0),
-          activeDays: matrix[rowIndex].filter((cell) => cell.total > 0).length
+        const maxHourly = Math.max(...hourlyTotals, 0);
+        const rowStats = Array.from({ length: 24 }, (_, hour) => ({
+          hour,
+          total: hourlyTotals[hour],
+          activeDays: dateKeys.filter((dateKey) =>
+            dayFeeds.get(dateKey).some((record) => new Date(record.at).getHours() === hour)
+          ).length
         }));
         const recurringRows = rowStats
           .filter((row) => row.activeDays > 0)
           .sort((a, b) => b.activeDays - a.activeDays || b.total - a.total);
-        const highlightStarts = new Set(
-          (recurringRows.filter((row) => row.activeDays >= 2).slice(0, 2).length
-            ? recurringRows.filter((row) => row.activeDays >= 2).slice(0, 2)
+        const highlightHours = new Set(
+          (recurringRows.filter((row) => row.activeDays >= 2).slice(0, 3).length
+            ? recurringRows.filter((row) => row.activeDays >= 2).slice(0, 3)
             : recurringRows.slice(0, 1)
-          ).map((row) => row.startHour)
+          ).map((row) => row.hour)
         );
 
         const corner = document.createElement("div");
         container.appendChild(corner);
+        const summaryHeader = document.createElement("div");
+        summaryHeader.className = "matrix-summary-header";
+        summaryHeader.innerHTML = "7日<br>热度";
+        container.appendChild(summaryHeader);
         dateKeys.forEach((dateKey) => {
           const day = document.createElement("div");
           day.className = `matrix-day${dateKey === todayKey ? " is-today" : ""}`;
@@ -5915,49 +6002,57 @@
           container.appendChild(day);
         });
 
-        rowStarts.forEach((startHour, rowIndex) => {
+        for (let hour = 0; hour < 24; hour += 1) {
+          const isNightRow = hour < 6 || hour >= 22;
           const label = document.createElement("div");
-          const isNightRow = startHour < 6 || startHour >= 21;
           label.className = `matrix-time${isNightRow ? " is-night" : ""}`;
-          label.textContent = `${String(startHour).padStart(2, "0")}–${String(startHour + 3).padStart(2, "0")}`;
+          label.textContent = `${String(hour).padStart(2, "0")}:00`;
           container.appendChild(label);
 
-          matrix[rowIndex].forEach((cell, columnIndex) => {
-            const dateKey = dateKeys[columnIndex];
-            const node = document.createElement("div");
-            const level = Math.min(3, cell.total);
-            node.className = `matrix-cell level-${level}${isNightRow ? " is-night" : ""}` +
-              `${highlightStarts.has(startHour) && cell.total > 0 ? " is-peak" : ""}`;
-            node.title =
-              `${dateKey} ${String(startHour).padStart(2, "0")}:00–${String(startHour + 3).padStart(2, "0")}:00：` +
-              `共 ${cell.total} 次（亲喂 ${cell.direct}、瓶喂母乳 ${cell.bottle}、配方奶 ${cell.formula}）`;
-            const count = document.createElement("span");
-            count.className = "matrix-count";
-            count.textContent = cell.total > 0 ? String(cell.total) : "";
-            node.appendChild(count);
-            if (cell.total > 0) {
-              const types = document.createElement("div");
-              types.className = "matrix-types";
-              [["direct", cell.direct], ["bottle", cell.bottle], ["formula", cell.formula]].forEach(([kind, value]) => {
-                if (!value) return;
-                const part = document.createElement("i");
-                part.className = kind;
-                part.style.flexGrow = String(value);
-                part.style.width = `${Math.max(3, value * 4)}px`;
-                types.appendChild(part);
-              });
-              node.appendChild(types);
-            }
-            container.appendChild(node);
+          const total = hourlyTotals[hour];
+          const summary = document.createElement("div");
+          const heat = total <= 0 || maxHourly <= 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((total / maxHourly) * 4)));
+          summary.className = `matrix-summary-cell heat-${heat}${highlightHours.has(hour) && total > 0 ? " is-peak" : ""}`;
+          summary.textContent = total > 0 ? String(total) : "";
+          summary.title = `${String(hour).padStart(2, "0")}:00–${String(hour + 1).padStart(2, "0")}:00，7天共 ${total} 次`;
+          container.appendChild(summary);
+
+          dateKeys.forEach((dateKey) => {
+            const details = document.createElement("div");
+            details.className = `matrix-detail-cell${isNightRow ? " is-night" : ""}`;
+            const cellFeeds = dayFeeds.get(dateKey)
+              .filter((record) => new Date(record.at).getHours() === hour)
+              .sort((a, b) => a.at - b.at);
+            details.title = cellFeeds.length
+              ? `${dateKey} ${String(hour).padStart(2, "0")}点：${cellFeeds.map((record) =>
+                  `${formatClock(record.at)} ${RECORD_META[record.type].label}`
+                ).join("、")}`
+              : `${dateKey} ${String(hour).padStart(2, "0")}点：没有喂养记录`;
+            cellFeeds.forEach((record, index) => {
+              const date = new Date(record.at);
+              const minute = date.getMinutes();
+              const dot = document.createElement("i");
+              dot.className = `feed-dot ${record.type}`;
+              const top = Math.min(84, Math.max(16, ((minute + 0.5) / 60) * 100));
+              const offset = (index - (cellFeeds.length - 1) / 2) * 7;
+              dot.style.top = `${top}%`;
+              dot.style.left = `calc(50% + ${offset}px)`;
+              details.appendChild(dot);
+            });
+            container.appendChild(details);
           });
-        });
+        }
 
         const totalLabel = document.createElement("div");
         totalLabel.className = "matrix-time";
         totalLabel.textContent = "合计";
         container.appendChild(totalLabel);
-        dateKeys.forEach((dateKey, columnIndex) => {
-          const total = matrix.reduce((sum, row) => sum + row[columnIndex].total, 0);
+        const allTotal = document.createElement("div");
+        allTotal.className = "matrix-total";
+        allTotal.textContent = `${hourlyTotals.reduce((sum, value) => sum + value, 0)}次`;
+        container.appendChild(allTotal);
+        dateKeys.forEach((dateKey) => {
+          const total = dayFeeds.get(dateKey).length;
           const node = document.createElement("div");
           node.className = `matrix-total${dateKey === todayKey ? " is-today" : ""}`;
           node.textContent = `${total}次`;
@@ -5968,13 +6063,13 @@
           elements.analysisPeakWindows.textContent = "记录还少，继续积累几天后，这里会指出最容易重复出现的喂养时段。";
           return;
         }
-        const peakRows = recurringRows.filter((row) => row.activeDays >= 2).slice(0, 2);
+        const peakRows = recurringRows.filter((row) => row.activeDays >= 2).slice(0, 3);
         const rowsForText = peakRows.length ? peakRows : recurringRows.slice(0, 1);
         const peakText = rowsForText.map((row) =>
-          `${String(row.startHour).padStart(2, "0")}:00–${String(row.startHour + 3).padStart(2, "0")}:00（7天里${row.activeDays}天）`
+          `${String(row.hour).padStart(2, "0")}:00–${String(row.hour + 1).padStart(2, "0")}:00（7天里${row.activeDays}天）`
         ).join("、");
         elements.analysisPeakWindows.innerHTML =
-          `<strong>较常重复：</strong>${peakText}。结合颜色深浅和底部每天合计，可以更容易看出宝宝自己的节奏；它不是固定喂奶时间表。`;
+          `<strong>较常重复：</strong>${peakText}。左侧热度看总体规律，右侧圆点看每天的具体发生时间和类型；它不是固定喂奶时间表。`;
       }
 
       function renderBarChart(container, dateKeys, getValue, renderTitle, direct = false) {
