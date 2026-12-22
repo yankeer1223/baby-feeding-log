@@ -1323,6 +1323,30 @@
       font-size: 15px;
       line-height: 1.35;
       font-weight: 720;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .step-number {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(145deg, #ed6c96, #d94b79);
+      display: inline-grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 750;
+      box-shadow: 0 4px 10px rgba(220, 74, 123, 0.2);
+    }
+
+    .step-number.is-soft {
+      color: var(--rose-deep);
+      background: #ffe7f0;
+      box-shadow: none;
+      font-size: 15px;
     }
 
     .calc-card-head p {
@@ -1445,6 +1469,84 @@
       color: var(--ink);
       background: #fff;
       box-shadow: 0 3px 10px rgba(97, 59, 79, 0.09);
+    }
+
+    .method-choices {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .method-choice {
+      width: 100%;
+      min-height: 57px;
+      padding: 10px 12px;
+      border: 1.5px solid rgba(111, 75, 93, 0.085);
+      border-radius: 16px;
+      color: var(--ink);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+    }
+
+    .method-choice:active {
+      transform: scale(0.987);
+    }
+
+    .method-choice.is-selected {
+      border-color: rgba(233, 88, 134, 0.48);
+      background: #fff4f8;
+      box-shadow: 0 8px 20px rgba(233, 88, 134, 0.09);
+    }
+
+    .method-radio {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 19px;
+      border: 1.5px solid #c9bcc3;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .method-choice.is-selected .method-radio {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(233, 88, 134, 0.1);
+    }
+
+    .method-choice.is-selected .method-radio::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--rose);
+    }
+
+    .method-copy {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .method-copy strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .method-copy small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.35;
     }
 
     .plan-box {
@@ -1871,26 +1973,54 @@
       line-height: 1.6;
     }
 
+    .result-section-head {
+      margin: 20px 4px 0;
+    }
+
+    .result-section-head > span {
+      color: var(--rose-deep);
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+    }
+
+    .result-section-head h3 {
+      margin: 4px 0 0;
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 760;
+      letter-spacing: -0.015em;
+    }
+
+    .result-section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
     .result-card {
-      margin-top: 12px;
-      padding: 19px 17px 17px;
+      margin-top: 10px;
+      padding: 18px 17px 16px;
       border-radius: var(--radius-xl);
-      color: #fff;
+      border: 1px solid rgba(233, 88, 134, 0.2);
+      color: var(--ink);
       background:
-        radial-gradient(circle at 95% 0%, rgba(255, 255, 255, 0.2), transparent 34%),
-        linear-gradient(145deg, #ee6e98 0%, #e25382 53%, #d54576 100%);
-      box-shadow: 0 16px 34px rgba(215, 67, 116, 0.22);
+        radial-gradient(circle at 96% 0%, rgba(255, 217, 233, 0.78), transparent 36%),
+        linear-gradient(145deg, #fffafc 0%, #fff3f8 100%);
+      box-shadow: 0 14px 32px rgba(192, 87, 125, 0.12);
     }
 
     .result-label {
-      color: rgba(255, 255, 255, 0.78);
+      color: var(--rose-deep);
       font-size: 11px;
-      font-weight: 650;
+      font-weight: 700;
       letter-spacing: 0.05em;
     }
 
     .result-value {
       margin-top: 5px;
+      color: var(--ink);
       font-size: 35px;
       line-height: 1.22;
       font-weight: 760;
@@ -1905,7 +2035,7 @@
 
     .result-explanation {
       margin: 7px 0 0;
-      color: rgba(255, 255, 255, 0.9);
+      color: var(--ink-soft);
       font-size: 11.5px;
       line-height: 1.58;
     }
@@ -1913,8 +2043,8 @@
     .result-basis {
       margin-top: 13px;
       padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      color: rgba(255, 255, 255, 0.82);
+      border-top: 1px solid rgba(109, 70, 89, 0.09);
+      color: var(--muted);
       font-size: 10.5px;
       line-height: 1.55;
       font-variant-numeric: tabular-nums;
@@ -2385,7 +2515,7 @@
         <section class="calc-card">
           <div class="calc-card-head">
             <div>
-              <h3>宝宝的基本信息</h3>
+              <h3><span class="step-number">1</span>宝宝的基本信息</h3>
               <p>来自“我的”页面，不需要每次重新填写</p>
             </div>
           </div>
@@ -2406,7 +2536,7 @@
         <section class="calc-card">
           <div class="calc-card-head">
             <div>
-              <h3>这一餐的目标量</h3>
+              <h3><span class="step-number">2</span>这一餐的总奶量</h3>
               <p>常规参考只适用于健康足月、2周至6个月宝宝</p>
             </div>
           </div>
@@ -2452,15 +2582,33 @@
         <section class="calc-card">
           <div class="calc-card-head">
             <div>
-              <h3>本餐已经吃了多少母乳？</h3>
+              <h3><span class="step-number">3</span>本餐已经吃了多少母乳？</h3>
               <p>只看实际量，不用“有效吃奶几分钟”折算</p>
             </div>
           </div>
 
-          <div class="mini-segmented is-three" aria-label="母乳量记录方式">
-            <button type="button" data-bm-method="bottle" aria-pressed="false">瓶喂</button>
-            <button type="button" data-bm-method="weighed" aria-pressed="false">亲喂称重</button>
-            <button type="button" data-bm-method="unknown" aria-pressed="false">无法测量</button>
+          <div class="method-choices" role="radiogroup" aria-label="本餐母乳量记录方式">
+            <button class="method-choice" type="button" role="radio" data-bm-method="bottle" aria-checked="false">
+              <span class="method-radio" aria-hidden="true"></span>
+              <span class="method-copy">
+                <strong>瓶喂母乳</strong>
+                <small>知道这瓶母乳喝了多少 ml</small>
+              </span>
+            </button>
+            <button class="method-choice" type="button" role="radio" data-bm-method="weighed" aria-checked="false">
+              <span class="method-radio" aria-hidden="true"></span>
+              <span class="method-copy">
+                <strong>亲喂称重</strong>
+                <small>用喂前、喂后体重差估算母乳量</small>
+              </span>
+            </button>
+            <button class="method-choice" type="button" role="radio" data-bm-method="unknown" aria-checked="false">
+              <span class="method-radio" aria-hidden="true"></span>
+              <span class="method-copy">
+                <strong>没法测量</strong>
+                <small>按亲喂质量、喂后状态和相似历史估算</small>
+              </span>
+            </button>
           </div>
 
           <div class="bm-amount-wrap" id="bmAmountWrap" hidden>
@@ -2481,10 +2629,24 @@
           </div>
         </section>
 
+        <div class="result-section-head">
+          <span>计算结果</span>
+          <h3>这一餐还需要补多少？</h3>
+          <p>结果由上面的每餐总奶量和本餐母乳共同决定。</p>
+        </div>
+
+        <section class="result-card" id="calcResultCard" aria-live="polite">
+          <div class="result-label">本餐补配方奶量</div>
+          <div class="result-value is-message" id="calcResultValue">先记录本餐母乳量</div>
+          <p class="result-explanation" id="calcResultExplanation">补齐宝宝信息，再选择本餐母乳量怎么记录。</p>
+          <div class="result-basis" id="calcResultBasis">结果为冲好后的配方奶量，不是奶粉克数；先看宝宝饥饿和满足信号，不强迫喝完。</div>
+          <div class="result-spit-note" id="calcSpitNote" hidden>本餐有吐奶记录：计算不会自动为下一顿加量。</div>
+        </section>
+
         <section class="calc-card history-card" id="historyCard" hidden>
           <div class="calc-card-head">
             <div>
-              <h3>相似喂养的补奶记录</h3>
+              <h3>估算依据｜相似喂养的补奶记录</h3>
               <p>看历史上相近的亲喂质量，实际补了多少</p>
             </div>
             <span class="example-tag" id="historyTag">演示历史</span>
@@ -2492,23 +2654,15 @@
           <div class="history-list" id="historyPreview"></div>
         </section>
 
-        <section class="result-card" id="calcResultCard" aria-live="polite">
-          <div class="result-label">本餐补配方奶参考</div>
-          <div class="result-value is-message" id="calcResultValue">先记录本餐母乳量</div>
-          <p class="result-explanation" id="calcResultExplanation">补齐宝宝信息，再选择本餐母乳量怎么记录。</p>
-          <div class="result-basis" id="calcResultBasis">结果为冲好后的配方奶量，不是奶粉克数；先看宝宝饥饿和满足信号，不强迫喝完。</div>
-          <div class="result-spit-note" id="calcSpitNote" hidden>本餐有吐奶记录：计算不会自动为下一顿加量。</div>
-        </section>
-
         <section class="calc-card feedback-card" id="topUpFeedback" hidden>
           <div class="calc-card-head">
             <div>
-              <h3>喂完后，记录实际补了多少</h3>
-              <p>下一次遇到相似的亲喂，会参考这一次的结果</p>
+              <h3><span class="step-number is-soft">＋</span>喂完后，实际补了多少配方奶？</h3>
+              <p>不论亲喂还是瓶喂母乳，都可以记录；下一次相似喂养会参考</p>
             </div>
           </div>
           <div class="feedback-amount">
-            <label for="actualTopUpAmount">实际喝入</label>
+            <label for="actualTopUpAmount">实际喝入的配方奶</label>
             <span class="calc-input-wrap">
               <input id="actualTopUpAmount" type="number" inputmode="decimal" min="0" max="300" step="5" placeholder="例如 45" aria-label="实际补喂奶粉量">
               <span>ml</span>
@@ -3668,7 +3822,7 @@
         const hasActual = actualRaw !== "";
         const hasOutcome = Boolean(state.topUpOutcome);
         const shouldRecordOutcome =
-          state.calcBmMethod === "unknown" &&
+          Boolean(state.calcBmMethod) &&
           state.topUp &&
           state.topUp.kind === "value" &&
           (hasActual || hasOutcome);
@@ -3831,7 +3985,7 @@
         elements.bmMethodButtons.forEach((button) => {
           const selected = state.calcBmMethod === button.dataset.bmMethod;
           button.classList.toggle("is-selected", selected);
-          button.setAttribute("aria-pressed", String(selected));
+          button.setAttribute("aria-checked", String(selected));
         });
         const needsAmount = state.calcBmMethod === "bottle" || state.calcBmMethod === "weighed";
         elements.bmAmountWrap.hidden = !needsAmount;
@@ -3857,7 +4011,7 @@
 
         renderHistoryPreview(result.matches || []);
 
-        const showFeedback = state.calcBmMethod === "unknown" && result.kind === "value";
+        const showFeedback = Boolean(state.calcBmMethod) && result.kind === "value";
         elements.topUpFeedback.hidden = !showFeedback;
         elements.topUpOutcomeButtons.forEach((button) => {
           const selected = state.topUpOutcome === button.dataset.topupOutcome;
