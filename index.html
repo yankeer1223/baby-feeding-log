@@ -216,14 +216,22 @@
     }
 
     .analysis-entry {
-      width: 38px;
+      width: auto;
+      min-width: 58px;
       height: 38px;
+      padding: 0 10px;
       background: rgba(255, 255, 255, 0.62);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--ink-soft);
     }
 
     .analysis-entry svg {
-      width: 19px;
-      height: 19px;
+      width: 16px;
+      height: 16px;
     }
 
     .profile-entry:hover {
@@ -2585,53 +2593,78 @@
 
     .amount-slider {
       width: 100%;
-      height: 30px;
-      margin: 9px 0 0;
+      height: 58px;
+      margin: 7px 0 0;
       padding: 0;
-      background: transparent;
+      background:
+        radial-gradient(circle, rgba(214, 131, 164, 0.7) 1.25px, transparent 1.55px) center 2px / 8px 6px repeat-x;
       cursor: pointer;
-      accent-color: var(--rose);
+      appearance: none;
+      -webkit-appearance: none;
     }
 
     .amount-slider::-webkit-slider-runnable-track {
-      height: 5px;
-      border-radius: 999px;
-      background: #f1dfe6;
+      height: 42px;
+      border-bottom: 1px solid rgba(185, 137, 159, 0.18);
+      background-image:
+        repeating-linear-gradient(90deg, transparent 0 39px, rgba(176, 144, 160, 0.2) 39px 40px),
+        repeating-linear-gradient(90deg, transparent 0 159px, rgba(176, 144, 160, 0.42) 159px 160px);
+      background-size: 100% 16px, 100% 29px;
+      background-position: left bottom, left bottom;
+      background-repeat: repeat-x, repeat-x;
     }
 
     .amount-slider::-webkit-slider-thumb {
-      width: 22px;
-      height: 22px;
-      margin-top: -8.5px;
-      border: 4px solid #fff;
-      border-radius: 50%;
-      background: var(--rose);
-      box-shadow: 0 3px 9px rgba(220, 74, 123, 0.28);
+      width: 6px;
+      height: 43px;
+      margin-top: -1px;
+      border: 0;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #e97da4 0%, #d54a79 100%);
+      box-shadow: 0 4px 10px rgba(213, 74, 121, 0.28);
       appearance: none;
     }
 
     .amount-slider::-moz-range-track {
-      height: 5px;
-      border-radius: 999px;
-      background: #f1dfe6;
+      height: 42px;
+      border-bottom: 1px solid rgba(185, 137, 159, 0.18);
+      background-image:
+        repeating-linear-gradient(90deg, transparent 0 39px, rgba(176, 144, 160, 0.2) 39px 40px),
+        repeating-linear-gradient(90deg, transparent 0 159px, rgba(176, 144, 160, 0.42) 159px 160px);
+      background-size: 100% 16px, 100% 29px;
+      background-position: left bottom, left bottom;
+      background-repeat: repeat-x, repeat-x;
     }
 
     .amount-slider::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
-      border: 4px solid #fff;
-      border-radius: 50%;
-      background: var(--rose);
-      box-shadow: 0 3px 9px rgba(220, 74, 123, 0.28);
+      width: 6px;
+      height: 43px;
+      border: 0;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #e97da4 0%, #d54a79 100%);
+      box-shadow: 0 4px 10px rgba(213, 74, 121, 0.28);
     }
 
     .slider-scale {
-      display: flex;
-      justify-content: space-between;
-      margin: -3px 2px 0;
-      color: var(--muted);
-      font-size: 9px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: end;
+      margin: -7px 0 0;
+      color: #b9aab2;
+      font-size: 10px;
+      text-align: center;
       font-variant-numeric: tabular-nums;
+    }
+
+    .slider-scale span {
+      min-height: 18px;
+      transition: color 120ms ease, font-size 120ms ease;
+    }
+
+    .slider-scale span.is-current {
+      color: var(--rose-deep);
+      font-size: 15px;
+      font-weight: 760;
     }
 
     .quick-amounts {
@@ -3837,6 +3870,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 19V9M12 19V5M19 19v-7"></path>
           </svg>
+          <span>分析</span>
         </button>
         <button class="profile-entry" id="profileEntryButton" type="button" aria-label="打开我的页面">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -4259,7 +4293,7 @@
               <span>ml</span>
             </span>
             <input class="amount-slider" id="calcBmAmountSlider" type="range" min="0" max="240" step="5" value="40" aria-label="滑动选择本餐母乳量">
-            <div class="slider-scale"><span>0</span><span>120</span><span>240 ml</span></div>
+            <div class="slider-scale" data-slider-labels="calcBmAmount"></div>
           </div>
 
           <div class="bm-unknown-note" id="bmUnknownNote" hidden>
@@ -4306,7 +4340,7 @@
               <span>ml</span>
             </span>
             <input class="amount-slider" id="actualTopUpSlider" type="range" min="0" max="240" step="5" value="45" aria-label="滑动选择实际补入的配方奶量">
-            <div class="slider-scale"><span>0</span><span>120</span><span>240 ml</span></div>
+            <div class="slider-scale" data-slider-labels="actualTopUpAmount"></div>
           </div>
           <span class="feedback-cue-label">补奶后宝宝的状态（可选）</span>
           <div class="choice-row" aria-label="补奶后的宝宝状态">
@@ -4356,7 +4390,7 @@
               <span>ml</span>
             </div>
             <input class="amount-slider" id="bottleAmountSlider" type="range" min="0" max="240" step="5" value="90" aria-label="滑动选择本餐奶量">
-            <div class="slider-scale"><span>0</span><span>120</span><span>240 ml</span></div>
+            <div class="slider-scale" data-slider-labels="bottleAmountInput"></div>
             <div class="quick-amounts" aria-label="快速选择奶量">
               <button type="button" data-quick-amount="30">30 ml</button>
               <button type="button" data-quick-amount="60">60 ml</button>
@@ -4437,7 +4471,7 @@
               <span>ml</span>
             </span>
             <input class="amount-slider" id="formulaActualSlider" type="range" min="0" max="240" step="5" value="90" aria-label="滑动选择实际喝入的配方奶量">
-            <div class="slider-scale"><span>0</span><span>120</span><span>240 ml</span></div>
+            <div class="slider-scale" data-slider-labels="formulaActualAmount"></div>
           </div>
           <span class="feedback-cue-label">喂养后宝宝的状态（可选）</span>
           <div class="choice-row" aria-label="配方奶喂养后的宝宝状态">
@@ -4684,7 +4718,7 @@
                 <span>ml</span>
               </span>
               <input class="amount-slider" id="editAmountSlider" type="range" min="0" max="240" step="5" value="90">
-              <div class="slider-scale"><span>0</span><span>120</span><span>240 ml</span></div>
+              <div class="slider-scale" data-slider-labels="editAmountInput"></div>
             </div>
           </div>
 
@@ -4706,7 +4740,7 @@
                 <span>ml</span>
               </span>
               <input class="amount-slider" id="editTopUpSlider" type="range" min="0" max="240" step="5" value="0">
-              <div class="slider-scale"><span>0</span><span>120</span><span>240 ml</span></div>
+              <div class="slider-scale" data-slider-labels="editTopUpInput"></div>
             </div>
           </div>
 
@@ -5395,7 +5429,6 @@
         elements.homeDateInput.value = state.selectedDate;
         elements.homeDateInput.max = todayKey;
         elements.homeDateLabel.textContent = dateLabel;
-        if (state.view === "home") elements.lastFeedText.textContent = dateLabel;
         elements.homeNextDateButton.disabled = state.selectedDate >= todayKey;
         elements.homeTimelineTitle.textContent = state.selectedDate === todayKey ? "今天" : dateLabel;
 
@@ -5479,6 +5512,7 @@
         elements.formulaEstimateEntry.hidden = !isFormula;
         elements.bottleAmountInput.value = "";
         elements.bottleAmountSlider.value = "90";
+        renderSliderWindow(elements.bottleAmountSlider);
         showView("bottle");
       }
 
@@ -5581,12 +5615,14 @@
           elements.editAmountLabel.textContent = record.type === "formula" ? "实际喝入的配方奶" : "实际喝入的母乳";
           elements.editAmountInput.value = record.amountMl ?? "";
           elements.editAmountSlider.value = String(Math.min(240, Math.round((Number(record.amountMl) || 0) / 5) * 5));
+          renderSliderWindow(elements.editAmountSlider);
         }
         if (isDirect) {
           elements.editDirectTotal.value = String(Math.round(((Number(record.totalSec) || 0) / 60) * 10) / 10);
           elements.editDirectEffective.value = String(Math.round(((Number(record.effectiveSec) || 0) / 60) * 10) / 10);
           elements.editTopUpInput.value = Number.isFinite(record.formulaTopUpMl) ? String(record.formulaTopUpMl) : "";
           elements.editTopUpSlider.value = String(Math.min(240, Math.round((Number(record.formulaTopUpMl) || 0) / 5) * 5));
+          renderSliderWindow(elements.editTopUpSlider);
         }
         if (isDiaper) {
           state.editDiaperWet = Boolean(record.wet) || record.type === "pee";
@@ -6211,15 +6247,45 @@
         const min = Number(slider.min) || 0;
         const max = Number(slider.max) || 300;
         slider.value = String(Math.max(min, Math.min(max, Math.round(value / 5) * 5)));
+        renderSliderWindow(slider);
+      }
+
+      const SLIDER_LABEL_TARGETS = {
+        bottleAmountSlider: "bottleAmountInput",
+        calcBmAmountSlider: "calcBmAmount",
+        actualTopUpSlider: "actualTopUpAmount",
+        formulaActualSlider: "formulaActualAmount",
+        editAmountSlider: "editAmountInput",
+        editTopUpSlider: "editTopUpInput"
+      };
+
+      function renderSliderWindow(slider) {
+        const target = SLIDER_LABEL_TARGETS[slider.id];
+        const scale = target ? document.querySelector(`[data-slider-labels="${target}"]`) : null;
+        if (!scale) return;
+        const min = Number(slider.min) || 0;
+        const max = Number(slider.max) || 240;
+        const current = Number(slider.value) || 0;
+        const start = Math.max(min, Math.min(max - 20, current - 10));
+        scale.replaceChildren();
+        for (let offset = 0; offset <= 20; offset += 5) {
+          const value = start + offset;
+          const label = document.createElement("span");
+          label.textContent = String(value);
+          if (value === current) label.classList.add("is-current");
+          scale.appendChild(label);
+        }
       }
 
       function bindAmountSlider(input, slider, onChange = () => {}) {
+        renderSliderWindow(slider);
         input.addEventListener("input", () => {
           syncSliderFromInput(input, slider);
           onChange();
         });
         slider.addEventListener("input", () => {
           input.value = slider.value;
+          renderSliderWindow(slider);
           onChange();
         });
       }
@@ -6893,6 +6959,7 @@
         state.formulaOutcome = null;
         elements.formulaActualAmount.value = "";
         elements.formulaActualSlider.value = "90";
+        renderSliderWindow(elements.formulaActualSlider);
         renderFormulaEstimate();
         showView("formula-estimate");
       }
@@ -7314,10 +7381,10 @@
         elements.topbar.hidden = view === "success";
         elements.backButton.style.visibility = view === "home" || view === "success" ? "hidden" : "visible";
         elements.topbarActions.hidden = view !== "home";
+        elements.lastFeedText.hidden = view === "home";
 
         if (view === "home") {
           elements.pageTitle.textContent = "喂奶记录";
-          elements.lastFeedText.textContent = formatSelectedDate(state.selectedDate);
         } else if (view === "timer") {
           elements.pageTitle.textContent = "母乳亲喂";
           elements.lastFeedText.textContent = currentLastFeedText;
@@ -7481,8 +7548,10 @@
         elements.calcDoctorValue.value = "";
         elements.calcBmAmount.value = "";
         elements.calcBmAmountSlider.value = "40";
+        renderSliderWindow(elements.calcBmAmountSlider);
         elements.actualTopUpAmount.value = "";
         elements.actualTopUpSlider.value = "45";
+        renderSliderWindow(elements.actualTopUpSlider);
       }
 
       let currentLastFeedText = "上次：右侧 · 2小时48分前";
@@ -7559,6 +7628,7 @@
         button.addEventListener("click", () => {
           elements.bottleAmountInput.value = button.dataset.quickAmount;
           elements.bottleAmountSlider.value = button.dataset.quickAmount;
+          renderSliderWindow(elements.bottleAmountSlider);
           elements.bottleAmountInput.focus();
         });
       });
