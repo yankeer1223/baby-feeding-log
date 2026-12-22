@@ -120,7 +120,7 @@
       min-height: 72px;
       padding: 11px 18px 5px;
       display: grid;
-      grid-template-columns: 44px 1fr 44px;
+      grid-template-columns: 72px 1fr 72px;
       align-items: center;
       flex: 0 0 auto;
     }
@@ -181,6 +181,43 @@
     .topbar-spacer {
       width: 42px;
       height: 42px;
+    }
+
+    .profile-entry {
+      justify-self: end;
+      min-width: 64px;
+      height: 38px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.62);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform 150ms ease, background 150ms ease;
+    }
+
+    .profile-entry:hover {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .profile-entry:active {
+      transform: scale(0.96);
+    }
+
+    .profile-entry svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .view {
@@ -1348,7 +1385,7 @@
       outline: 0;
       color: var(--ink);
       background: transparent;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 720;
       font-variant-numeric: tabular-nums;
     }
@@ -1621,6 +1658,219 @@
       font-weight: 620;
     }
 
+    .baby-profile-summary {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 17px;
+      background: #fff7fa;
+      border: 1px solid rgba(233, 88, 134, 0.075);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .baby-profile-avatar {
+      width: 43px;
+      height: 43px;
+      flex: 0 0 43px;
+      border-radius: 15px;
+      color: var(--rose-deep);
+      background: linear-gradient(145deg, #ffe8f1, #ffd8e7);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 760;
+    }
+
+    .baby-profile-copy {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .baby-profile-copy strong {
+      display: block;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.35;
+      font-weight: 720;
+    }
+
+    .baby-profile-copy span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.45;
+    }
+
+    .baby-profile-edit {
+      flex: 0 0 auto;
+      padding: 6px 9px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--rose-deep);
+      background: #fff;
+      font-size: 10.5px;
+      font-weight: 680;
+      cursor: pointer;
+      box-shadow: 0 2px 9px rgba(111, 66, 88, 0.06);
+    }
+
+    .baby-profile-missing {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 17px;
+      color: #8b673d;
+      background: #fff8ec;
+      border: 1px solid rgba(220, 154, 66, 0.13);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .baby-profile-missing button {
+      display: block;
+      min-height: 39px;
+      margin-top: 10px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 12px;
+      color: white;
+      background: linear-gradient(135deg, #ee6c96, #d84676);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 我的 */
+    .profile-hero {
+      padding: 18px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background:
+        radial-gradient(circle at 96% 0%, rgba(255, 216, 231, 0.75), transparent 36%),
+        rgba(255, 255, 255, 0.84);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .profile-hero-avatar {
+      width: 59px;
+      height: 59px;
+      flex: 0 0 59px;
+      border-radius: 21px;
+      color: var(--rose-deep);
+      background: linear-gradient(145deg, #ffe7f0, #ffd4e5);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .profile-hero-avatar svg {
+      width: 30px;
+      height: 30px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .profile-hero h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 750;
+    }
+
+    .profile-hero p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .profile-form-card {
+      margin-top: 12px;
+      padding: 17px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 7px 24px rgba(107, 65, 84, 0.05);
+    }
+
+    .profile-form-card h3 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 720;
+    }
+
+    .profile-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 630;
+    }
+
+    .profile-field + .profile-field {
+      margin-top: 12px;
+    }
+
+    .profile-field input {
+      width: 100%;
+      height: 48px;
+      padding: 0 13px;
+      border: 1px solid rgba(117, 79, 97, 0.11);
+      border-radius: 14px;
+      outline: 0;
+      color: var(--ink);
+      background: #fff;
+      font-size: 16px;
+      font-weight: 620;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .profile-field input:focus {
+      border-color: rgba(233, 88, 134, 0.42);
+      box-shadow: 0 0 0 3px rgba(233, 88, 134, 0.08);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .profile-grid .profile-field {
+      margin-top: 0;
+    }
+
+    .profile-age-hint {
+      margin-top: 13px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      color: var(--ink-soft);
+      background: #fff7fa;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .profile-age-hint strong {
+      color: var(--rose-deep);
+      font-weight: 720;
+    }
+
+    .profile-privacy {
+      margin: 13px 4px 0;
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.6;
+    }
+
     .result-card {
       margin-top: 12px;
       padding: 19px 17px 17px;
@@ -1861,7 +2111,13 @@
         <h1 id="pageTitle">母乳喂养</h1>
         <p id="lastFeedText">上次：右侧 · 2小时48分前</p>
       </div>
-      <div class="topbar-spacer" aria-hidden="true"></div>
+      <button class="profile-entry" id="profileEntryButton" type="button" aria-label="打开我的页面">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.4"></circle>
+          <path d="M5.5 19.2c.8-3.2 3.2-5 6.5-5s5.7 1.8 6.5 5"></path>
+        </svg>
+        我的
+      </button>
     </header>
 
     <section class="view" id="timerView">
@@ -2130,36 +2386,20 @@
           <div class="calc-card-head">
             <div>
               <h3>宝宝的基本信息</h3>
-              <p>先改成宝宝的实际数据再计算</p>
+              <p>来自“我的”页面，不需要每次重新填写</p>
             </div>
-            <span class="example-tag">请核对</span>
           </div>
-          <div class="calc-fields">
-            <label class="calc-field">
-              月龄
-              <span class="calc-input-wrap">
-                <input id="calcAgeValue" type="number" inputmode="decimal" min="0" step="0.5" value="1" aria-label="宝宝月龄">
-                <select id="calcAgeUnit" aria-label="月龄单位">
-                  <option value="days">天</option>
-                  <option value="weeks">周</option>
-                  <option value="months" selected>个月</option>
-                </select>
-              </span>
-            </label>
-            <label class="calc-field">
-              体重
-              <span class="calc-input-wrap">
-                <input id="calcWeight" type="number" inputmode="decimal" min="0.5" max="20" step="0.1" value="4.5" aria-label="宝宝体重">
-                <span>kg</span>
-              </span>
-            </label>
-            <label class="calc-field">
-              每天餐次
-              <span class="calc-input-wrap">
-                <input id="calcFeeds" type="number" inputmode="numeric" min="1" max="14" step="1" value="8" aria-label="每天喂奶餐次">
-                <span>餐</span>
-              </span>
-            </label>
+          <div class="baby-profile-summary" id="calcBabyProfileSummary">
+            <div class="baby-profile-avatar" id="calcBabyAvatar">宝</div>
+            <div class="baby-profile-copy">
+              <strong id="calcBabyName">宝宝</strong>
+              <span id="calcBabyDetails">还没有填写资料</span>
+            </div>
+            <button class="baby-profile-edit" id="editProfileFromCalcButton" type="button">修改</button>
+          </div>
+          <div class="baby-profile-missing" id="calcBabyProfileMissing" hidden>
+            还没有填写宝宝资料。出生日期、体重和每天餐次只需要填一次。
+            <button id="fillProfileFromCalcButton" type="button">去填写宝宝资料</button>
           </div>
         </section>
 
@@ -2287,6 +2527,52 @@
       </div>
     </section>
 
+    <section class="view" id="profileView" hidden>
+      <div class="scroll">
+        <section class="profile-hero">
+          <div class="profile-hero-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 20s-7.2-4.1-7.2-10.1A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.2 2.4C19.2 15.9 12 20 12 20Z"></path>
+              <path d="M8.7 12.2c.8.9 2 1.4 3.3 1.4s2.5-.5 3.3-1.4"></path>
+            </svg>
+          </div>
+          <div>
+            <h2>宝宝资料</h2>
+            <p>填一次并保存在这台手机上，补奶估算会自动使用。</p>
+          </div>
+        </section>
+
+        <section class="profile-form-card">
+          <h3>基本信息</h3>
+          <label class="profile-field">
+            宝宝昵称（可选）
+            <input id="profileNickname" type="text" maxlength="20" autocomplete="off" placeholder="比如 小满">
+          </label>
+          <label class="profile-field">
+            出生日期
+            <input id="profileBirthDate" type="date">
+          </label>
+          <div class="profile-grid">
+            <label class="profile-field">
+              当前体重
+              <input id="profileWeight" type="number" inputmode="decimal" min="0.5" max="20" step="0.1" placeholder="4.5" aria-label="宝宝当前体重，kg">
+            </label>
+            <label class="profile-field">
+              每天大约几餐
+              <input id="profileFeeds" type="number" inputmode="numeric" min="1" max="14" step="1" placeholder="8" aria-label="宝宝每天大约几餐">
+            </label>
+          </div>
+          <div class="profile-age-hint" id="profileAgeHint">填写出生日期后，这里会自动计算宝宝年龄。</div>
+        </section>
+
+        <p class="profile-privacy">宝宝资料只保存在当前手机浏览器里，不会上传到 GitHub，也不会在不同设备之间自动同步。</p>
+      </div>
+
+      <div class="cta-dock" id="profileDock">
+        <button class="primary-button" id="saveProfileButton" type="button">保存宝宝资料</button>
+      </div>
+    </section>
+
     <section class="view success-view" id="successView" hidden>
       <div class="success-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24">
@@ -2337,6 +2623,7 @@
         { id: "demo-8", demo: true, daysAgo: 11, effectiveSec: 780, totalSec: 980, ratio: 0.8, longestEffectiveSec: 420, sides: 2, cryingSec: 0, cue: "satisfied", consumed: 30, outcome: "left-some", ageDays: 19, weight: 3.9 }
       ];
       const HISTORY_STORAGE_KEY = "feeding-record-topup-history-v1";
+      const PROFILE_STORAGE_KEY = "feeding-record-baby-profile-v1";
 
       function loadRealTopUpHistory() {
         try {
@@ -2367,6 +2654,31 @@
         }
       }
 
+      function loadBabyProfile() {
+        try {
+          const raw = window.localStorage.getItem(PROFILE_STORAGE_KEY);
+          if (!raw) return null;
+          const profile = JSON.parse(raw);
+          if (!profile || typeof profile !== "object") return null;
+          return {
+            nickname: typeof profile.nickname === "string" ? profile.nickname : "",
+            birthDate: typeof profile.birthDate === "string" ? profile.birthDate : "",
+            weight: profile.weight === undefined || profile.weight === null ? "" : String(profile.weight),
+            feeds: profile.feeds === undefined || profile.feeds === null ? "" : String(profile.feeds)
+          };
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function persistBabyProfile() {
+        try {
+          window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(state.profile));
+        } catch (error) {
+          // 本地存储不可用时，本次会话内仍然使用已保存到 state 的资料。
+        }
+      }
+
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -2379,7 +2691,9 @@
         timerView: $("#timerView"),
         summaryView: $("#summaryView"),
         calculatorView: $("#calculatorView"),
+        profileView: $("#profileView"),
         successView: $("#successView"),
+        profileEntryButton: $("#profileEntryButton"),
         timerTab: $("#timerTab"),
         manualTab: $("#manualTab"),
         timerPanel: $("#timerPanel"),
@@ -2421,10 +2735,13 @@
         openCalculatorButton: $("#openCalculatorButton"),
         calcContextEffective: $("#calcContextEffective"),
         calcContextExtra: $("#calcContextExtra"),
-        calcAgeValue: $("#calcAgeValue"),
-        calcAgeUnit: $("#calcAgeUnit"),
-        calcWeight: $("#calcWeight"),
-        calcFeeds: $("#calcFeeds"),
+        calcBabyProfileSummary: $("#calcBabyProfileSummary"),
+        calcBabyAvatar: $("#calcBabyAvatar"),
+        calcBabyName: $("#calcBabyName"),
+        calcBabyDetails: $("#calcBabyDetails"),
+        editProfileFromCalcButton: $("#editProfileFromCalcButton"),
+        calcBabyProfileMissing: $("#calcBabyProfileMissing"),
+        fillProfileFromCalcButton: $("#fillProfileFromCalcButton"),
         planModeButtons: $$("[data-plan-mode]"),
         referencePlanPanel: $("#referencePlanPanel"),
         doctorPlanPanel: $("#doctorPlanPanel"),
@@ -2455,6 +2772,12 @@
         actualTopUpAmount: $("#actualTopUpAmount"),
         topUpOutcomeButtons: $$("[data-topup-outcome]"),
         calculatorSaveButton: $("#calculatorSaveButton"),
+        profileNickname: $("#profileNickname"),
+        profileBirthDate: $("#profileBirthDate"),
+        profileWeight: $("#profileWeight"),
+        profileFeeds: $("#profileFeeds"),
+        profileAgeHint: $("#profileAgeHint"),
+        saveProfileButton: $("#saveProfileButton"),
         successMessage: $("#successMessage"),
         successSummary: $("#successSummary"),
         successDoneButton: $("#successDoneButton"),
@@ -2484,6 +2807,8 @@
         calcBmMethod: null,
         topUpOutcome: null,
         topUp: null,
+        profile: loadBabyProfile() || { nickname: "", birthDate: "", weight: "", feeds: "" },
+        profileReturnView: "timer",
         history: [...loadRealTopUpHistory(), ...structuredClone(DEMO_HISTORY)],
         toastTimer: null
       };
@@ -2885,27 +3210,61 @@
         return a === b ? `${a} ml` : `${a}–${b} ml`;
       }
 
-      function getBabyProfile() {
-        const ageRaw = elements.calcAgeValue.value.trim();
-        const ageValue = Number(ageRaw);
-        const ageUnit = elements.calcAgeUnit.value;
-        const weightRaw = elements.calcWeight.value.trim();
-        const weight = Number(weightRaw);
-        const feedsRaw = elements.calcFeeds.value.trim();
-        const feeds = Number(feedsRaw);
-
-        let ageDays = NaN;
-        if (ageRaw !== "" && Number.isFinite(ageValue) && ageValue >= 0) {
-          if (ageUnit === "days") ageDays = ageValue;
-          if (ageUnit === "weeks") ageDays = ageValue * 7;
-          if (ageUnit === "months") ageDays = ageValue * 30.4375;
+      function getAgeDaysFromBirthDate(birthDate) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate || "")) return NaN;
+        const [year, month, day] = birthDate.split("-").map(Number);
+        const birth = new Date(year, month - 1, day);
+        birth.setHours(0, 0, 0, 0);
+        if (
+          birth.getFullYear() !== year ||
+          birth.getMonth() !== month - 1 ||
+          birth.getDate() !== day
+        ) {
+          return NaN;
         }
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (birth > today) return NaN;
+        return Math.round((today.getTime() - birth.getTime()) / 86400000);
+      }
+
+      function formatAgeFromDays(ageDays) {
+        if (!Number.isFinite(ageDays) || ageDays < 0) return "";
+        if (ageDays < 30) return `${ageDays}天`;
+        const totalMonths = Math.floor(ageDays / 30.4375);
+        if (totalMonths === 0) return `${ageDays}天`;
+        const remainingDays = Math.max(0, Math.round(ageDays - totalMonths * 30.4375));
+        if (totalMonths < 12) {
+          return remainingDays > 0 ? `${totalMonths}个月${remainingDays}天` : `${totalMonths}个月`;
+        }
+        const years = Math.floor(totalMonths / 12);
+        const months = totalMonths % 12;
+        return months > 0 ? `${years}岁${months}个月` : `${years}岁`;
+      }
+
+      function getBabyProfile() {
+        const ageDays = getAgeDaysFromBirthDate(state.profile.birthDate);
+        const weightRaw = String(state.profile.weight ?? "").trim();
+        const weight = Number(weightRaw);
+        const feedsRaw = String(state.profile.feeds ?? "").trim();
+        const feeds = Number(feedsRaw);
 
         return {
           ageDays,
           weight: weightRaw !== "" && Number.isFinite(weight) ? weight : NaN,
           feeds: feedsRaw !== "" && Number.isFinite(feeds) ? Math.round(feeds) : NaN
         };
+      }
+
+      function isBabyProfileConfigured() {
+        const profile = getBabyProfile();
+        return Number.isFinite(profile.ageDays) &&
+          Number.isFinite(profile.weight) &&
+          profile.weight >= 0.5 &&
+          profile.weight <= 20 &&
+          Number.isFinite(profile.feeds) &&
+          profile.feeds >= 1 &&
+          profile.feeds <= 14;
       }
 
       function calculatePlan() {
@@ -3336,9 +3695,98 @@
         saveSummary();
       }
 
+      function renderProfileAgeHint() {
+        const ageDays = getAgeDaysFromBirthDate(elements.profileBirthDate.value);
+        if (Number.isFinite(ageDays)) {
+          elements.profileAgeHint.innerHTML =
+            `宝宝现在 <strong>${formatAgeFromDays(ageDays)}</strong>。补奶估算会自动按这个月龄计算。`;
+        } else {
+          elements.profileAgeHint.textContent = "填写出生日期后，这里会自动计算宝宝年龄。";
+        }
+      }
+
+      function renderProfileForm() {
+        elements.profileNickname.value = state.profile.nickname || "";
+        elements.profileBirthDate.value = state.profile.birthDate || "";
+        elements.profileWeight.value = state.profile.weight ?? "";
+        elements.profileFeeds.value = state.profile.feeds ?? "";
+        renderProfileAgeHint();
+      }
+
+      function renderBabyProfileCard() {
+        const configured = isBabyProfileConfigured();
+        elements.calcBabyProfileSummary.hidden = !configured;
+        elements.calcBabyProfileMissing.hidden = configured;
+        if (!configured) return;
+
+        const profile = getBabyProfile();
+        const name = state.profile.nickname.trim() || "宝宝";
+        elements.calcBabyAvatar.textContent = Array.from(name)[0] || "宝";
+        elements.calcBabyName.textContent = name;
+        elements.calcBabyDetails.textContent =
+          `${formatAgeFromDays(profile.ageDays)} · ${String(state.profile.weight).trim()} kg · 每天约 ${profile.feeds} 餐`;
+      }
+
+      function openProfile(returnView) {
+        state.profileReturnView = returnView;
+        renderProfileForm();
+        showView("profile");
+      }
+
+      function leaveProfile() {
+        const target = state.profileReturnView === "calculator" && state.summary ? "calculator" : "timer";
+        if (target === "calculator") {
+          renderCalculator();
+        } else {
+          renderTimer();
+        }
+        showView(target);
+      }
+
+      function saveProfileFromForm() {
+        const birthDate = elements.profileBirthDate.value;
+        const ageDays = getAgeDaysFromBirthDate(birthDate);
+        const weight = Number(elements.profileWeight.value.trim());
+        const feeds = Number(elements.profileFeeds.value.trim());
+
+        if (!Number.isFinite(ageDays)) {
+          showToast("请填写正确的出生日期");
+          elements.profileBirthDate.focus();
+          return;
+        }
+        if (!Number.isFinite(weight) || weight < 0.5 || weight > 20) {
+          showToast("体重请填写 0.5–20 kg");
+          elements.profileWeight.focus();
+          return;
+        }
+        if (!Number.isFinite(feeds) || feeds < 1 || feeds > 14 || !Number.isInteger(feeds)) {
+          showToast("每天餐次请填写 1–14 的整数");
+          elements.profileFeeds.focus();
+          return;
+        }
+
+        state.profile = {
+          nickname: elements.profileNickname.value.trim(),
+          birthDate,
+          weight: String(Math.round(weight * 10) / 10),
+          feeds: String(Math.round(feeds))
+        };
+        persistBabyProfile();
+        renderProfileForm();
+        const target = state.profileReturnView === "calculator" && state.summary ? "calculator" : "timer";
+        if (target === "calculator") {
+          renderCalculator();
+        } else {
+          renderTimer();
+        }
+        showView(target);
+        showToast("宝宝资料已保存");
+      }
+
       function renderCalculator() {
         if (!state.summary) return;
         const sums = summarizeDurations(state.summary.durations);
+        renderBabyProfileCard();
         elements.calcContextEffective.textContent = formatTime(sums.effective);
         elements.calcContextExtra.textContent = state.spit === "yes"
           ? "吐奶不会自动加量"
@@ -3444,8 +3892,10 @@
         elements.timerView.hidden = view !== "timer";
         elements.summaryView.hidden = view !== "summary";
         elements.calculatorView.hidden = view !== "calculator";
+        elements.profileView.hidden = view !== "profile";
         elements.successView.hidden = view !== "success";
         elements.topbar.hidden = view === "success";
+        elements.profileEntryButton.hidden = view !== "timer";
 
         if (view === "timer") {
           elements.pageTitle.textContent = "母乳喂养";
@@ -3462,13 +3912,18 @@
         } else if (view === "calculator") {
           elements.pageTitle.textContent = "估算补奶量";
           elements.lastFeedText.textContent = "健康足月宝宝 · 仅作参考";
+        } else if (view === "profile") {
+          elements.pageTitle.textContent = "我的";
+          elements.lastFeedText.textContent = "宝宝资料保存在这台手机上";
         }
 
         const activeView = view === "timer"
           ? elements.timerView
           : view === "calculator"
             ? elements.calculatorView
-            : elements.summaryView;
+            : view === "profile"
+              ? elements.profileView
+              : elements.summaryView;
         const scroll = $(".scroll", activeView);
         if (scroll) scroll.scrollTop = 0;
       }
@@ -3569,10 +4024,6 @@
         state.calcDoctorBasis = "daily";
         state.calcBmMethod = null;
         state.topUpOutcome = null;
-        elements.calcAgeValue.value = "1";
-        elements.calcAgeUnit.value = "months";
-        elements.calcWeight.value = "4.5";
-        elements.calcFeeds.value = "8";
         elements.calcDoctorValue.value = "";
         elements.calcBmAmount.value = "";
         elements.actualTopUpAmount.value = "";
@@ -3616,9 +4067,17 @@
       elements.openCalculatorButton.addEventListener("click", openCalculator);
       elements.calculatorSaveButton.addEventListener("click", saveCalculatorRecord);
       elements.successDoneButton.addEventListener("click", finishSuccess);
+      elements.profileEntryButton.addEventListener("click", () => openProfile("timer"));
+      elements.editProfileFromCalcButton.addEventListener("click", () => openProfile("calculator"));
+      elements.fillProfileFromCalcButton.addEventListener("click", () => openProfile("calculator"));
+      elements.saveProfileButton.addEventListener("click", saveProfileFromForm);
+      elements.profileBirthDate.addEventListener("input", renderProfileAgeHint);
+      elements.profileBirthDate.addEventListener("change", renderProfileAgeHint);
 
       elements.backButton.addEventListener("click", () => {
-        if (state.view === "summary") {
+        if (state.view === "profile") {
+          leaveProfile();
+        } else if (state.view === "summary") {
           editSummary();
         } else if (state.view === "calculator") {
           renderSummary();
@@ -3688,10 +4147,6 @@
       });
 
       [
-        elements.calcAgeValue,
-        elements.calcAgeUnit,
-        elements.calcWeight,
-        elements.calcFeeds,
         elements.calcDoctorValue,
         elements.calcBmAmount
       ].forEach((input) => {
@@ -3721,9 +4176,9 @@
       });
 
       window.setInterval(() => {
-        if (state.view === "timer" && state.mode === "timer" && state.activeSide && !state.paused) {
+        if (state.mode === "timer" && state.activeSide && !state.paused) {
           accumulateCurrent();
-          renderTimer();
+          if (state.view === "timer") renderTimer();
         }
       }, 250);
 
