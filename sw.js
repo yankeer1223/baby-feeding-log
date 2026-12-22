@@ -1,4 +1,4 @@
-const CACHE_NAME = "feeding-record-v9";
+const CACHE_NAME = "feeding-record-v10";
 const APP_SHELL = [
   "./",
   "./index.html",

@@ -3172,6 +3172,12 @@
       margin-bottom: 12px;
     }
 
+    .analysis-type-filter {
+      grid-template-columns: 0.8fr 0.9fr 1.1fr 1fr;
+      margin-top: 13px;
+      margin-bottom: 0;
+    }
+
     .analysis-note {
       padding: 14px 15px;
       border-radius: 19px;
@@ -4848,10 +4854,16 @@
             </div>
             <span class="analysis-tag" id="analysisRhythmTag">最近7天</span>
           </div>
+          <div class="mini-segmented analysis-type-filter" aria-label="时段图统计类型">
+            <button class="is-selected" type="button" data-analysis-type="all" aria-pressed="true">全部</button>
+            <button type="button" data-analysis-type="breast-direct" aria-pressed="false">亲喂</button>
+            <button type="button" data-analysis-type="breast-bottle" aria-pressed="false">瓶喂母乳</button>
+            <button type="button" data-analysis-type="formula" aria-pressed="false">配方奶</button>
+          </div>
           <div class="rhythm-legend">
-            <span><i class="direct"></i>母乳亲喂</span>
-            <span><i class="bottle"></i>瓶喂母乳</span>
-            <span><i class="formula"></i>配方奶</span>
+            <span data-legend-type="breast-direct"><i class="direct"></i>母乳亲喂</span>
+            <span data-legend-type="breast-bottle"><i class="bottle"></i>瓶喂母乳</span>
+            <span data-legend-type="formula"><i class="formula"></i>配方奶</span>
           </div>
           <div class="feeding-matrix" id="analysisRhythmChart"></div>
           <div class="analysis-peak-windows" id="analysisPeakWindows"></div>
@@ -5232,6 +5244,8 @@
         diaperNoteInput: $("#diaperNoteInput"),
         saveDiaperButton: $("#saveDiaperButton"),
         analysisRangeButtons: $$("[data-analysis-range]"),
+        analysisTypeButtons: $$("[data-analysis-type]"),
+        rhythmLegendItems: $$("[data-legend-type]"),
         analysisDayInterval: $("#analysisDayInterval"),
         analysisDayCount: $("#analysisDayCount"),
         analysisNightInterval: $("#analysisNightInterval"),
@@ -5402,6 +5416,7 @@
         editDiaperDirty: false,
         editPoopTags: [],
         analysisRange: 7,
+        analysisTypeFilter: "all",
         history: [...loadRealTopUpHistory(), ...structuredClone(DEMO_HISTORY)],
         toastTimer: null
       };
@@ -5961,9 +5976,29 @@
         const container = elements.analysisRhythmChart;
         container.replaceChildren();
         elements.analysisRhythmTag.textContent = "最近7天";
+        const selectedType = state.analysisTypeFilter || "all";
+        const typeLabels = {
+          all: "全部喂养",
+          "breast-direct": "母乳亲喂",
+          "breast-bottle": "瓶喂母乳",
+          formula: "配方奶"
+        };
+        elements.analysisTypeButtons.forEach((button) => {
+          const selected = button.dataset.analysisType === selectedType;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        elements.rhythmLegendItems.forEach((item) => {
+          item.hidden = selectedType !== "all" && item.dataset.legendType !== selectedType;
+        });
         const dateKeys = getLastDateKeys(7);
         const todayKey = localDateKey(Date.now());
-        const dayFeeds = new Map(dateKeys.map((dateKey) => [dateKey, getFeedingRecords(getRecordsForDate(dateKey))]));
+        const dayFeeds = new Map(dateKeys.map((dateKey) => [
+          dateKey,
+          getFeedingRecords(getRecordsForDate(dateKey)).filter(
+            (record) => selectedType === "all" || record.type === selectedType
+          )
+        ]));
         const hourlyTotals = Array.from({ length: 24 }, (_, hour) =>
           dateKeys.reduce(
             (sum, dateKey) => sum + dayFeeds.get(dateKey).filter((record) => new Date(record.at).getHours() === hour).length,
@@ -6060,7 +6095,9 @@
         });
 
         if (!recurringRows.length) {
-          elements.analysisPeakWindows.textContent = "记录还少，继续积累几天后，这里会指出最容易重复出现的喂养时段。";
+          elements.analysisPeakWindows.textContent = selectedType === "all"
+            ? "记录还少，继续积累几天后，这里会指出最容易重复出现的喂养时段。"
+            : `最近7天还没有${typeLabels[selectedType]}记录，切换到其他类型或继续记录后再看。`;
           return;
         }
         const peakRows = recurringRows.filter((row) => row.activeDays >= 2).slice(0, 3);
@@ -6069,7 +6106,7 @@
           `${String(row.hour).padStart(2, "0")}:00–${String(row.hour + 1).padStart(2, "0")}:00（7天里${row.activeDays}天）`
         ).join("、");
         elements.analysisPeakWindows.innerHTML =
-          `<strong>较常重复：</strong>${peakText}。左侧热度看总体规律，右侧圆点看每天的具体发生时间和类型；它不是固定喂奶时间表。`;
+          `<strong>较常重复${selectedType === "all" ? "" : `（仅${typeLabels[selectedType]}）`}：</strong>${peakText}。左侧热度看总体规律，右侧圆点看每天的具体发生时间和类型；它不是固定喂奶时间表。`;
       }
 
       function renderBarChart(container, dateKeys, getValue, renderTitle, direct = false) {
@@ -7947,6 +7984,12 @@
         button.addEventListener("click", () => {
           state.analysisRange = Number(button.dataset.analysisRange);
           renderAnalysis();
+        });
+      });
+      elements.analysisTypeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          state.analysisTypeFilter = button.dataset.analysisType;
+          renderRhythmChart(state.records, state.analysisRange);
         });
       });
       elements.profileEntryButton.addEventListener("click", () => openProfile("home"));
