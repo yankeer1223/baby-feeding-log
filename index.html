@@ -3549,6 +3549,135 @@
       background: #8473c9;
     }
 
+    .feeding-matrix {
+      margin-top: 13px;
+      display: grid;
+      grid-template-columns: 42px repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      align-items: stretch;
+    }
+
+    .matrix-day {
+      padding-bottom: 3px;
+      color: var(--muted);
+      font-size: 8.5px;
+      font-weight: 650;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .matrix-day.is-today {
+      color: var(--rose-deep);
+    }
+
+    .matrix-time {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      color: var(--muted);
+      font-size: 8.5px;
+      font-weight: 620;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .matrix-time.is-night {
+      color: #776bb2;
+    }
+
+    .matrix-cell {
+      position: relative;
+      min-height: 36px;
+      border: 1px solid rgba(120, 86, 103, 0.055);
+      border-radius: 10px;
+      color: var(--ink-soft);
+      background: #fff8fa;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 730;
+      font-variant-numeric: tabular-nums;
+      cursor: default;
+    }
+
+    .matrix-cell.is-night {
+      background: #f2f0fa;
+    }
+
+    .matrix-cell.level-1 {
+      color: #9a4867;
+      background: #ffe4ee;
+    }
+
+    .matrix-cell.level-2 {
+      color: #743650;
+      background: #f7b9cf;
+    }
+
+    .matrix-cell.level-3 {
+      color: #fff;
+      background: #e65b87;
+      border-color: rgba(214, 73, 120, 0.25);
+    }
+
+    .matrix-cell.is-peak {
+      box-shadow: inset 0 0 0 2px rgba(210, 67, 113, 0.45), 0 3px 9px rgba(210, 67, 113, 0.12);
+    }
+
+    .matrix-count {
+      transform: translateY(-2px);
+    }
+
+    .matrix-types {
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      height: 3px;
+      display: flex;
+      gap: 1px;
+      transform: translateX(-50%);
+    }
+
+    .matrix-types i {
+      display: block;
+      height: 3px;
+      border-radius: 999px;
+    }
+
+    .matrix-types i.direct {
+      background: #d94373;
+    }
+
+    .matrix-types i.bottle {
+      background: #e7a13e;
+    }
+
+    .matrix-types i.formula {
+      background: #8473c9;
+    }
+
+    .matrix-cell.level-3 .matrix-types i.direct {
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .matrix-total {
+      min-height: 30px;
+      border-radius: 9px;
+      color: var(--ink-soft);
+      background: #fff;
+      border: 1px solid rgba(120, 86, 103, 0.07);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 720;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .matrix-total.is-today {
+      color: var(--rose-deep);
+      background: #fff1f6;
+    }
+
     .analysis-peak-windows {
       margin-top: 10px;
       padding: 10px 11px;
@@ -4629,8 +4758,8 @@
         <section class="analysis-card">
           <div class="analysis-card-head">
             <div>
-              <h3>常喂时段分布</h3>
-              <p>把所选时间范围内的喂养按小时汇总，柱子越高代表这个时段越常喂</p>
+              <h3>最近7天的喂养时段规律</h3>
+              <p>每天一列、每3小时一行；格子颜色越深，表示这个时段吃得越频繁</p>
             </div>
             <span class="analysis-tag" id="analysisRhythmTag">最近7天</span>
           </div>
@@ -4639,10 +4768,7 @@
             <span><i class="bottle"></i>瓶喂母乳</span>
             <span><i class="formula"></i>配方奶</span>
           </div>
-          <div class="rhythm-axis hour-axis">
-            <span>06:00</span><span>12:00</span><span>18:00</span><span>22:00</span><span>06:00</span>
-          </div>
-          <div class="hour-distribution" id="analysisRhythmChart"></div>
+          <div class="feeding-matrix" id="analysisRhythmChart"></div>
           <div class="analysis-peak-windows" id="analysisPeakWindows"></div>
         </section>
 
@@ -5749,72 +5875,106 @@
       function renderRhythmChart(records, range) {
         const container = elements.analysisRhythmChart;
         container.replaceChildren();
-        elements.analysisRhythmTag.textContent = `最近${range}天`;
-        const bins = Array.from({ length: 24 }, () => ({
-          direct: 0,
-          bottle: 0,
-          formula: 0,
-          total: 0
+        elements.analysisRhythmTag.textContent = "最近7天";
+        const dateKeys = getLastDateKeys(7);
+        const todayKey = localDateKey(Date.now());
+        const rowStarts = [0, 3, 6, 9, 12, 15, 18, 21];
+        const matrix = rowStarts.map((startHour) =>
+          dateKeys.map((dateKey) => {
+            const binRecords = getFeedingRecords(getRecordsForDate(dateKey)).filter(
+              (record) => Math.floor(new Date(record.at).getHours() / 3) * 3 === startHour
+            );
+            const direct = binRecords.filter((record) => record.type === "breast-direct").length;
+            const bottle = binRecords.filter((record) => record.type === "breast-bottle").length;
+            const formula = binRecords.filter((record) => record.type === "formula").length;
+            return { direct, bottle, formula, total: binRecords.length };
+          })
+        );
+        const rowStats = rowStarts.map((startHour, rowIndex) => ({
+          startHour,
+          total: matrix[rowIndex].reduce((sum, cell) => sum + cell.total, 0),
+          activeDays: matrix[rowIndex].filter((cell) => cell.total > 0).length
         }));
+        const recurringRows = rowStats
+          .filter((row) => row.activeDays > 0)
+          .sort((a, b) => b.activeDays - a.activeDays || b.total - a.total);
+        const highlightStarts = new Set(
+          (recurringRows.filter((row) => row.activeDays >= 2).slice(0, 2).length
+            ? recurringRows.filter((row) => row.activeDays >= 2).slice(0, 2)
+            : recurringRows.slice(0, 1)
+          ).map((row) => row.startHour)
+        );
 
-        getFeedingRecords(records).forEach((record) => {
-          const date = new Date(record.at);
-          let minutes = date.getHours() * 60 + date.getMinutes();
-          if (minutes < 360) minutes += 1440;
-          const index = Math.max(0, Math.min(23, Math.floor((minutes - 360) / 60)));
-          if (record.type === "breast-direct") bins[index].direct += 1;
-          if (record.type === "breast-bottle") bins[index].bottle += 1;
-          if (record.type === "formula") bins[index].formula += 1;
-          bins[index].total += 1;
+        const corner = document.createElement("div");
+        container.appendChild(corner);
+        dateKeys.forEach((dateKey) => {
+          const day = document.createElement("div");
+          day.className = `matrix-day${dateKey === todayKey ? " is-today" : ""}`;
+          const date = parseDateKey(dateKey);
+          day.textContent = dateKey === todayKey ? "今天" : `${date.getMonth() + 1}/${date.getDate()}`;
+          container.appendChild(day);
         });
 
-        const maxTotal = Math.max(...bins.map((bin) => bin.total), 0);
-        if (maxTotal <= 0) {
-          const empty = document.createElement("div");
-          empty.className = "analysis-empty-chart";
-          empty.textContent = "这段时间还没有喂养记录。";
-          container.appendChild(empty);
-          elements.analysisPeakWindows.textContent = "积累几次喂养记录后，这里会显示较常出现的时段。";
+        rowStarts.forEach((startHour, rowIndex) => {
+          const label = document.createElement("div");
+          const isNightRow = startHour < 6 || startHour >= 21;
+          label.className = `matrix-time${isNightRow ? " is-night" : ""}`;
+          label.textContent = `${String(startHour).padStart(2, "0")}–${String(startHour + 3).padStart(2, "0")}`;
+          container.appendChild(label);
+
+          matrix[rowIndex].forEach((cell, columnIndex) => {
+            const dateKey = dateKeys[columnIndex];
+            const node = document.createElement("div");
+            const level = Math.min(3, cell.total);
+            node.className = `matrix-cell level-${level}${isNightRow ? " is-night" : ""}` +
+              `${highlightStarts.has(startHour) && cell.total > 0 ? " is-peak" : ""}`;
+            node.title =
+              `${dateKey} ${String(startHour).padStart(2, "0")}:00–${String(startHour + 3).padStart(2, "0")}:00：` +
+              `共 ${cell.total} 次（亲喂 ${cell.direct}、瓶喂母乳 ${cell.bottle}、配方奶 ${cell.formula}）`;
+            const count = document.createElement("span");
+            count.className = "matrix-count";
+            count.textContent = cell.total > 0 ? String(cell.total) : "";
+            node.appendChild(count);
+            if (cell.total > 0) {
+              const types = document.createElement("div");
+              types.className = "matrix-types";
+              [["direct", cell.direct], ["bottle", cell.bottle], ["formula", cell.formula]].forEach(([kind, value]) => {
+                if (!value) return;
+                const part = document.createElement("i");
+                part.className = kind;
+                part.style.flexGrow = String(value);
+                part.style.width = `${Math.max(3, value * 4)}px`;
+                types.appendChild(part);
+              });
+              node.appendChild(types);
+            }
+            container.appendChild(node);
+          });
+        });
+
+        const totalLabel = document.createElement("div");
+        totalLabel.className = "matrix-time";
+        totalLabel.textContent = "合计";
+        container.appendChild(totalLabel);
+        dateKeys.forEach((dateKey, columnIndex) => {
+          const total = matrix.reduce((sum, row) => sum + row[columnIndex].total, 0);
+          const node = document.createElement("div");
+          node.className = `matrix-total${dateKey === todayKey ? " is-today" : ""}`;
+          node.textContent = `${total}次`;
+          container.appendChild(node);
+        });
+
+        if (!recurringRows.length) {
+          elements.analysisPeakWindows.textContent = "记录还少，继续积累几天后，这里会指出最容易重复出现的喂养时段。";
           return;
         }
-
-        bins.forEach((bin, index) => {
-          const column = document.createElement("div");
-          column.className = "hour-column";
-          const startMinutes = (360 + index * 60) % 1440;
-          const startHour = Math.floor(startMinutes / 60);
-          column.title = `${String(startHour).padStart(2, "0")}:00–${String((startHour + 1) % 24).padStart(2, "0")}:00：共 ${bin.total} 次`;
-          const stack = document.createElement("div");
-          stack.className = "hour-stack";
-          stack.style.height = `${Math.max(2, (bin.total / maxTotal) * 90)}%`;
-          if (bin.total > 0) {
-            [
-              ["direct", bin.direct],
-              ["bottle", bin.bottle],
-              ["formula", bin.formula]
-            ].forEach(([kind, count]) => {
-              if (!count) return;
-              const segment = document.createElement("span");
-              segment.className = `${kind}-part`;
-              segment.style.height = `${(count / bin.total) * 100}%`;
-              stack.appendChild(segment);
-            });
-          }
-          column.appendChild(stack);
-          container.appendChild(column);
-        });
-
-        const peaks = bins
-          .map((bin, index) => ({ ...bin, index }))
-          .filter((bin) => bin.total > 0)
-          .sort((a, b) => b.total - a.total)
-          .slice(0, 3);
-        const peakText = peaks.map((bin) => {
-          const startHour = Math.floor(((360 + bin.index * 60) % 1440) / 60);
-          return `${String(startHour).padStart(2, "0")}:00–${String((startHour + 1) % 24).padStart(2, "0")}:00`;
-        }).join("、");
+        const peakRows = recurringRows.filter((row) => row.activeDays >= 2).slice(0, 2);
+        const rowsForText = peakRows.length ? peakRows : recurringRows.slice(0, 1);
+        const peakText = rowsForText.map((row) =>
+          `${String(row.startHour).padStart(2, "0")}:00–${String(row.startHour + 3).padStart(2, "0")}:00（7天里${row.activeDays}天）`
+        ).join("、");
         elements.analysisPeakWindows.innerHTML =
-          `<strong>较常出现：</strong>${peakText}。这是按你已有记录汇总出的个人时段，不是固定喂奶时间表。`;
+          `<strong>较常重复：</strong>${peakText}。结合颜色深浅和底部每天合计，可以更容易看出宝宝自己的节奏；它不是固定喂奶时间表。`;
       }
 
       function renderBarChart(container, dateKeys, getValue, renderTitle, direct = false) {
