@@ -602,6 +602,21 @@
       display: none;
     }
 
+    .last-side-badge {
+      position: absolute;
+      z-index: 2;
+      top: -5px;
+      left: -6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(135deg, #ef78a0, #df4d7d);
+      box-shadow: 0 4px 12px rgba(210, 67, 113, 0.24);
+      font-size: 10px;
+      font-weight: 720;
+      line-height: 1.2;
+    }
+
     .side-label {
       color: var(--ink);
       font-size: 15px;
@@ -875,6 +890,237 @@
       background: rgba(255, 255, 255, 0.66);
       font-size: 11px;
       line-height: 1.55;
+    }
+
+    .manual-form-row {
+      min-height: 54px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .manual-form-row small {
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 500;
+    }
+
+    .manual-time-picker {
+      position: relative;
+      min-width: 100px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .manual-time-picker input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .manual-time-picker strong {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .manual-time-picker em {
+      color: #c7b9c1;
+      font-size: 22px;
+      font-style: normal;
+      line-height: 1;
+    }
+
+    .manual-duration-heading {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .manual-wheel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin: 7px 0 15px;
+    }
+
+    .duration-wheel {
+      padding: 8px 10px;
+      border-radius: 20px;
+      background: #faf4f7;
+      text-align: center;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .duration-wheel:focus-visible {
+      outline: 2px solid rgba(233, 88, 134, 0.3);
+      outline-offset: 2px;
+    }
+
+    .wheel-step {
+      width: 100%;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      color: #b8a9b1;
+      background: transparent;
+      font-size: 17px;
+      font-weight: 650;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wheel-step:active {
+      color: var(--rose-deep);
+    }
+
+    .wheel-current {
+      min-height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-current strong {
+      color: var(--ink);
+      font-size: 27px;
+      line-height: 1;
+      font-weight: 760;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wheel-current span {
+      margin-top: 5px;
+      color: var(--ink-soft);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .manual-status-title {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .manual-status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 8px 0 14px;
+    }
+
+    .manual-status-button {
+      min-height: 72px;
+      padding: 9px 6px;
+      border: 1.5px solid rgba(111, 75, 93, 0.08);
+      border-radius: 16px;
+      color: var(--ink-soft);
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .manual-status-button strong {
+      display: block;
+      font-size: 12px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .manual-status-button small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 8.5px;
+      line-height: 1.35;
+    }
+
+    .manual-status-button.is-selected {
+      border-color: rgba(233, 88, 134, 0.46);
+      color: var(--rose-deep);
+      background: #fff3f8;
+      box-shadow: 0 6px 16px rgba(233, 88, 134, 0.08);
+    }
+
+    .manual-end-row {
+      border-top: 1px solid var(--line);
+    }
+
+    .manual-end-row strong {
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .manual-last-used {
+      min-height: 51px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .manual-last-used > div {
+      display: flex;
+      gap: 7px;
+    }
+
+    .manual-last-used button {
+      min-width: 52px;
+      height: 34px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--muted);
+      background: #f7f0f3;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .manual-last-used button.is-selected {
+      color: var(--rose-deep);
+      background: #ffe8f1;
+    }
+
+    .manual-note-field {
+      display: block;
+      margin-top: 13px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .manual-note-field textarea {
+      width: 100%;
+      min-height: 66px;
+      margin-top: 6px;
+      padding: 10px 11px;
+      border: 1px solid rgba(117, 79, 97, 0.11);
+      border-radius: 13px;
+      outline: 0;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.45;
+      resize: vertical;
     }
 
     .cta-dock {
@@ -2878,12 +3124,16 @@
     .day-timeline {
       position: relative;
       min-height: 70px;
+      padding: 6px 12px 8px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.74);
+      box-shadow: 0 7px 24px rgba(107, 65, 84, 0.045);
     }
 
     .day-timeline::before {
       content: "";
       position: absolute;
-      left: 61px;
+      left: 81px;
       top: 24px;
       bottom: 24px;
       width: 1px;
@@ -2926,6 +3176,20 @@
     .day-timeline .record-copy span {
       font-size: 10.5px;
       line-height: 1.5;
+    }
+
+    .day-timeline .record-copy .record-relative {
+      display: inline-block;
+      width: max-content;
+      max-width: 100%;
+      margin-top: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--rose-deep);
+      background: #ffe8f1;
+      font-size: 9.5px;
+      font-weight: 680;
+      line-height: 1.15;
     }
 
     .day-timeline .record-delete {
@@ -4226,6 +4490,7 @@
           </div>
           <div class="side-picker">
             <button class="side-button is-idle" type="button" data-side="left" aria-label="左侧开始">
+              <span class="last-side-badge" data-last-side="left" hidden>上次</span>
               <span class="side-label">左侧</span>
               <span class="side-main">
                 <span class="side-icon" aria-hidden="true">▶</span>
@@ -4234,6 +4499,7 @@
               <span class="side-sub" id="leftSideSub">点击开始</span>
             </button>
             <button class="side-button is-idle" type="button" data-side="right" aria-label="右侧开始">
+              <span class="last-side-badge" data-last-side="right" hidden>上次</span>
               <span class="side-label">右侧</span>
               <span class="side-main">
                 <span class="side-icon" aria-hidden="true">▶</span>
@@ -4269,49 +4535,86 @@
         <div id="manualPanel" hidden>
           <section class="manual-card">
             <h2>手动补记一次</h2>
-            <p>填左右两侧各吃了多久、其中多少时间在有效吃奶。其余时间会先记为安抚 / 睡着。</p>
+            <p>选择开始时间，再上下调整左右时长和本次吃奶情况。</p>
 
-            <div class="manual-side-card">
-              <div class="manual-side-title">左侧</div>
-              <div class="manual-fields">
-                <label class="manual-field">
-                  总时长
-                  <span class="number-wrap">
-                    <input id="manualLeftTotal" type="number" inputmode="numeric" min="0" max="180" value="0" aria-label="左侧总时长，分钟">
-                    <span>分钟</span>
-                  </span>
-                </label>
-                <label class="manual-field">
-                  有效吃奶
-                  <span class="number-wrap">
-                    <input id="manualLeftEffective" type="number" inputmode="numeric" min="0" max="180" value="0" aria-label="左侧有效吃奶，分钟">
-                    <span>分钟</span>
-                  </span>
-                </label>
+            <div class="manual-form-row">
+              <span>开始时间</span>
+              <label class="manual-time-picker">
+                <input id="manualStartTime" type="time">
+                <strong id="manualStartTimeText">请选择</strong>
+                <em aria-hidden="true">›</em>
+              </label>
+            </div>
+
+            <div class="manual-form-row manual-duration-heading">
+              <span>喂奶时长</span>
+              <small>点击上下数字调整</small>
+            </div>
+
+            <div class="manual-wheel-grid">
+              <div class="duration-wheel" data-duration-wheel="left" tabindex="0" aria-label="左侧喂奶时长">
+                <button class="wheel-step" type="button" data-wheel-side="left" data-wheel-delta="1" aria-label="左侧增加一分钟">
+                  <span id="manualLeftUp">1</span>
+                </button>
+                <div class="wheel-current">
+                  <strong id="manualLeftValue">0</strong>
+                  <span>左侧 · 分钟</span>
+                </div>
+                <button class="wheel-step" type="button" data-wheel-side="left" data-wheel-delta="-1" aria-label="左侧减少一分钟">
+                  <span id="manualLeftDown">0</span>
+                </button>
+              </div>
+
+              <div class="duration-wheel" data-duration-wheel="right" tabindex="0" aria-label="右侧喂奶时长">
+                <button class="wheel-step" type="button" data-wheel-side="right" data-wheel-delta="1" aria-label="右侧增加一分钟">
+                  <span id="manualRightUp">1</span>
+                </button>
+                <div class="wheel-current">
+                  <strong id="manualRightValue">0</strong>
+                  <span>右侧 · 分钟</span>
+                </div>
+                <button class="wheel-step" type="button" data-wheel-side="right" data-wheel-delta="-1" aria-label="右侧减少一分钟">
+                  <span id="manualRightDown">0</span>
+                </button>
               </div>
             </div>
 
-            <div class="manual-side-card">
-              <div class="manual-side-title">右侧</div>
-              <div class="manual-fields">
-                <label class="manual-field">
-                  总时长
-                  <span class="number-wrap">
-                    <input id="manualRightTotal" type="number" inputmode="numeric" min="0" max="180" value="0" aria-label="右侧总时长，分钟">
-                    <span>分钟</span>
-                  </span>
-                </label>
-                <label class="manual-field">
-                  有效吃奶
-                  <span class="number-wrap">
-                    <input id="manualRightEffective" type="number" inputmode="numeric" min="0" max="180" value="0" aria-label="右侧有效吃奶，分钟">
-                    <span>分钟</span>
-                  </span>
-                </label>
+            <div class="manual-form-row manual-status-title">
+              <span>本次吃奶情况</span>
+              <small>只选一个</small>
+            </div>
+            <div class="manual-status-grid">
+              <button class="manual-status-button is-selected" type="button" data-manual-status="effective" aria-pressed="true">
+                <strong>有效吃奶</strong>
+                <small>大部分时间在吞咽</small>
+              </button>
+              <button class="manual-status-button" type="button" data-manual-status="resting" aria-pressed="false">
+                <strong>安抚 / 睡着</strong>
+                <small>轻吸、含着或睡着</small>
+              </button>
+              <button class="manual-status-button" type="button" data-manual-status="crying" aria-pressed="false">
+                <strong>哭闹较多</strong>
+                <small>哭闹、烦躁、扭动</small>
+              </button>
+            </div>
+
+            <div class="manual-form-row manual-end-row">
+              <span>结束时间</span>
+              <strong id="manualEndTime">—</strong>
+            </div>
+
+            <div class="manual-last-used">
+              <span>最后使用</span>
+              <div>
+                <button type="button" data-manual-last-side="left" aria-pressed="false">左</button>
+                <button type="button" data-manual-last-side="right" aria-pressed="true">右</button>
               </div>
             </div>
 
-            <div class="manual-note">有效吃奶时长不会超过这一侧的总时长；如果只是补记，不需要还原中间每次状态切换。</div>
+            <label class="manual-note-field">
+              备注（可选）
+              <textarea id="manualNoteInput" rows="2" maxlength="200" placeholder="比如：吃吃停停、中途换过尿布"></textarea>
+            </label>
           </section>
         </div>
       </div>
@@ -5316,13 +5619,24 @@
         leftSideSub: $("#leftSideSub"),
         rightSideSub: $("#rightSideSub"),
         sideButtons: $$(".side-button"),
+        lastSideBadges: $$("[data-last-side]"),
         statusButtons: $$(".status-button"),
         sideHint: $("#sideHint"),
         endButton: $("#endButton"),
-        manualLeftTotal: $("#manualLeftTotal"),
-        manualLeftEffective: $("#manualLeftEffective"),
-        manualRightTotal: $("#manualRightTotal"),
-        manualRightEffective: $("#manualRightEffective"),
+        manualStartTime: $("#manualStartTime"),
+        manualStartTimeText: $("#manualStartTimeText"),
+        manualLeftValue: $("#manualLeftValue"),
+        manualLeftUp: $("#manualLeftUp"),
+        manualLeftDown: $("#manualLeftDown"),
+        manualRightValue: $("#manualRightValue"),
+        manualRightUp: $("#manualRightUp"),
+        manualRightDown: $("#manualRightDown"),
+        manualWheelSteps: $$("[data-wheel-side]"),
+        manualWheels: $$("[data-duration-wheel]"),
+        manualStatusButtons: $$("[data-manual-status]"),
+        manualEndTime: $("#manualEndTime"),
+        manualLastSideButtons: $$("[data-manual-last-side]"),
+        manualNoteInput: $("#manualNoteInput"),
         summaryTotal: $("#summaryTotal"),
         summaryEffective: $("#summaryEffective"),
         summaryEffectivePercent: $("#summaryEffectivePercent"),
@@ -5392,6 +5706,10 @@
       const state = {
         view: "timer",
         mode: "timer",
+        manualLeftMin: 0,
+        manualRightMin: 0,
+        manualStatus: "effective",
+        manualLastSide: "right",
         activeSide: null,
         currentStatus: "effective",
         paused: false,
@@ -5482,6 +5800,19 @@
         return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
       }
 
+      function formatRelativeTime(timestamp) {
+        const diffSeconds = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
+        if (diffSeconds < 60) return "刚刚";
+        const minutes = Math.floor(diffSeconds / 60);
+        if (minutes < 60) return `${minutes}分钟前`;
+        const hours = Math.floor(minutes / 60);
+        if (hours < 24) return `${hours}小时前`;
+        const days = Math.floor(hours / 24);
+        if (days < 7) return `${days}天前`;
+        const date = new Date(timestamp);
+        return `${date.getMonth() + 1}月${date.getDate()}日`;
+      }
+
       function formatTodayTitle(timestamp = Date.now()) {
         const date = new Date(timestamp);
         const weekdays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
@@ -5532,6 +5863,7 @@
               : "未补配方奶");
           }
           if (record.cue && CUE_LABELS[record.cue]) parts.push(CUE_LABELS[record.cue]);
+          if (record.note) parts.push(`备注：${record.note}`);
           return parts.join(" · ");
         }
         if (record.type === "breast-bottle" || record.type === "formula") {
@@ -5576,7 +5908,10 @@
         title.textContent = recordTitle(record);
         const detail = document.createElement("span");
         detail.textContent = describeRecord(record);
-        copy.append(title, detail);
+        const relative = document.createElement("span");
+        relative.className = "record-relative";
+        relative.textContent = formatRelativeTime(record.at);
+        copy.append(title, detail, relative);
 
         const time = document.createElement("span");
         time.className = "record-time";
@@ -6522,19 +6857,21 @@
           timeNode.textContent = formatTime(sums.byStatus[status]);
         });
 
+        const lastUsedSide = getLastUsedSide();
+        elements.lastSideBadges.forEach((badge) => {
+          badge.hidden = Boolean(state.activeSide) ||
+            sums.total > 0 ||
+            !lastUsedSide ||
+            badge.dataset.lastSide !== lastUsedSide;
+        });
+
         renderTimeline(elements.timelineBar, state.segments);
         elements.endButton.disabled = state.mode === "timer" ? sums.total <= 0 : manualTotalMinutes() <= 0;
         elements.endButton.textContent = state.mode === "timer" ? "结束并总结" : "生成总结";
       }
 
       function manualTotalMinutes() {
-        return numberValue(elements.manualLeftTotal) + numberValue(elements.manualRightTotal);
-      }
-
-      function numberValue(input) {
-        const value = Number(input.value);
-        if (!Number.isFinite(value)) return 0;
-        return Math.max(0, Math.min(180, Math.round(value)));
+        return state.manualLeftMin + state.manualRightMin;
       }
 
       function syncSliderFromInput(input, slider) {
@@ -6587,28 +6924,86 @@
         });
       }
 
-      function normalizeManualPair(totalInput, effectiveInput) {
-        let total = numberValue(totalInput);
-        let effective = numberValue(effectiveInput);
-        totalInput.value = String(total);
-        if (effective > total) effective = total;
-        effectiveInput.value = String(effective);
+      function getLastUsedSide() {
+        const last = state.records
+          .filter((record) => record.type === "breast-direct")
+          .sort((a, b) => b.at - a.at)[0];
+        if (!last) return null;
+        if (last.lastSide === "left" || last.lastSide === "right") return last.lastSide;
+        const left = Number(last.leftSec) || 0;
+        const right = Number(last.rightSec) || 0;
+        if (left > 0 && right <= 0) return "left";
+        if (right > 0 && left <= 0) return "right";
+        return null;
+      }
+
+      function formatTimeInputValue(timestamp) {
+        const date = new Date(timestamp);
+        const pad = (value) => String(value).padStart(2, "0");
+        return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+      }
+
+      function manualStartTimestamp() {
+        const value = elements.manualStartTime.value;
+        if (!/^\d{2}:\d{2}$/.test(value)) return NaN;
+        const [hours, minutes] = value.split(":").map(Number);
+        const date = new Date();
+        date.setHours(hours, minutes, 0, 0);
+        return date.getTime();
+      }
+
+      function renderManualForm() {
+        elements.manualLeftValue.textContent = String(state.manualLeftMin);
+        elements.manualLeftUp.textContent = String(state.manualLeftMin + 1);
+        elements.manualLeftDown.textContent = String(Math.max(0, state.manualLeftMin - 1));
+        elements.manualRightValue.textContent = String(state.manualRightMin);
+        elements.manualRightUp.textContent = String(state.manualRightMin + 1);
+        elements.manualRightDown.textContent = String(Math.max(0, state.manualRightMin - 1));
+        const startValue = elements.manualStartTime.value;
+        elements.manualStartTimeText.textContent = startValue || "请选择";
+        elements.manualStatusButtons.forEach((button) => {
+          const selected = button.dataset.manualStatus === state.manualStatus;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        elements.manualLastSideButtons.forEach((button) => {
+          const selected = button.dataset.manualLastSide === state.manualLastSide;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        const start = manualStartTimestamp();
+        const total = manualTotalMinutes();
+        if (Number.isFinite(start) && total > 0) {
+          elements.manualEndTime.textContent = formatTimeInputValue(start + total * 60000);
+        } else {
+          elements.manualEndTime.textContent = "—";
+        }
+      }
+
+      function initializeManualForm() {
+        if (!elements.manualStartTime.value) {
+          elements.manualStartTime.value = formatTimeInputValue(Date.now());
+        }
+        if (!state.manualLastSide || !getLastUsedSide()) {
+          state.manualLastSide = getLastUsedSide() || "right";
+        } else {
+          state.manualLastSide = getLastUsedSide() || state.manualLastSide;
+        }
+        renderManualForm();
+      }
+
+      function adjustManualDuration(side, delta) {
+        if (side === "left") state.manualLeftMin = Math.max(0, Math.min(120, state.manualLeftMin + delta));
+        if (side === "right") state.manualRightMin = Math.max(0, Math.min(120, state.manualRightMin + delta));
+        renderManualForm();
+        renderTimer();
       }
 
       function manualStateFromForm() {
-        normalizeManualPair(elements.manualLeftTotal, elements.manualLeftEffective);
-        normalizeManualPair(elements.manualRightTotal, elements.manualRightEffective);
-        const leftTotal = numberValue(elements.manualLeftTotal);
-        const leftEffective = numberValue(elements.manualLeftEffective);
-        const rightTotal = numberValue(elements.manualRightTotal);
-        const rightEffective = numberValue(elements.manualRightEffective);
-
         const durations = emptyDurations();
-        durations.left.effective = leftEffective * 60;
-        durations.left.resting = Math.max(0, leftTotal - leftEffective) * 60;
-        durations.right.effective = rightEffective * 60;
-        durations.right.resting = Math.max(0, rightTotal - rightEffective) * 60;
-
+        const status = state.manualStatus;
+        durations.left[status] = state.manualLeftMin * 60;
+        durations.right[status] = state.manualRightMin * 60;
         return { durations, segments: [] };
       }
 
@@ -6627,6 +7022,7 @@
         elements.manualTab.setAttribute("aria-selected", String(!isTimer));
         elements.timerPanel.hidden = !isTimer;
         elements.manualPanel.hidden = isTimer;
+        if (!isTimer) initializeManualForm();
         renderTimer();
       }
 
@@ -6649,16 +7045,24 @@
           };
         } else {
           const manual = manualStateFromForm();
-          const total = numberValue(elements.manualLeftTotal) + numberValue(elements.manualRightTotal);
+          const total = manualTotalMinutes();
           if (total <= 0) {
-            showToast("先填写至少一侧的时长");
+            showToast("先把左侧或右侧的时长调到至少1分钟");
+            return;
+          }
+          const start = manualStartTimestamp();
+          if (!Number.isFinite(start)) {
+            showToast("请选择开始时间");
             return;
           }
           state.summary = {
             sourceMode: "manual",
-            lastSide: null,
+            lastSide: state.manualLastSide,
             durations: manual.durations,
-            segments: []
+            segments: [],
+            startedAt: start,
+            endedAt: start + total * 60000,
+            note: elements.manualNoteInput.value.trim()
           };
         }
         state.postFeedCue = null;
@@ -7780,19 +8184,25 @@
             ? state.topUp.actualConsumed
             : undefined;
           const feedFeatures = getCurrentFeedFeatures();
+          const recordAt = state.summary.sourceMode === "manual" && Number.isFinite(state.summary.startedAt)
+            ? state.summary.startedAt
+            : Date.now();
           addDailyRecord({
             type: "breast-direct",
-            at: Date.now(),
+            at: recordAt,
+            endedAt: state.summary.endedAt,
             effectiveSec: sums.effective,
             totalSec: sums.total,
             leftSec: sums.bySide.left,
             rightSec: sums.bySide.right,
+            lastSide: state.summary.lastSide || (sums.bySide.right > 0 ? "right" : "left"),
             ratio: feedFeatures.ratio,
             longestEffectiveSec: feedFeatures.longestEffectiveSec,
             sides: feedFeatures.sides,
             cryingSec: feedFeatures.cryingSec,
             formulaTopUpMl,
-            cue: state.postFeedCue
+            cue: state.postFeedCue,
+            note: state.summary.note || ""
           });
           state.summary.saved = true;
         }
@@ -7828,14 +8238,13 @@
         state.postFeedCue = null;
         state.topUp = null;
         resetCalculatorForm();
-        [
-          elements.manualLeftTotal,
-          elements.manualLeftEffective,
-          elements.manualRightTotal,
-          elements.manualRightEffective
-        ].forEach((input) => {
-          input.value = "0";
-        });
+        state.manualLeftMin = 0;
+        state.manualRightMin = 0;
+        state.manualStatus = "effective";
+        state.manualLastSide = getLastUsedSide() || "right";
+        elements.manualStartTime.value = "";
+        elements.manualNoteInput.value = "";
+        renderManualForm();
       }
 
       function resetCalculatorForm() {
@@ -8027,19 +8436,46 @@
       elements.timerTab.addEventListener("click", () => setMode("timer"));
       elements.manualTab.addEventListener("click", () => setMode("manual"));
 
-      [
-        [elements.manualLeftTotal, elements.manualLeftEffective],
-        [elements.manualRightTotal, elements.manualRightEffective]
-      ].forEach(([totalInput, effectiveInput]) => {
-        totalInput.addEventListener("input", () => {
-          normalizeManualPair(totalInput, effectiveInput);
-          renderTimer();
-        });
-        effectiveInput.addEventListener("input", () => {
-          normalizeManualPair(totalInput, effectiveInput);
-          renderTimer();
+      elements.manualWheelSteps.forEach((button) => {
+        button.addEventListener("click", () => {
+          adjustManualDuration(button.dataset.wheelSide, Number(button.dataset.wheelDelta));
         });
       });
+      elements.manualWheels.forEach((wheel) => {
+        const side = wheel.dataset.durationWheel;
+        let startY = null;
+        wheel.addEventListener("wheel", (event) => {
+          event.preventDefault();
+          adjustManualDuration(side, event.deltaY < 0 ? 1 : -1);
+        }, { passive: false });
+        wheel.addEventListener("pointerdown", (event) => {
+          if (event.target.closest(".wheel-step")) return;
+          startY = event.clientY;
+        });
+        wheel.addEventListener("pointerup", (event) => {
+          if (startY === null) return;
+          const delta = startY - event.clientY;
+          startY = null;
+          if (Math.abs(delta) >= 12) adjustManualDuration(side, delta > 0 ? 1 : -1);
+        });
+        wheel.addEventListener("pointercancel", () => {
+          startY = null;
+        });
+      });
+      elements.manualStatusButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          state.manualStatus = button.dataset.manualStatus;
+          renderManualForm();
+        });
+      });
+      elements.manualLastSideButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          state.manualLastSide = button.dataset.manualLastSide;
+          renderManualForm();
+        });
+      });
+      elements.manualStartTime.addEventListener("input", renderManualForm);
+      elements.manualStartTime.addEventListener("change", renderManualForm);
 
       elements.postFeedButtons.forEach((button) => {
         button.addEventListener("click", () => {
