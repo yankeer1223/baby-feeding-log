@@ -2901,11 +2901,11 @@
 
     .slider-scale {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(9, 1fr);
       align-items: end;
       margin: -7px 0 0;
       color: #b9aab2;
-      font-size: 10px;
+      font-size: 8.5px;
       text-align: center;
       font-variant-numeric: tabular-nums;
     }
@@ -2917,7 +2917,7 @@
 
     .slider-scale span.is-current {
       color: var(--rose-deep);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 760;
     }
 
@@ -2966,15 +2966,14 @@
       position: absolute;
       bottom: 0;
       width: 1px;
-      height: 14px;
-      background: rgba(177, 143, 160, 0.28);
+      height: 10px;
+      background: rgba(177, 143, 160, 0.24);
       transform: translateX(-50%);
-      transition: left 90ms ease-out;
     }
 
     .ruler-tick.is-major {
-      height: 31px;
-      background: rgba(168, 132, 150, 0.48);
+      height: 27px;
+      background: rgba(168, 132, 150, 0.46);
     }
 
     .ruler-pointer {
@@ -6333,14 +6332,14 @@
         if (isAmount) {
           elements.editAmountLabel.textContent = record.type === "formula" ? "实际喝入的配方奶" : "实际喝入的母乳";
           elements.editAmountInput.value = record.amountMl ?? "";
-          elements.editAmountSlider.value = String(Math.min(240, Math.round((Number(record.amountMl) || 0) / 5) * 5));
+          elements.editAmountSlider.value = String(Math.min(240, Math.round(Number(record.amountMl) || 0)));
           renderSliderWindow(elements.editAmountSlider);
         }
         if (isDirect) {
           elements.editDirectTotal.value = String(Math.round(((Number(record.totalSec) || 0) / 60) * 10) / 10);
           elements.editDirectEffective.value = String(Math.round(((Number(record.effectiveSec) || 0) / 60) * 10) / 10);
           elements.editTopUpInput.value = Number.isFinite(record.formulaTopUpMl) ? String(record.formulaTopUpMl) : "";
-          elements.editTopUpSlider.value = String(Math.min(240, Math.round((Number(record.formulaTopUpMl) || 0) / 5) * 5));
+          elements.editTopUpSlider.value = String(Math.min(240, Math.round(Number(record.formulaTopUpMl) || 0)));
           renderSliderWindow(elements.editTopUpSlider);
         }
         if (isDiaper) {
@@ -7033,7 +7032,7 @@
         if (!Number.isFinite(value)) return;
         const min = Number(slider.min) || 0;
         const max = Number(slider.max) || 300;
-        slider.value = String(Math.max(min, Math.min(max, Math.round(value / 5) * 5)));
+        slider.value = String(Math.max(min, Math.min(max, Math.round(value))));
         renderSliderWindow(slider);
       }
 
@@ -7054,7 +7053,7 @@
         const current = Number(slider.value) || 0;
         if (scale) {
           scale.replaceChildren();
-          for (let offset = -10; offset <= 10; offset += 5) {
+          for (let offset = -20; offset <= 20; offset += 5) {
             const value = current + offset;
             const label = document.createElement("span");
             label.textContent = value >= min && value <= max ? String(value) : "";
@@ -7063,13 +7062,20 @@
           }
         }
         const shell = slider.closest(".ruler-slider");
-        if (shell) {
+        if (shell && shell._tickMap) {
           shell.setAttribute("aria-valuenow", String(current));
-          shell.querySelectorAll(".ruler-tick").forEach((tick) => {
-            const value = Number(tick.dataset.value);
-            const delta = value - current;
-            tick.style.left = `calc(50% + ${delta * 5}%)`;
+          (shell._visibleTicks || []).forEach((tick) => {
+            tick.hidden = true;
           });
+          const visibleTicks = [];
+          for (let value = Math.max(min, current - 24); value <= Math.min(max, current + 24); value += 1) {
+            const tick = shell._tickMap.get(value);
+            if (!tick) continue;
+            tick.hidden = false;
+            tick.style.left = `calc(50% + ${(value - current) * 2.5}%)`;
+            visibleTicks.push(tick);
+          }
+          shell._visibleTicks = visibleTicks;
         }
       }
 
@@ -7081,13 +7087,17 @@
         shell.setAttribute("aria-label", slider.getAttribute("aria-label") || "滑动调整奶量");
         shell.setAttribute("aria-valuemin", slider.min);
         shell.setAttribute("aria-valuemax", slider.max);
+        slider.step = "1";
 
         const ticks = document.createElement("div");
         ticks.className = "ruler-ticks";
-        for (let value = Number(slider.min) || 0; value <= (Number(slider.max) || 240); value += 5) {
+        const tickMap = new Map();
+        for (let value = Number(slider.min) || 0; value <= (Number(slider.max) || 240); value += 1) {
           const tick = document.createElement("i");
-          tick.className = `ruler-tick${value % 10 === 0 ? " is-major" : ""}`;
+          tick.className = `ruler-tick${value % 5 === 0 ? " is-major" : ""}`;
           tick.dataset.value = String(value);
+          tick.hidden = true;
+          tickMap.set(value, tick);
           ticks.appendChild(tick);
         }
         const pointer = document.createElement("i");
@@ -7095,13 +7105,14 @@
         pointer.setAttribute("aria-hidden", "true");
         slider.parentNode.insertBefore(shell, slider);
         shell.append(ticks, slider, pointer);
+        shell._tickMap = tickMap;
         slider.tabIndex = -1;
         slider.setAttribute("aria-hidden", "true");
 
         const applyValue = (value) => {
           const min = Number(slider.min) || 0;
           const max = Number(slider.max) || 240;
-          const next = Math.max(min, Math.min(max, Math.round(value / 5) * 5));
+          const next = Math.max(min, Math.min(max, Math.round(value)));
           slider.value = String(next);
           input.value = String(next);
           renderSliderWindow(slider);
@@ -7120,6 +7131,15 @@
         });
 
         let drag = null;
+        let pendingX = null;
+        let frameId = null;
+        const updateDrag = () => {
+          frameId = null;
+          if (!drag || pendingX === null) return;
+          const units = Math.round((pendingX - drag.startX) / (drag.width / 40));
+          pendingX = null;
+          applyValue(drag.startValue + units);
+        };
         shell.addEventListener("pointerdown", (event) => {
           drag = {
             pointerId: event.pointerId,
@@ -7132,26 +7152,31 @@
         });
         shell.addEventListener("pointermove", (event) => {
           if (!drag || event.pointerId !== drag.pointerId) return;
-          const steps = Math.round((event.clientX - drag.startX) / (drag.width * 0.25));
-          applyValue(drag.startValue + steps * 5);
+          pendingX = event.clientX;
+          if (frameId === null) frameId = requestAnimationFrame(updateDrag);
         });
         const finishDrag = (event) => {
           if (!drag || event.pointerId !== drag.pointerId) return;
+          if (frameId !== null) {
+            cancelAnimationFrame(frameId);
+            frameId = null;
+          }
+          pendingX = null;
           drag = null;
         };
         shell.addEventListener("pointerup", finishDrag);
         shell.addEventListener("pointercancel", finishDrag);
         shell.addEventListener("wheel", (event) => {
           event.preventDefault();
-          applyValue((Number(slider.value) || 0) + (event.deltaY < 0 ? 5 : -5));
+          applyValue((Number(slider.value) || 0) + (event.deltaY < 0 ? 1 : -1));
         }, { passive: false });
         shell.addEventListener("keydown", (event) => {
           if (event.key === "ArrowRight" || event.key === "ArrowUp") {
             event.preventDefault();
-            applyValue((Number(slider.value) || 0) + 5);
+            applyValue((Number(slider.value) || 0) + 1);
           } else if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
             event.preventDefault();
-            applyValue((Number(slider.value) || 0) - 5);
+            applyValue((Number(slider.value) || 0) - 1);
           } else if (event.key === "Home") {
             event.preventDefault();
             applyValue(Number(slider.min) || 0);
