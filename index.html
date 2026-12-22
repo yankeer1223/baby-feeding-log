@@ -1697,7 +1697,15 @@
     }
 
     .feedback-card .choice-row {
-      margin-top: 10px;
+      margin-top: 8px;
+    }
+
+    .feedback-cue-label {
+      display: block;
+      margin-top: 13px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 600;
     }
 
     .feedback-card .choice-chip {
@@ -2344,6 +2352,11 @@
       background: #ffefdc;
     }
 
+    .record-icon.diaper {
+      color: #a97831;
+      background: #fff2d7;
+    }
+
     .record-copy {
       min-width: 0;
       flex: 1 1 auto;
@@ -2564,6 +2577,843 @@
       line-height: 1.55;
     }
 
+    .formula-estimate-entry {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    .formula-reference-card {
+      padding: 17px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background:
+        radial-gradient(circle at 95% 0%, rgba(255, 216, 231, 0.72), transparent 35%),
+        rgba(255, 255, 255, 0.84);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .formula-reference-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .formula-reference-head span {
+      color: var(--rose-deep);
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+    }
+
+    .formula-reference-head h2 {
+      margin: 5px 0 0;
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 750;
+    }
+
+    .formula-reference-head strong {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--rose-deep);
+      background: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 2px 9px rgba(111, 66, 88, 0.06);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .formula-reference-card > p {
+      margin: 10px 0 0;
+      color: var(--ink-soft);
+      font-size: 11px;
+      line-height: 1.58;
+    }
+
+    /* 首页：日期、汇总、时间线与快捷栏 */
+    #homeView .scroll {
+      padding-bottom: 112px;
+    }
+
+    .date-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 2px 0 12px;
+    }
+
+    .date-switcher > button {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.68);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .date-switcher > button:disabled {
+      opacity: 0.28;
+    }
+
+    .date-picker-button {
+      position: relative;
+      min-width: 170px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 6px 18px rgba(110, 65, 87, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .date-picker-button input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .daily-summary-card {
+      padding: 16px 17px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 8px 26px rgba(107, 65, 84, 0.07);
+    }
+
+    .daily-summary-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .daily-summary-row + .daily-summary-row {
+      margin-top: 7px;
+    }
+
+    .daily-summary-row i {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: #c9bbc3;
+    }
+
+    .daily-summary-row.direct i {
+      background: var(--effective);
+    }
+
+    .daily-summary-row.bottle i {
+      background: #e7a13e;
+    }
+
+    .daily-summary-row.formula i {
+      background: var(--crying);
+    }
+
+    .daily-summary-row.diaper i {
+      background: #d6a04c;
+    }
+
+    .timeline-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 18px 4px 6px;
+    }
+
+    .timeline-heading h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 740;
+    }
+
+    .timeline-heading span {
+      color: var(--muted);
+      font-size: 10.5px;
+    }
+
+    .day-timeline {
+      position: relative;
+      min-height: 70px;
+    }
+
+    .day-timeline::before {
+      content: "";
+      position: absolute;
+      left: 61px;
+      top: 24px;
+      bottom: 24px;
+      width: 1px;
+      background: rgba(138, 108, 124, 0.16);
+      pointer-events: none;
+    }
+
+    .day-timeline .record-row {
+      position: relative;
+      padding: 10px 0;
+      border-radius: 0;
+      background: transparent;
+      gap: 9px;
+    }
+
+    .day-timeline .record-time {
+      order: -2;
+      width: 43px;
+      flex: 0 0 43px;
+      padding-top: 9px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .day-timeline .record-icon {
+      order: -1;
+      z-index: 1;
+      box-shadow: 0 0 0 4px #fff8fa;
+    }
+
+    .day-timeline .record-copy {
+      padding-top: 2px;
+    }
+
+    .day-timeline .record-copy strong {
+      font-size: 13.5px;
+    }
+
+    .day-timeline .record-copy span {
+      font-size: 10.5px;
+      line-height: 1.5;
+    }
+
+    .day-timeline .record-delete {
+      align-self: center;
+    }
+
+    .day-timeline .today-empty {
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .home-dock {
+      position: absolute;
+      z-index: 12;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 9px 10px var(--safe-bottom);
+      border-top: 1px solid rgba(110, 72, 91, 0.07);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 -10px 30px rgba(102, 61, 81, 0.08);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      backdrop-filter: blur(20px);
+    }
+
+    .home-dock button {
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      color: var(--ink-soft);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 9.5px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .dock-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .dock-icon.direct {
+      color: #d94373;
+      background: #ffe5ee;
+    }
+
+    .dock-icon.formula {
+      color: #8a6530;
+      background: #ffefd6;
+    }
+
+    .dock-icon.bottle {
+      color: #a44b72;
+      background: #ffe8f2;
+    }
+
+    .dock-icon.diaper {
+      color: #a97831;
+      background: #fff2d7;
+    }
+
+    .dock-icon.analysis {
+      color: #6f67ae;
+      background: #ede9ff;
+    }
+
+    .diaper-card {
+      padding: 18px 17px 17px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .diaper-card h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 750;
+    }
+
+    .diaper-card > p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .diaper-type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .diaper-type-button {
+      min-height: 76px;
+      padding: 11px;
+      border: 1.5px solid rgba(111, 75, 93, 0.09);
+      border-radius: 18px;
+      color: var(--ink);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 150ms ease, background 150ms ease;
+    }
+
+    .diaper-type-button:active {
+      transform: scale(0.98);
+    }
+
+    .diaper-type-button.is-selected {
+      border-color: rgba(233, 88, 134, 0.48);
+      background: #fff4f8;
+    }
+
+    .diaper-type-icon {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .diaper-type-icon.wet {
+      color: #4f8eb7;
+      background: #e6f4fb;
+    }
+
+    .diaper-type-icon.dirty {
+      color: #9a6a3c;
+      background: #ffefdc;
+    }
+
+    .diaper-type-button strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 720;
+    }
+
+    .diaper-type-button small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .poop-tag-section {
+      margin-top: 15px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      animation: reveal 200ms ease both;
+    }
+
+    .poop-tag-section > label {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 680;
+    }
+
+    .poop-tag-section .choice-row {
+      margin-top: 9px;
+    }
+
+    .poop-tag-section .choice-chip {
+      min-height: 37px;
+      padding: 0 13px;
+      font-size: 12px;
+    }
+
+    .diaper-note-field {
+      display: block;
+      margin-top: 15px;
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 630;
+    }
+
+    .diaper-note-field textarea {
+      width: 100%;
+      min-height: 86px;
+      margin-top: 7px;
+      padding: 11px 12px;
+      border: 1px solid rgba(117, 79, 97, 0.11);
+      border-radius: 14px;
+      outline: 0;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .diaper-note-field textarea:focus {
+      border-color: rgba(233, 88, 134, 0.42);
+      box-shadow: 0 0 0 3px rgba(233, 88, 134, 0.08);
+    }
+
+    /* 喂养分析 */
+    .analysis-range {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+
+    .analysis-note {
+      padding: 14px 15px;
+      border-radius: 19px;
+      color: #78592f;
+      background: #fff8eb;
+      border: 1px solid rgba(219, 155, 66, 0.13);
+    }
+
+    .analysis-note strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 720;
+    }
+
+    .analysis-note p {
+      margin: 5px 0 0;
+      font-size: 10.8px;
+      line-height: 1.6;
+    }
+
+    .interval-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .interval-card {
+      padding: 15px;
+      border-radius: 19px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: #fff;
+      box-shadow: 0 7px 22px rgba(107, 65, 84, 0.055);
+    }
+
+    .interval-card.day {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(255, 225, 189, 0.58), transparent 42%),
+        #fff;
+    }
+
+    .interval-card.night {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(221, 215, 249, 0.72), transparent 42%),
+        #fff;
+    }
+
+    .interval-card span {
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 650;
+    }
+
+    .interval-card strong {
+      display: block;
+      margin-top: 6px;
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1.15;
+      font-weight: 760;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .interval-card small {
+      display: block;
+      margin-top: 5px;
+      color: var(--ink-soft);
+      font-size: 9.5px;
+      line-height: 1.35;
+    }
+
+    .analysis-long-gap {
+      margin-top: 10px;
+      padding: 14px 15px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.82);
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      box-shadow: 0 6px 20px rgba(107, 65, 84, 0.045);
+    }
+
+    .analysis-long-gap span {
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 650;
+    }
+
+    .analysis-long-gap strong {
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 760;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .analysis-long-gap small {
+      margin-left: auto;
+      color: var(--ink-soft);
+      font-size: 9.5px;
+      text-align: right;
+    }
+
+    .analysis-summary-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .analysis-card {
+      margin-top: 12px;
+      padding: 16px 15px 15px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 7px 24px rgba(107, 65, 84, 0.05);
+    }
+
+    .analysis-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .analysis-card-head h3 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 720;
+    }
+
+    .analysis-card-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.5;
+    }
+
+    .analysis-tag {
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--rose-deep);
+      background: #fff0f5;
+      font-size: 9.5px;
+      font-weight: 680;
+    }
+
+    .rhythm-legend,
+    .analysis-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 12px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 9.5px;
+    }
+
+    .rhythm-legend span,
+    .analysis-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .rhythm-legend i,
+    .analysis-legend i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .rhythm-legend i.direct {
+      background: var(--effective);
+    }
+
+    .rhythm-legend i.bottle,
+    .analysis-legend i.bottle {
+      background: #e7a13e;
+    }
+
+    .rhythm-legend i.formula,
+    .analysis-legend i.formula {
+      background: #8473c9;
+    }
+
+    .rhythm-axis {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 13px 0 4px 42px;
+      color: var(--muted);
+      font-size: 8.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rhythm-axis span {
+      white-space: nowrap;
+    }
+
+    .rhythm-chart {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .rhythm-row {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rhythm-row > span {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rhythm-track {
+      position: relative;
+      height: 27px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #fff4f8 0 66.666%, #ebe8fb 66.666% 100%);
+      overflow: hidden;
+    }
+
+    .rhythm-track::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(99, 77, 89, 0.07) calc(25% - 1px) 25%);
+      pointer-events: none;
+    }
+
+    .rhythm-dot {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 5px rgba(66, 46, 57, 0.16);
+    }
+
+    .rhythm-dot.breast-direct {
+      background: var(--effective);
+    }
+
+    .rhythm-dot.breast-bottle {
+      background: #e7a13e;
+    }
+
+    .rhythm-dot.formula {
+      background: #8473c9;
+    }
+
+    .analysis-bar-chart {
+      height: 132px;
+      margin-top: 12px;
+      padding-top: 6px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .analysis-bar-column {
+      min-width: 3px;
+      flex: 1 1 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: stretch;
+      gap: 2px;
+    }
+
+    .analysis-bar-stack {
+      min-height: 2px;
+      border-radius: 6px 6px 2px 2px;
+      display: flex;
+      flex-direction: column-reverse;
+      overflow: hidden;
+    }
+
+    .analysis-bar-stack span {
+      display: block;
+      width: 100%;
+    }
+
+    .analysis-bar-stack .formula-part {
+      background: #8473c9;
+    }
+
+    .analysis-bar-stack .bottle-part {
+      background: #e7a13e;
+    }
+
+    .analysis-bar-column.direct .analysis-bar-stack {
+      background: var(--effective);
+    }
+
+    .analysis-bar-column small {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 7.5px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .analysis-empty-chart {
+      width: 100%;
+      align-self: center;
+      color: var(--muted);
+      font-size: 10.5px;
+      text-align: center;
+    }
+
+    .analysis-structure,
+    .analysis-diaper {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .analysis-structure-row,
+    .analysis-diaper-row {
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: #fff7fa;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .analysis-structure-row strong,
+    .analysis-diaper-row strong {
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 720;
+    }
+
+    .analysis-tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .analysis-tag-cloud span {
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #8d6734;
+      background: #fff1d9;
+      font-size: 9.5px;
+      font-weight: 650;
+    }
+
+    .analysis-sources {
+      margin: 15px 4px 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.65;
+    }
+
+    .analysis-sources h3 {
+      margin: 0 0 5px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .analysis-sources p {
+      margin: 4px 0 0;
+    }
+
     .toast {
       position: absolute;
       z-index: 30;
@@ -2756,121 +3606,63 @@
 
     <section class="view" id="homeView">
       <div class="scroll">
-        <div class="home-intro">
-          <span>今天</span>
-          <h2>先记录这一餐</h2>
-          <p>选择喂养方式，或者快速记录尿尿和便便。</p>
+        <div class="date-switcher">
+          <button id="homePrevDateButton" type="button" aria-label="前一天">‹</button>
+          <label class="date-picker-button">
+            <input id="homeDateInput" type="date" aria-label="选择查看日期">
+            <span id="homeDateLabel">今天</span>
+          </label>
+          <button id="homeNextDateButton" type="button" aria-label="后一天">›</button>
         </div>
 
-        <div class="feed-method-list">
-          <button class="feed-method-card" type="button" data-feed-entry="direct">
-            <span class="feed-method-icon direct" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 20s-7.2-4.1-7.2-10.1A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.2 2.4C19.2 15.9 12 20 12 20Z"></path>
-                <path d="M8.7 12.2c.8.9 2 1.4 3.3 1.4s2.5-.5 3.3-1.4"></path>
-              </svg>
-            </span>
-            <span class="feed-method-copy">
-              <strong>母乳亲喂</strong>
-              <small id="directFeedHint">进入计时与状态记录</small>
-            </span>
-            <span class="feed-method-arrow" aria-hidden="true">›</span>
-          </button>
-
-          <button class="feed-method-card" type="button" data-feed-entry="breast-bottle">
-            <span class="feed-method-icon breast-bottle" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M9 3h6v3H9z"></path>
-                <path d="M8 6h8l1 4v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9z"></path>
-                <path d="M8 12h8M11 15h2"></path>
-              </svg>
-            </span>
-            <span class="feed-method-copy">
-              <strong>母乳瓶喂</strong>
-              <small>记录这一餐瓶喂了多少母乳</small>
-            </span>
-            <span class="feed-method-arrow" aria-hidden="true">›</span>
-          </button>
-
-          <button class="feed-method-card" type="button" data-feed-entry="formula">
-            <span class="feed-method-icon formula" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M6 9h12l-1 10H7L6 9Z"></path>
-                <path d="M8 9c0-3 1.7-5 4-5s4 2 4 5"></path>
-                <path d="M9 13h6M12 13v3"></path>
-              </svg>
-            </span>
-            <span class="feed-method-copy">
-              <strong>奶粉喂养</strong>
-              <small>记录这一餐喝了多少冲好的配方奶</small>
-            </span>
-            <span class="feed-method-arrow" aria-hidden="true">›</span>
-          </button>
-        </div>
-
-        <section class="daily-care-card">
-          <div class="daily-care-head">
-            <div>
-              <h3>尿尿和便便</h3>
-              <p id="homeCareCounts">今天还没有记录</p>
-            </div>
+        <section class="daily-summary-card">
+          <div class="daily-summary-row direct">
+            <i aria-hidden="true"></i>
+            <span id="homeDirectSummary">母乳亲喂 0次</span>
           </div>
-          <div class="care-buttons">
-            <button class="care-button" type="button" data-quick-care="pee">
-              <span class="care-button-icon pee" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 3.5c3.5 4.6 5.6 7.6 5.6 10.5a5.6 5.6 0 1 1-11.2 0c0-2.9 2.1-5.9 5.6-10.5Z"></path>
-                </svg>
-              </span>
-              <span>
-                <strong>尿尿</strong>
-                <small>点一下记为现在</small>
-              </span>
-            </button>
-            <button class="care-button" type="button" data-quick-care="poop">
-              <span class="care-button-icon poop" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M7.5 18.5h9a3 3 0 0 0 .3-6 3.4 3.4 0 0 0-2.1-5.2A3.7 3.7 0 0 0 8 8.4a3.2 3.2 0 0 0-.5 6.3 2.7 2.7 0 0 0 0 3.8Z"></path>
-                  <path d="M9 13.5c1 .7 2 1 3 1s2-.3 3-1"></path>
-                </svg>
-              </span>
-              <span>
-                <strong>便便</strong>
-                <small>点一下记为现在</small>
-              </span>
-            </button>
+          <div class="daily-summary-row bottle">
+            <i aria-hidden="true"></i>
+            <span id="homeBottleSummary">瓶喂母乳 0次 0ml</span>
+          </div>
+          <div class="daily-summary-row formula">
+            <i aria-hidden="true"></i>
+            <span id="homeFormulaSummary">配方奶 0次 0ml</span>
+          </div>
+          <div class="daily-summary-row diaper">
+            <i aria-hidden="true"></i>
+            <span id="homeDiaperSummary">换尿布 0次</span>
           </div>
         </section>
 
-        <section class="today-preview-card">
-          <div class="today-preview-head">
-            <div>
-              <h3 id="homeTodayHeadline">今天还没有记录</h3>
-              <p>所有喂养、尿尿和便便都会汇总在这里。</p>
-            </div>
-            <button id="openTodayButton" type="button">查看全部</button>
-          </div>
-          <div class="today-mini-stats">
-            <div class="today-mini-stat">
-              <span>母乳亲喂</span>
-              <strong id="homeDirectCount">0 次</strong>
-            </div>
-            <div class="today-mini-stat">
-              <span>瓶喂母乳</span>
-              <strong id="homeBottleMl">0 ml</strong>
-            </div>
-            <div class="today-mini-stat">
-              <span>配方奶</span>
-              <strong id="homeFormulaMl">0 ml</strong>
-            </div>
-            <div class="today-mini-stat">
-              <span>尿尿 / 便便</span>
-              <strong id="homeCareSummary">0 / 0 次</strong>
-            </div>
-          </div>
-          <div class="today-preview-list" id="homePreviewList"></div>
-        </section>
+        <div class="timeline-heading">
+          <h2 id="homeTimelineTitle">今天</h2>
+          <span id="homeTimelineCount">共 0 条</span>
+        </div>
+        <div class="day-timeline" id="homeTimeline"></div>
       </div>
+
+      <nav class="home-dock" aria-label="快速记录与功能入口">
+        <button type="button" data-home-action="direct">
+          <span class="dock-icon direct" aria-hidden="true">亲</span>
+          <span>母乳亲喂</span>
+        </button>
+        <button type="button" data-home-action="formula">
+          <span class="dock-icon formula" aria-hidden="true">奶</span>
+          <span>奶粉</span>
+        </button>
+        <button type="button" data-home-action="breast-bottle">
+          <span class="dock-icon bottle" aria-hidden="true">瓶</span>
+          <span>瓶喂母乳</span>
+        </button>
+        <button type="button" data-home-action="diaper">
+          <span class="dock-icon diaper" aria-hidden="true">布</span>
+          <span>换尿布</span>
+        </button>
+        <button type="button" data-home-action="analysis">
+          <span class="dock-icon analysis" aria-hidden="true">析</span>
+          <span>分析</span>
+        </button>
+      </nav>
     </section>
 
     <section class="view" id="timerView" hidden>
@@ -3052,7 +3844,7 @@
           <div class="review-head">
             <div>
               <h3>亲喂后，宝宝现在是什么状态？</h3>
-              <p>只选一次；后面的补奶估算会直接使用这个状态</p>
+              <p>可选；选了会让后面的补奶估算更贴近这次情况</p>
             </div>
           </div>
           <div class="choice-row" id="postFeedChoices" aria-label="亲喂后的宝宝状态">
@@ -3060,33 +3852,6 @@
             <button class="choice-chip" type="button" data-post-feed-cue="still-hungry">还在找奶</button>
             <button class="choice-chip" type="button" data-post-feed-cue="crying">哭闹难安抚</button>
             <button class="choice-chip" type="button" data-post-feed-cue="unsure">说不准</button>
-          </div>
-        </section>
-
-        <section class="review-card" id="spitCard">
-          <div class="review-head">
-            <div>
-              <h3>有没有吐奶？</h3>
-              <p>按实际看到的情况记，不需要估算毫升</p>
-            </div>
-          </div>
-          <div class="spit-choice" aria-label="本餐是否吐奶">
-            <button type="button" data-spit="no">没有</button>
-            <button type="button" data-spit="yes">吐了</button>
-          </div>
-
-          <div class="spit-details" id="spitDetails" hidden>
-            <label>大概多少（可选）</label>
-            <div class="choice-row" aria-label="吐奶量">
-              <button class="choice-chip" type="button" data-spit-amount="tiny">一点点</button>
-              <button class="choice-chip" type="button" data-spit-amount="some">吐出一口</button>
-              <button class="choice-chip" type="button" data-spit-amount="much">吐得比较多</button>
-            </div>
-            <div class="spit-info">
-              <strong>吐奶后，不需要自动多冲一点</strong>
-              <p>多数吐奶和胃容量小、反流有关，实际吐掉多少也很难估。下一顿仍按平时计划和宝宝的饥饿信号来，不把这次吐掉的量直接补回去；硬加量反而可能让吐奶更多。</p>
-              <p>如果反复大量吐奶、呈喷射状，或伴有精神差、尿量明显减少、体重增长不理想，请及时咨询儿科医生。</p>
-            </div>
           </div>
         </section>
 
@@ -3250,7 +4015,6 @@
           <div class="result-value is-message" id="calcResultValue">先记录本餐母乳量</div>
           <p class="result-explanation" id="calcResultExplanation">补齐宝宝信息，再选择本餐母乳量怎么记录。</p>
           <div class="result-basis" id="calcResultBasis">结果为冲好后的配方奶量，不是奶粉克数；先看宝宝饥饿和满足信号，不强迫喝完。</div>
-          <div class="result-spit-note" id="calcSpitNote" hidden>本餐有吐奶记录：计算不会自动为下一顿加量。</div>
         </section>
 
         <section class="calc-card history-card" id="historyCard" hidden>
@@ -3278,6 +4042,7 @@
               <span>ml</span>
             </span>
           </div>
+          <span class="feedback-cue-label">补奶后宝宝的状态（可选）</span>
           <div class="choice-row" aria-label="补奶后的宝宝状态">
             <button class="choice-chip" type="button" data-topup-outcome="satisfied">喝完满足</button>
             <button class="choice-chip" type="button" data-topup-outcome="still-hungry">还想吃</button>
@@ -3293,6 +4058,28 @@
 
     <section class="view" id="bottleView" hidden>
       <div class="scroll">
+        <section class="calculator-entry formula-estimate-entry" id="formulaEstimateEntry" hidden>
+          <div class="calculator-entry-top">
+            <div class="calculator-entry-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 9h12l-1 10H7L6 9Z"></path>
+                <path d="M8 9c0-3 1.7-5 4-5s4 2 4 5"></path>
+                <path d="M9 13h6M12 13v3"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>不知道这一顿要冲多少？</h3>
+              <p>综合上次亲喂的时间、吃奶情况和历史补奶记录，给一个试喂建议。</p>
+            </div>
+          </div>
+          <button class="outline-button" id="openFormulaEstimateButton" type="button">
+            帮我估算这一顿喝多少
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M14 7l5 5-5 5"></path>
+            </svg>
+          </button>
+        </section>
+
         <section class="bottle-entry-card">
           <h2 id="bottlePageHeading">母乳瓶喂</h2>
           <p id="bottlePageSubtitle">记录这一餐瓶喂了多少母乳。</p>
@@ -3314,6 +4101,130 @@
       </div>
       <div class="cta-dock" id="bottleDock">
         <button class="primary-button" id="saveBottleButton" type="button">记录这一餐</button>
+      </div>
+    </section>
+
+    <section class="view" id="formulaEstimateView" hidden>
+      <div class="scroll">
+        <section class="formula-reference-card" id="formulaReferenceCard">
+          <div class="formula-reference-head">
+            <div>
+              <span>上次母乳亲喂</span>
+              <h2 id="formulaLastFeedTitle">还没有亲喂记录</h2>
+            </div>
+            <strong id="formulaGapLabel">—</strong>
+          </div>
+          <p id="formulaLastFeedDetails">先记录一次母乳亲喂，之后的奶粉估算才能结合那次吃奶情况。</p>
+        </section>
+
+        <section class="calc-card">
+          <div class="calc-card-head">
+            <div>
+              <h3>宝宝现在的状态（可选）</h3>
+              <p>不选也可以估算，选了会更贴近当前情况</p>
+            </div>
+          </div>
+          <div class="choice-row" aria-label="宝宝现在状态">
+            <button class="choice-chip" type="button" data-formula-cue="satisfied">满足放松</button>
+            <button class="choice-chip" type="button" data-formula-cue="still-hungry">还在找奶</button>
+            <button class="choice-chip" type="button" data-formula-cue="crying">哭闹难安抚</button>
+            <button class="choice-chip" type="button" data-formula-cue="unsure">说不准</button>
+          </div>
+        </section>
+
+        <div class="result-section-head">
+          <span>估算结果</span>
+          <h3>这一顿可以先冲多少？</h3>
+          <p>不会把亲喂分钟数直接当毫升；建议会随间隔和历史记录变化。</p>
+        </div>
+        <section class="result-card" id="formulaResultCard" aria-live="polite">
+          <div class="result-label">奶粉喂养建议量</div>
+          <div class="result-value is-message" id="formulaResultValue">先记录一次母乳亲喂</div>
+          <p class="result-explanation" id="formulaResultExplanation">有了上一次亲喂，再结合间隔和宝宝状态，就可以估算。</p>
+          <div class="result-basis" id="formulaResultBasis">参考历史里相似喂养实际喝入的配方奶量，并受每餐总奶量上限约束。</div>
+        </section>
+
+        <section class="calc-card history-card" id="formulaHistoryCard" hidden>
+          <div class="calc-card-head">
+            <div>
+              <h3>估算依据｜相似喂养记录</h3>
+              <p>会同时参考亲喂质量、间隔和喂后状态</p>
+            </div>
+            <span class="example-tag" id="formulaHistoryTag">演示历史</span>
+          </div>
+          <div class="history-list" id="formulaHistoryPreview"></div>
+        </section>
+
+        <section class="calc-card feedback-card" id="formulaFeedbackCard">
+          <div class="calc-card-head">
+            <div>
+              <h3><span class="step-number is-soft">＋</span>喂完后，实际喝了多少配方奶？</h3>
+              <p>记录实际量后，下一次估算会参考这一次</p>
+            </div>
+          </div>
+          <div class="feedback-amount">
+            <label for="formulaActualAmount">实际喝入的配方奶</label>
+            <span class="calc-input-wrap">
+              <input id="formulaActualAmount" type="number" inputmode="decimal" min="0" max="300" step="5" placeholder="例如 90" aria-label="本次实际喝入的配方奶量">
+              <span>ml</span>
+            </span>
+          </div>
+          <span class="feedback-cue-label">喂养后宝宝的状态（可选）</span>
+          <div class="choice-row" aria-label="配方奶喂养后的宝宝状态">
+            <button class="choice-chip" type="button" data-formula-outcome="satisfied">喝完满足</button>
+            <button class="choice-chip" type="button" data-formula-outcome="still-hungry">还想吃</button>
+            <button class="choice-chip" type="button" data-formula-outcome="left-some">剩下了一些</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="cta-dock" id="formulaEstimateDock">
+        <button class="primary-button" id="saveFormulaEstimateButton" type="button">记录实际喝入量</button>
+      </div>
+    </section>
+
+    <section class="view" id="diaperView" hidden>
+      <div class="scroll">
+        <section class="diaper-card">
+          <h2>这次换尿布有什么？</h2>
+          <p>可以只选一种，也可以同时选择尿尿和便便。</p>
+          <div class="diaper-type-grid">
+            <button class="diaper-type-button" type="button" data-diaper-type="wet" aria-pressed="false">
+              <span class="diaper-type-icon wet" aria-hidden="true">尿</span>
+              <span>
+                <strong>尿尿</strong>
+                <small>有尿湿</small>
+              </span>
+            </button>
+            <button class="diaper-type-button" type="button" data-diaper-type="dirty" aria-pressed="false">
+              <span class="diaper-type-icon dirty" aria-hidden="true">便</span>
+              <span>
+                <strong>便便</strong>
+                <small>有排便</small>
+              </span>
+            </button>
+          </div>
+
+          <div class="poop-tag-section" id="poopTagSection" hidden>
+            <label>便便常见标签（可多选）</label>
+            <div class="choice-row" aria-label="便便标签">
+              <button class="choice-chip" type="button" data-poop-tag="黄糊">黄糊</button>
+              <button class="choice-chip" type="button" data-poop-tag="绿色">绿色</button>
+              <button class="choice-chip" type="button" data-poop-tag="带奶瓣">带奶瓣</button>
+              <button class="choice-chip" type="button" data-poop-tag="偏稀">偏稀</button>
+              <button class="choice-chip" type="button" data-poop-tag="偏干">偏干</button>
+              <button class="choice-chip" type="button" data-poop-tag="泡沫">泡沫</button>
+            </div>
+          </div>
+
+          <label class="diaper-note-field">
+            备注（可选）
+            <textarea id="diaperNoteInput" rows="3" maxlength="200" placeholder="例如：今天次数偏多、换尿布时有点哭闹"></textarea>
+          </label>
+        </section>
+      </div>
+      <div class="cta-dock" id="diaperDock">
+        <button class="primary-button" id="saveDiaperButton" type="button">记录这次换尿布</button>
       </div>
     </section>
 
@@ -3353,6 +4264,133 @@
           <span id="todayRecordCount">共 0 条</span>
         </div>
         <div class="today-record-list" id="todayRecordList"></div>
+      </div>
+    </section>
+
+    <section class="view" id="analysisView" hidden>
+      <div class="scroll">
+        <div class="mini-segmented analysis-range" aria-label="分析时间范围">
+          <button class="is-selected" type="button" data-analysis-range="7" aria-pressed="true">最近7天</button>
+          <button type="button" data-analysis-range="14" aria-pressed="false">最近14天</button>
+          <button type="button" data-analysis-range="30" aria-pressed="false">最近30天</button>
+        </div>
+
+        <section class="analysis-note">
+          <strong>看规律，不做“达标”评判</strong>
+          <p>喂养会随月龄、生长和当天状态变化。回应式喂养强调观察饥饿与饱足信号；新生儿和小月龄宝宝昼夜频繁吃奶很常见，不建议为了拉长间隔而刻意少喂。</p>
+        </section>
+
+        <div class="interval-grid">
+          <div class="interval-card day">
+            <span>白天平均间隔</span>
+            <strong id="analysisDayInterval">—</strong>
+            <small id="analysisDayCount">记录不足</small>
+          </div>
+          <div class="interval-card night">
+            <span>夜间平均间隔</span>
+            <strong id="analysisNightInterval">—</strong>
+            <small id="analysisNightCount">记录不足</small>
+          </div>
+        </div>
+
+        <section class="analysis-long-gap" id="analysisLongGapCard">
+          <span>最长连续间隔</span>
+          <strong id="analysisLongGap">—</strong>
+          <small id="analysisLongGapRange">需要至少两次喂养记录</small>
+        </section>
+
+        <div class="analysis-summary-grid">
+          <div class="today-stat-card">
+            <span>日均喂养</span>
+            <strong id="analysisFeedAvg">—</strong>
+            <small id="analysisActiveDays">按有记录天数</small>
+          </div>
+          <div class="today-stat-card">
+            <span>日均可计量奶量</span>
+            <strong id="analysisMilkAvg">—</strong>
+            <small>瓶喂母乳 + 配方奶</small>
+          </div>
+          <div class="today-stat-card">
+            <span>日均亲喂有效时长</span>
+            <strong id="analysisDirectAvg">—</strong>
+            <small>不换算成毫升</small>
+          </div>
+          <div class="today-stat-card">
+            <span>日均换尿布</span>
+            <strong id="analysisDiaperAvg">—</strong>
+            <small id="analysisDiaperDetail">尿尿/便便</small>
+          </div>
+        </div>
+
+        <section class="analysis-card">
+          <div class="analysis-card-head">
+            <div>
+              <h3>24小时喂养节律</h3>
+              <p>横向看一天，右侧紫色区域是 22:00–次日06:00</p>
+            </div>
+            <span class="analysis-tag">最近7天</span>
+          </div>
+          <div class="rhythm-legend">
+            <span><i class="direct"></i>母乳亲喂</span>
+            <span><i class="bottle"></i>瓶喂母乳</span>
+            <span><i class="formula"></i>配方奶</span>
+          </div>
+          <div class="rhythm-axis">
+            <span>06:00</span><span>12:00</span><span>18:00</span><span>22:00</span><span>06:00</span>
+          </div>
+          <div class="rhythm-chart" id="analysisRhythmChart"></div>
+        </section>
+
+        <section class="analysis-card">
+          <div class="analysis-card-head">
+            <div>
+              <h3>可计量奶量趋势</h3>
+              <p>仅统计瓶喂母乳和配方奶；亲喂量不可测，不混入这张图</p>
+            </div>
+          </div>
+          <div class="analysis-legend">
+            <span><i class="bottle"></i>瓶喂母乳</span>
+            <span><i class="formula"></i>配方奶</span>
+          </div>
+          <div class="analysis-bar-chart" id="analysisMilkChart"></div>
+        </section>
+
+        <section class="analysis-card">
+          <div class="analysis-card-head">
+            <div>
+              <h3>亲喂有效时长趋势</h3>
+              <p>只反映有效吃奶时间，不把分钟数换算成奶量</p>
+            </div>
+          </div>
+          <div class="analysis-bar-chart direct-bars" id="analysisDirectChart"></div>
+        </section>
+
+        <section class="analysis-card">
+          <div class="analysis-card-head">
+            <div>
+              <h3>喂养结构</h3>
+              <p>所选时间范围内的喂养次数和补奶情况</p>
+            </div>
+          </div>
+          <div class="analysis-structure" id="analysisStructure"></div>
+        </section>
+
+        <section class="analysis-card">
+          <div class="analysis-card-head">
+            <div>
+              <h3>换尿布与便便标签</h3>
+              <p>只汇总已记录的信息，不判断颜色或性状是否正常</p>
+            </div>
+          </div>
+          <div class="analysis-diaper" id="analysisDiaper"></div>
+        </section>
+
+        <section class="analysis-sources">
+          <h3>参考依据</h3>
+          <p>世界卫生组织婴幼儿喂养事实清单：回应式喂养，按宝宝需求昼夜频繁喂养。</p>
+          <p>美国儿科学会 HealthyChildren：回应式喂养；母乳喂养新生儿常见约每2小时一次、24小时约10–12次，后续会逐渐拉长间隔。</p>
+          <p>世界卫生组织、美国儿科学会均强调观察饥饿和饱足信号；本页仅呈现个人记录趋势，不替代儿科或儿保建议。</p>
+        </section>
       </div>
     </section>
 
@@ -3428,7 +4466,6 @@
         crying: "哭闹"
       };
       const SIDE_LABELS = { left: "左侧", right: "右侧" };
-      const SPIT_AMOUNT_LABELS = { tiny: "一点点", some: "吐出一口", much: "吐得比较多" };
       const CUE_LABELS = {
         satisfied: "满足放松",
         "still-hungry": "还在找奶",
@@ -3450,6 +4487,9 @@
         { id: "demo-7", demo: true, daysAgo: 9, effectiveSec: 300, totalSec: 600, ratio: 0.5, longestEffectiveSec: 180, sides: 1, cryingSec: 120, cue: "crying", consumed: 65, outcome: "satisfied", ageDays: 21, weight: 4.0 },
         { id: "demo-8", demo: true, daysAgo: 11, effectiveSec: 780, totalSec: 980, ratio: 0.8, longestEffectiveSec: 420, sides: 2, cryingSec: 0, cue: "satisfied", consumed: 30, outcome: "left-some", ageDays: 19, weight: 3.9 }
       ];
+      [5, 10, 20, 0, 15, 35, 10, 45].forEach((gapMin, index) => {
+        DEMO_HISTORY[index].gapMin = gapMin;
+      });
       const HISTORY_STORAGE_KEY = "feeding-record-topup-history-v1";
       const PROFILE_STORAGE_KEY = "feeding-record-baby-profile-v1";
       const DAILY_RECORDS_STORAGE_KEY = "feeding-record-daily-events-v1";
@@ -3544,28 +4584,70 @@
         summaryView: $("#summaryView"),
         calculatorView: $("#calculatorView"),
         bottleView: $("#bottleView"),
+        formulaEstimateView: $("#formulaEstimateView"),
+        diaperView: $("#diaperView"),
+        analysisView: $("#analysisView"),
         todayView: $("#todayView"),
         profileView: $("#profileView"),
         successView: $("#successView"),
         profileEntryButton: $("#profileEntryButton"),
-        feedEntryButtons: $$("[data-feed-entry]"),
-        directFeedHint: $("#directFeedHint"),
-        quickCareButtons: $$("[data-quick-care]"),
-        homeCareCounts: $("#homeCareCounts"),
-        homeTodayHeadline: $("#homeTodayHeadline"),
-        homeDirectCount: $("#homeDirectCount"),
-        homeBottleMl: $("#homeBottleMl"),
-        homeFormulaMl: $("#homeFormulaMl"),
-        homeCareSummary: $("#homeCareSummary"),
-        homePreviewList: $("#homePreviewList"),
-        openTodayButton: $("#openTodayButton"),
+        homePrevDateButton: $("#homePrevDateButton"),
+        homeNextDateButton: $("#homeNextDateButton"),
+        homeDateInput: $("#homeDateInput"),
+        homeDateLabel: $("#homeDateLabel"),
+        homeDirectSummary: $("#homeDirectSummary"),
+        homeBottleSummary: $("#homeBottleSummary"),
+        homeFormulaSummary: $("#homeFormulaSummary"),
+        homeDiaperSummary: $("#homeDiaperSummary"),
+        homeTimelineTitle: $("#homeTimelineTitle"),
+        homeTimelineCount: $("#homeTimelineCount"),
+        homeTimeline: $("#homeTimeline"),
+        homeActionButtons: $$("[data-home-action]"),
         bottlePageHeading: $("#bottlePageHeading"),
         bottlePageSubtitle: $("#bottlePageSubtitle"),
+        formulaEstimateEntry: $("#formulaEstimateEntry"),
+        openFormulaEstimateButton: $("#openFormulaEstimateButton"),
         bottleAmountLabel: $("#bottleAmountLabel"),
         bottleAmountInput: $("#bottleAmountInput"),
         quickAmountButtons: $$("[data-quick-amount]"),
         bottleNote: $("#bottleNote"),
         saveBottleButton: $("#saveBottleButton"),
+        formulaLastFeedTitle: $("#formulaLastFeedTitle"),
+        formulaGapLabel: $("#formulaGapLabel"),
+        formulaLastFeedDetails: $("#formulaLastFeedDetails"),
+        formulaCueButtons: $$("[data-formula-cue]"),
+        formulaResultValue: $("#formulaResultValue"),
+        formulaResultExplanation: $("#formulaResultExplanation"),
+        formulaResultBasis: $("#formulaResultBasis"),
+        formulaHistoryCard: $("#formulaHistoryCard"),
+        formulaHistoryTag: $("#formulaHistoryTag"),
+        formulaHistoryPreview: $("#formulaHistoryPreview"),
+        formulaActualAmount: $("#formulaActualAmount"),
+        formulaOutcomeButtons: $$("[data-formula-outcome]"),
+        saveFormulaEstimateButton: $("#saveFormulaEstimateButton"),
+        diaperTypeButtons: $$("[data-diaper-type]"),
+        poopTagSection: $("#poopTagSection"),
+        poopTagButtons: $$("[data-poop-tag]"),
+        diaperNoteInput: $("#diaperNoteInput"),
+        saveDiaperButton: $("#saveDiaperButton"),
+        analysisRangeButtons: $$("[data-analysis-range]"),
+        analysisDayInterval: $("#analysisDayInterval"),
+        analysisDayCount: $("#analysisDayCount"),
+        analysisNightInterval: $("#analysisNightInterval"),
+        analysisNightCount: $("#analysisNightCount"),
+        analysisLongGap: $("#analysisLongGap"),
+        analysisLongGapRange: $("#analysisLongGapRange"),
+        analysisFeedAvg: $("#analysisFeedAvg"),
+        analysisActiveDays: $("#analysisActiveDays"),
+        analysisMilkAvg: $("#analysisMilkAvg"),
+        analysisDirectAvg: $("#analysisDirectAvg"),
+        analysisDiaperAvg: $("#analysisDiaperAvg"),
+        analysisDiaperDetail: $("#analysisDiaperDetail"),
+        analysisRhythmChart: $("#analysisRhythmChart"),
+        analysisMilkChart: $("#analysisMilkChart"),
+        analysisDirectChart: $("#analysisDirectChart"),
+        analysisStructure: $("#analysisStructure"),
+        analysisDiaper: $("#analysisDiaper"),
         todaySummaryHeadline: $("#todaySummaryHeadline"),
         todaySummarySubtitle: $("#todaySummarySubtitle"),
         todayDirectCount: $("#todayDirectCount"),
@@ -3610,10 +4692,6 @@
         summaryRight: $("#summaryRight"),
         postFeedCard: $("#postFeedCard"),
         postFeedButtons: $$("[data-post-feed-cue]"),
-        spitButtons: $$("[data-spit]"),
-        spitAmountButtons: $$("[data-spit-amount]"),
-        spitDetails: $("#spitDetails"),
-        spitCard: $("#spitCard"),
         saveButton: $("#saveButton"),
         openCalculatorButton: $("#openCalculatorButton"),
         calcContextEffective: $("#calcContextEffective"),
@@ -3647,7 +4725,6 @@
         calcResultValue: $("#calcResultValue"),
         calcResultExplanation: $("#calcResultExplanation"),
         calcResultBasis: $("#calcResultBasis"),
-        calcSpitNote: $("#calcSpitNote"),
         topUpFeedback: $("#topUpFeedback"),
         actualTopUpAmount: $("#actualTopUpAmount"),
         topUpOutcomeButtons: $$("[data-topup-outcome]"),
@@ -3680,17 +4757,23 @@
         lastTick: 0,
         summary: null,
         postFeedCue: null,
-        spit: null,
-        spitAmount: null,
         calcPlanMode: "reference",
         calcDoctorBasis: "daily",
         calcBmMethod: null,
         topUpOutcome: null,
         topUp: null,
+        formulaCue: null,
+        formulaOutcome: null,
+        formulaResult: null,
         profile: loadBabyProfile() || { nickname: "", birthDate: "", weight: "", feeds: "" },
         profileReturnView: "home",
         bottleType: "breast-bottle",
         records: loadDailyRecords(),
+        selectedDate: localDateKey(Date.now()),
+        diaperWet: false,
+        diaperDirty: false,
+        poopTags: [],
+        analysisRange: 7,
         history: [...loadRealTopUpHistory(), ...structuredClone(DEMO_HISTORY)],
         toastTimer: null
       };
@@ -3736,6 +4819,7 @@
         "breast-direct": { label: "母乳亲喂", icon: "亲" },
         "breast-bottle": { label: "母乳瓶喂", icon: "瓶" },
         formula: { label: "奶粉喂养", icon: "奶" },
+        diaper: { label: "换尿布", icon: "布" },
         pee: { label: "尿尿", icon: "尿" },
         poop: { label: "便便", icon: "便" }
       };
@@ -3756,11 +4840,36 @@
         return `${date.getMonth() + 1}月${date.getDate()}日 · ${weekdays[date.getDay()]}`;
       }
 
-      function getTodayRecords() {
-        const today = localDateKey(Date.now());
+      function getRecordsForDate(dateKey) {
         return state.records
-          .filter((record) => localDateKey(record.at) === today)
+          .filter((record) => localDateKey(record.at) === dateKey)
           .sort((a, b) => b.at - a.at);
+      }
+
+      function getTodayRecords() {
+        return getRecordsForDate(localDateKey(Date.now()));
+      }
+
+      function parseDateKey(dateKey) {
+        const [year, month, day] = dateKey.split("-").map(Number);
+        return new Date(year, month - 1, day);
+      }
+
+      function shiftDateKey(dateKey, dayDelta) {
+        const date = parseDateKey(dateKey);
+        date.setDate(date.getDate() + dayDelta);
+        return localDateKey(date.getTime());
+      }
+
+      function formatSelectedDate(dateKey) {
+        const today = localDateKey(Date.now());
+        const yesterday = shiftDateKey(today, -1);
+        const date = parseDateKey(dateKey);
+        const weekdays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+        const base = `${date.getMonth() + 1}月${date.getDate()}日 · ${weekdays[date.getDay()]}`;
+        if (dateKey === today) return `今天 · ${base}`;
+        if (dateKey === yesterday) return `昨天 · ${base}`;
+        return base;
       }
 
       function describeRecord(record) {
@@ -3779,6 +4888,18 @@
         }
         if (record.type === "breast-bottle" || record.type === "formula") {
           return `${record.amountMl || 0} ml`;
+        }
+        if (record.type === "diaper") {
+          const parts = [];
+          if (record.wet) parts.push("尿尿");
+          if (record.dirty) {
+            const tags = Array.isArray(record.poopTags) && record.poopTags.length
+              ? `（${record.poopTags.join("、")}）`
+              : "";
+            parts.push(`便便${tags}`);
+          }
+          if (record.note) parts.push(`备注：${record.note}`);
+          return parts.join(" + ") || "已记录";
         }
         return "已记录";
       }
@@ -3831,6 +4952,7 @@
           id: `record-${Date.now()}-${Math.random().toString(16).slice(2, 7)}`,
           ...record
         });
+        state.selectedDate = localDateKey(Date.now());
         persistDailyRecords();
         renderHome();
         if (state.view === "today") renderToday();
@@ -3848,54 +4970,73 @@
         const direct = records.filter((item) => item.type === "breast-direct");
         const bottles = records.filter((item) => item.type === "breast-bottle");
         const formulas = records.filter((item) => item.type === "formula");
+        const diapers = records.filter((item) => item.type === "diaper");
         const topUpTotal = direct.reduce((sum, item) => sum + (Number(item.formulaTopUpMl) || 0), 0);
+        const topUpFeedCount = direct.filter((item) => Number(item.formulaTopUpMl) > 0).length;
+        const legacyPee = records.filter((item) => item.type === "pee").length;
+        const legacyPoop = records.filter((item) => item.type === "poop").length;
         return {
           direct,
           bottles,
           formulas,
           feedCount: direct.length + bottles.length + formulas.length,
           directEffectiveSec: direct.reduce((sum, item) => sum + (Number(item.effectiveSec) || 0), 0),
+          directTotalSec: direct.reduce((sum, item) => sum + (Number(item.totalSec) || 0), 0),
+          directLeftSec: direct.reduce((sum, item) => sum + (Number(item.leftSec) || 0), 0),
+          directRightSec: direct.reduce((sum, item) => sum + (Number(item.rightSec) || 0), 0),
           bottleMl: bottles.reduce((sum, item) => sum + (Number(item.amountMl) || 0), 0),
           formulaMl: formulas.reduce((sum, item) => sum + (Number(item.amountMl) || 0), 0) + topUpTotal,
           standaloneFormulaCount: formulas.length,
-          peeCount: records.filter((item) => item.type === "pee").length,
-          poopCount: records.filter((item) => item.type === "poop").length
+          formulaFeedCount: formulas.length + topUpFeedCount,
+          diaperCount: diapers.length + legacyPee + legacyPoop,
+          peeCount: diapers.filter((item) => item.wet).length + legacyPee,
+          poopCount: diapers.filter((item) => item.dirty).length + legacyPoop
         };
       }
 
       function renderHome() {
-        const records = getTodayRecords();
+        const todayKey = localDateKey(Date.now());
+        if (state.selectedDate > todayKey) state.selectedDate = todayKey;
+        const records = getRecordsForDate(state.selectedDate);
         const summary = getTodaySummary(records);
-        elements.homeDirectCount.textContent = `${summary.direct.length} 次`;
-        elements.homeBottleMl.textContent = `${Math.round(summary.bottleMl)} ml`;
-        elements.homeFormulaMl.textContent = `${Math.round(summary.formulaMl)} ml`;
-        elements.homeCareSummary.textContent = `${summary.peeCount} / ${summary.poopCount} 次`;
-        elements.homeCareCounts.textContent = summary.peeCount + summary.poopCount > 0
-          ? `今天尿尿 ${summary.peeCount} 次 · 便便 ${summary.poopCount} 次`
-          : "今天还没有记录";
-        elements.homeTodayHeadline.textContent = summary.feedCount > 0
-          ? `今天已经记录 ${summary.feedCount} 次喂养`
-          : "今天还没有喂养记录";
+        const dateLabel = formatSelectedDate(state.selectedDate);
+        elements.homeDateInput.value = state.selectedDate;
+        elements.homeDateInput.max = todayKey;
+        elements.homeDateLabel.textContent = dateLabel;
+        if (state.view === "home") elements.lastFeedText.textContent = dateLabel;
+        elements.homeNextDateButton.disabled = state.selectedDate >= todayKey;
+        elements.homeTimelineTitle.textContent = state.selectedDate === todayKey ? "今天" : dateLabel;
 
-        if (state.mode === "timer" && state.activeSide) {
-          const sums = sumDurations();
-          elements.directFeedHint.textContent = state.paused
-            ? `${SIDE_LABELS[state.activeSide]}已暂停 ${formatTime(sums.total)} · 点击继续`
-            : `${SIDE_LABELS[state.activeSide]}喂奶中 ${formatTime(sums.total)} · 点击继续`;
-        } else {
-          elements.directFeedHint.textContent = "进入计时与状态记录";
+        let directText = `母乳亲喂 ${summary.direct.length}次`;
+        if (summary.direct.length) {
+          directText += ` ${formatGapMinutes(summary.directTotalSec / 60)}`;
+          const sideParts = [];
+          if (summary.directLeftSec > 0) sideParts.push(`左${formatGapMinutes(summary.directLeftSec / 60)}`);
+          if (summary.directRightSec > 0) sideParts.push(`右${formatGapMinutes(summary.directRightSec / 60)}`);
+          if (sideParts.length) directText += `（${sideParts.join("｜")}）`;
         }
+        elements.homeDirectSummary.textContent = directText;
+        elements.homeBottleSummary.textContent =
+          `瓶喂母乳 ${summary.bottles.length}次 ${Math.round(summary.bottleMl)}ml`;
+        elements.homeFormulaSummary.textContent =
+          `配方奶 ${summary.formulaFeedCount}次 ${Math.round(summary.formulaMl)}ml`;
+        elements.homeDiaperSummary.textContent =
+          `换尿布 ${summary.diaperCount}次` +
+          (summary.diaperCount > 0 ? `（尿尿 ${summary.peeCount} · 便便 ${summary.poopCount}）` : "");
 
-        elements.homePreviewList.replaceChildren();
+        elements.homeTimelineCount.textContent = `共 ${records.length} 条`;
+        elements.homeTimeline.replaceChildren();
         if (!records.length) {
           const empty = document.createElement("div");
           empty.className = "today-empty";
-          empty.textContent = "记录会按时间出现在这里。";
-          elements.homePreviewList.appendChild(empty);
+          empty.textContent = state.selectedDate === todayKey
+            ? "今天还没有记录，点下方按钮开始记录。"
+            : "这一天没有记录。";
+          elements.homeTimeline.appendChild(empty);
           return;
         }
-        records.slice(0, 3).forEach((record) => {
-          elements.homePreviewList.appendChild(createRecordRow(record, false));
+        records.forEach((record) => {
+          elements.homeTimeline.appendChild(createRecordRow(record, true));
         });
       }
 
@@ -3943,6 +5084,7 @@
         elements.bottleNote.textContent = isFormula
           ? "这里记录的是冲好后实际喝掉的配方奶量，不是奶粉克数。"
           : "记录的是这一瓶母乳实际喝了多少毫升。";
+        elements.formulaEstimateEntry.hidden = !isFormula;
         elements.bottleAmountInput.value = "";
         showView("bottle");
       }
@@ -3959,6 +5101,340 @@
         addDailyRecord({ type, amountMl: rounded, at: Date.now() });
         showView("home");
         showToast(`已记录${RECORD_META[type].label} ${rounded} ml`);
+      }
+
+      function renderDiaperForm() {
+        elements.diaperTypeButtons.forEach((button) => {
+          const type = button.dataset.diaperType;
+          const selected = type === "wet" ? state.diaperWet : state.diaperDirty;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        elements.poopTagSection.hidden = !state.diaperDirty;
+        elements.poopTagButtons.forEach((button) => {
+          const selected = state.poopTags.includes(button.dataset.poopTag);
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+      }
+
+      function openDiaperEntry() {
+        state.diaperWet = false;
+        state.diaperDirty = false;
+        state.poopTags = [];
+        elements.diaperNoteInput.value = "";
+        renderDiaperForm();
+        showView("diaper");
+      }
+
+      function saveDiaperRecord() {
+        if (!state.diaperWet && !state.diaperDirty) {
+          showToast("至少选择尿尿或便便");
+          return;
+        }
+        addDailyRecord({
+          type: "diaper",
+          wet: state.diaperWet,
+          dirty: state.diaperDirty,
+          poopTags: state.diaperDirty ? [...state.poopTags] : [],
+          note: elements.diaperNoteInput.value.trim(),
+          at: Date.now()
+        });
+        showView("home");
+        showToast("已记录这次换尿布");
+      }
+
+      function getLastDateKeys(days) {
+        const keys = [];
+        const today = localDateKey(Date.now());
+        for (let offset = days - 1; offset >= 0; offset -= 1) {
+          keys.push(shiftDateKey(today, -offset));
+        }
+        return keys;
+      }
+
+      function dateKeyHour(dateKey) {
+        return parseDateKey(dateKey).getHours();
+      }
+
+      function getFeedingRecords(records) {
+        return records.filter((record) =>
+          record.type === "breast-direct" ||
+          record.type === "breast-bottle" ||
+          record.type === "formula"
+        );
+      }
+
+      function calculateIntervalStats(records) {
+        const feeds = getFeedingRecords(records).sort((a, b) => a.at - b.at);
+        const day = [];
+        const night = [];
+        let longest = null;
+
+        for (let index = 1; index < feeds.length; index += 1) {
+          const previous = feeds[index - 1];
+          const current = feeds[index];
+          const gapMin = (current.at - previous.at) / 60000;
+          if (gapMin <= 0 || gapMin > 12 * 60) continue;
+          const item = { gapMin, previous, current };
+          const hour = new Date(current.at).getHours();
+          if (hour >= 22 || hour < 6) night.push(item);
+          else day.push(item);
+          if (!longest || gapMin > longest.gapMin) longest = item;
+        }
+
+        const average = (items) => items.length
+          ? items.reduce((sum, item) => sum + item.gapMin, 0) / items.length
+          : NaN;
+        return {
+          day,
+          night,
+          dayAvg: average(day),
+          nightAvg: average(night),
+          longest
+        };
+      }
+
+      function renderRhythmChart() {
+        const container = elements.analysisRhythmChart;
+        container.replaceChildren();
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        for (let offset = 6; offset >= 0; offset -= 1) {
+          const rhythmStart = new Date(today);
+          rhythmStart.setDate(today.getDate() - offset);
+          rhythmStart.setHours(6, 0, 0, 0);
+          const rhythmEnd = new Date(rhythmStart.getTime() + 24 * 3600000);
+          const feeds = getFeedingRecords(state.records).filter(
+            (record) => record.at >= rhythmStart.getTime() && record.at < rhythmEnd.getTime()
+          );
+
+          const row = document.createElement("div");
+          row.className = "rhythm-row";
+          const label = document.createElement("span");
+          label.textContent = `${rhythmStart.getMonth() + 1}/${rhythmStart.getDate()}`;
+          const track = document.createElement("div");
+          track.className = "rhythm-track";
+
+          feeds.forEach((record) => {
+            const date = new Date(record.at);
+            let minutes = date.getHours() * 60 + date.getMinutes();
+            if (minutes < 360) minutes += 1440;
+            const percent = Math.max(0, Math.min(100, ((minutes - 360) / 1440) * 100));
+            const dot = document.createElement("i");
+            dot.className = `rhythm-dot ${record.type}`;
+            dot.style.left = `${percent}%`;
+            const amount = Number.isFinite(record.amountMl) ? ` ${record.amountMl}ml` : "";
+            dot.title = `${formatClock(record.at)} ${RECORD_META[record.type].label}${amount}`;
+            track.appendChild(dot);
+          });
+          row.append(label, track);
+          container.appendChild(row);
+        }
+      }
+
+      function renderBarChart(container, dateKeys, getValue, renderTitle, direct = false) {
+        container.replaceChildren();
+        const values = dateKeys.map((dateKey) => getValue(getRecordsForDate(dateKey)));
+        const maxValue = Math.max(...values.map((item) => item.total || item.value || 0), 0);
+        if (maxValue <= 0) {
+          const empty = document.createElement("div");
+          empty.className = "analysis-empty-chart";
+          empty.textContent = "这段时间还没有可展示的记录。";
+          container.appendChild(empty);
+          return;
+        }
+
+        const labelEvery = dateKeys.length <= 7 ? 1 : Math.ceil(dateKeys.length / 5);
+        values.forEach((item, index) => {
+          const column = document.createElement("div");
+          column.className = `analysis-bar-column${direct ? " direct" : ""}`;
+          column.title = renderTitle(item, dateKeys[index]);
+          const stack = document.createElement("div");
+          stack.className = "analysis-bar-stack";
+
+          if (direct) {
+            const height = Math.max(2, ((item.value || 0) / maxValue) * 88);
+            stack.style.height = `${height}%`;
+          } else {
+            const total = item.total || 0;
+            stack.style.height = `${Math.max(2, (total / maxValue) * 88)}%`;
+            if (total > 0) {
+              const formula = document.createElement("span");
+              formula.className = "formula-part";
+              formula.style.height = `${(item.formula / total) * 100}%`;
+              const bottle = document.createElement("span");
+              bottle.className = "bottle-part";
+              bottle.style.height = `${(item.bottle / total) * 100}%`;
+              stack.append(formula, bottle);
+            }
+          }
+          const label = document.createElement("small");
+          const date = parseDateKey(dateKeys[index]);
+          label.textContent = index === 0 || index === dateKeys.length - 1 || index % labelEvery === 0
+            ? `${date.getMonth() + 1}/${date.getDate()}`
+            : "";
+          column.append(stack, label);
+          container.appendChild(column);
+        });
+      }
+
+      function appendAnalysisRow(container, label, value, detail = "") {
+        const row = document.createElement("div");
+        row.className = "analysis-structure-row";
+        const left = document.createElement("span");
+        left.textContent = label;
+        const right = document.createElement("strong");
+        right.textContent = value;
+        row.append(left, right);
+        if (detail) row.title = detail;
+        container.appendChild(row);
+      }
+
+      function renderAnalysis() {
+        const range = state.analysisRange;
+        const dateKeys = getLastDateKeys(range);
+        const startDate = parseDateKey(dateKeys[0]);
+        startDate.setHours(0, 0, 0, 0);
+        const records = state.records.filter(
+          (record) => record.at >= startDate.getTime() && record.at <= Date.now()
+        );
+        const feeds = getFeedingRecords(records);
+        const intervals = calculateIntervalStats(records);
+        const activeDays = new Set(feeds.map((record) => localDateKey(record.at))).size || 1;
+        const summary = getTodaySummary(records);
+
+        elements.analysisRangeButtons.forEach((button) => {
+          const selected = Number(button.dataset.analysisRange) === range;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+
+        elements.analysisDayInterval.textContent = Number.isFinite(intervals.dayAvg)
+          ? formatGapMinutes(intervals.dayAvg)
+          : "—";
+        elements.analysisDayCount.textContent = intervals.day.length
+          ? `基于 ${intervals.day.length} 次间隔`
+          : "记录不足";
+        elements.analysisNightInterval.textContent = Number.isFinite(intervals.nightAvg)
+          ? formatGapMinutes(intervals.nightAvg)
+          : "—";
+        elements.analysisNightCount.textContent = intervals.night.length
+          ? `基于 ${intervals.night.length} 次间隔`
+          : "记录不足";
+
+        if (intervals.longest) {
+          elements.analysisLongGap.textContent = formatGapMinutes(intervals.longest.gapMin);
+          const prev = new Date(intervals.longest.previous.at);
+          const curr = new Date(intervals.longest.current.at);
+          const sameDay = localDateKey(intervals.longest.previous.at) === localDateKey(intervals.longest.current.at);
+          elements.analysisLongGapRange.textContent =
+            `${sameDay ? "" : `${prev.getMonth() + 1}/${prev.getDate()} `}${formatClock(prev.getTime())} → ` +
+            `${sameDay ? "" : `${curr.getMonth() + 1}/${curr.getDate()} `}${formatClock(curr.getTime())}`;
+        } else {
+          elements.analysisLongGap.textContent = "—";
+          elements.analysisLongGapRange.textContent = "需要至少两次喂养记录";
+        }
+
+        const feedAvg = feeds.length / activeDays;
+        const measurableMl = summary.bottleMl + summary.formulaMl;
+        elements.analysisFeedAvg.textContent = feeds.length ? `${feedAvg.toFixed(1)} 次` : "—";
+        elements.analysisActiveDays.textContent = feeds.length ? `按 ${activeDays} 个有记录日统计` : "还没有喂养记录";
+        elements.analysisMilkAvg.textContent = measurableMl > 0 ? `${Math.round(measurableMl / activeDays)} ml` : "—";
+        elements.analysisDirectAvg.textContent = summary.directEffectiveSec > 0
+          ? `${Math.round(summary.directEffectiveSec / activeDays / 60)} 分钟`
+          : "—";
+        elements.analysisDiaperAvg.textContent = summary.diaperCount > 0
+          ? `${(summary.diaperCount / activeDays).toFixed(1)} 次`
+          : "—";
+        elements.analysisDiaperDetail.textContent = summary.diaperCount > 0
+          ? `尿尿 ${summary.peeCount} · 便便 ${summary.poopCount}`
+          : "尿尿/便便";
+
+        renderRhythmChart();
+        renderBarChart(
+          elements.analysisMilkChart,
+          dateKeys,
+          (dayRecords) => {
+            const daySummary = getTodaySummary(dayRecords);
+            return { bottle: daySummary.bottleMl, formula: daySummary.formulaMl, total: daySummary.bottleMl + daySummary.formulaMl };
+          },
+          (item, dateKey) => `${dateKey} 瓶喂母乳 ${Math.round(item.bottle)}ml，配方奶 ${Math.round(item.formula)}ml`
+        );
+        renderBarChart(
+          elements.analysisDirectChart,
+          dateKeys,
+          (dayRecords) => {
+            const daySummary = getTodaySummary(dayRecords);
+            return { value: daySummary.directEffectiveSec / 60 };
+          },
+          (item, dateKey) => `${dateKey} 亲喂有效时长 ${Math.round(item.value)}分钟`,
+          true
+        );
+
+        elements.analysisStructure.replaceChildren();
+        appendAnalysisRow(
+          elements.analysisStructure,
+          "喂养次数",
+          `亲喂 ${summary.direct.length} · 瓶喂母乳 ${summary.bottles.length} · 配方奶 ${summary.formulaFeedCount}`
+        );
+        const topUpRecords = summary.direct.filter((record) => Number(record.formulaTopUpMl) > 0);
+        const avgTopUp = topUpRecords.length
+          ? Math.round(topUpRecords.reduce((sum, record) => sum + Number(record.formulaTopUpMl), 0) / topUpRecords.length)
+          : 0;
+        appendAnalysisRow(
+          elements.analysisStructure,
+          "亲喂后补配方奶",
+          topUpRecords.length ? `${topUpRecords.length} 次 · 平均 ${avgTopUp} ml` : "暂无记录"
+        );
+        appendAnalysisRow(
+          elements.analysisStructure,
+          "亲喂左右侧",
+          summary.directLeftSec + summary.directRightSec > 0
+            ? `左 ${Math.round(summary.directLeftSec / 60)} 分钟 · 右 ${Math.round(summary.directRightSec / 60)} 分钟`
+            : "暂无左右侧记录"
+        );
+
+        elements.analysisDiaper.replaceChildren();
+        appendAnalysisRow(
+          elements.analysisDiaper,
+          "换尿布",
+          summary.diaperCount ? `${summary.diaperCount} 次` : "暂无记录"
+        );
+        appendAnalysisRow(
+          elements.analysisDiaper,
+          "尿尿 / 便便",
+          `${summary.peeCount} / ${summary.poopCount} 次`
+        );
+        const tagCounts = new Map();
+        records.filter((record) => record.type === "diaper" && record.dirty).forEach((record) => {
+          (record.poopTags || []).forEach((tag) => {
+            tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+          });
+        });
+        if (tagCounts.size) {
+          const row = document.createElement("div");
+          row.className = "analysis-diaper-row";
+          const label = document.createElement("span");
+          label.textContent = "常见便便标签";
+          const cloud = document.createElement("div");
+          cloud.className = "analysis-tag-cloud";
+          [...tagCounts.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .forEach(([tag, count]) => {
+              const chip = document.createElement("span");
+              chip.textContent = `${tag} ${count}`;
+              cloud.appendChild(chip);
+            });
+          row.append(label, cloud);
+          elements.analysisDiaper.appendChild(row);
+        }
+      }
+
+      function openAnalysis() {
+        renderAnalysis();
+        showView("analysis");
       }
 
       function now() {
@@ -4256,8 +5732,6 @@
           };
         }
         state.postFeedCue = null;
-        state.spit = null;
-        state.spitAmount = null;
         state.topUp = null;
         renderSummary();
         showView("summary");
@@ -4302,13 +5776,6 @@
         elements.postFeedButtons.forEach((button) => {
           button.classList.toggle("is-selected", state.postFeedCue === button.dataset.postFeedCue);
         });
-        elements.spitButtons.forEach((button) => {
-          button.classList.toggle("is-selected", state.spit === button.dataset.spit);
-        });
-        elements.spitAmountButtons.forEach((button) => {
-          button.classList.toggle("is-selected", state.spitAmount === button.dataset.spitAmount);
-        });
-        elements.spitDetails.hidden = state.spit !== "yes";
       }
 
       function roundTo5(value) {
@@ -4493,6 +5960,7 @@
           longestEffectiveSec: Math.max(0, longestEffective),
           sides,
           cryingSec: sums.byStatus.crying,
+          sinceLastFeedMin: 0,
           ageDays: Number.isFinite(profile.ageDays) ? profile.ageDays : 30,
           weight: Number.isFinite(profile.weight) ? profile.weight : 4.5
         };
@@ -4506,9 +5974,10 @@
         return 0.38;
       }
 
-      function getHistoryMatches(cue) {
-        if (!state.summary || !state.history.length) return [];
-        const current = getCurrentFeedFeatures();
+      function getHistoryMatches(cue, features = null) {
+        if (!state.history.length) return [];
+        const current = features || (state.summary ? getCurrentFeedFeatures() : null);
+        if (!current) return [];
         const currentCue = cue || "unsure";
 
         return state.history
@@ -4523,6 +5992,7 @@
             const sidesDiff = Math.abs(current.sides - record.sides) * 0.38;
             const ageDiff = Math.min(1.5, Math.abs(current.ageDays - record.ageDays) / 90);
             const weightDiff = Math.min(1.5, Math.abs(current.weight - record.weight) / 2);
+            const gapDiff = Math.min(2.5, Math.abs((current.sinceLastFeedMin || 0) - (record.gapMin || 0)) / 45);
             const distance =
               effectiveDiff * 0.95 +
               ratioDiff * 1.15 +
@@ -4531,7 +6001,8 @@
               sidesDiff +
               cueDistance(currentCue, record.cue) * 0.72 +
               ageDiff * 0.17 +
-              weightDiff * 0.17;
+              weightDiff * 0.17 +
+              gapDiff * 0.85;
             const similarity = Math.exp(-1.55 * distance);
             const recency = Math.pow(0.985, Math.max(0, record.daysAgo));
             return {
@@ -4557,17 +6028,8 @@
       }
 
       function estimateDirectTopUp(plan) {
-        const cue = state.postFeedCue;
-        if (!cue) {
-          return {
-            ...resultMessage(
-              "宝宝现在是什么状态？",
-              "亲喂量无法测量时，喂后表现是重要线索。选一下宝宝是满足、还在找奶，还是哭闹难安抚。",
-              "工具会从历史里找有效吃奶时长、占比、换边、哭闹和喂后状态最接近的记录。"
-            ),
-            matches: []
-          };
-        }
+        const cue = state.postFeedCue || "unsure";
+        const cueText = state.postFeedCue ? CUE_LABELS[cue] : "未选择喂后状态";
 
         const matches = getHistoryMatches(cue).filter((item) => item.similarity >= 0.12).slice(0, 5);
         if (matches.length < 2) {
@@ -4575,7 +6037,7 @@
             ...resultMessage(
               "历史记录较少，暂时不好预估",
               "可以先少补一些，并保持记录，后续会越估越准。",
-              `本次已记录：有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}，喂后${CUE_LABELS[cue]}。`
+              `本次已记录：有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}，${cueText}。`
             ),
             allowFeedback: true,
             hideHistory: true,
@@ -4612,19 +6074,307 @@
           };
         }
 
-        const cueNote = cue === "crying"
+        const cueNote = state.postFeedCue === "crying"
           ? "哭闹不一定都是饿，先安抚并排查尿布、胀气、困倦；如果仍表现找奶，再按这个量试喂。"
           : "先冲这个量，不要求喝完；宝宝转开、闭嘴或推开就停。";
         return {
           kind: "value",
           title: `建议先冲 ${suggested} ml`,
           explanation: `最相似的 ${matches.length} 次补奶，实际喝入常见在 ${rangeText}。${cueNote}`,
-          basis: `本次有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}、占 ${Math.round(getCurrentFeedFeatures().ratio * 100)}%、${getCurrentFeedFeatures().sides === 2 ? "双侧" : "单侧"}、喂后${CUE_LABELS[cue]}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
+          basis: `本次有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}、占 ${Math.round(getCurrentFeedFeatures().ratio * 100)}%、${getCurrentFeedFeatures().sides === 2 ? "双侧" : "单侧"}、${cueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
           saveText: `建议先冲 ${suggested} ml（相似历史 ${rangeText}）`,
           matches,
           suggested,
           rangeText
         };
+      }
+
+      function calculateReferencePlan() {
+        const profile = getBabyProfile();
+        if (!isBabyProfileConfigured()) {
+          return {
+            valid: false,
+            reference: true,
+            warning: "请先到“我的”填写宝宝出生日期、体重和每天餐次。"
+          };
+        }
+        if (profile.ageDays < 14) {
+          return {
+            valid: false,
+            reference: true,
+            warning: "出生前两周奶量变化很快，建议按医生给出的目标来记录。"
+          };
+        }
+        if (profile.ageDays > 183) {
+          return {
+            valid: false,
+            reference: true,
+            warning: "满6个月后辅食会影响总奶量，建议按医生或儿保建议来记录。"
+          };
+        }
+        const dailyLow = profile.weight * 150;
+        const dailyHigh = profile.weight * 200;
+        return {
+          valid: true,
+          reference: true,
+          exact: false,
+          low: dailyLow / profile.feeds,
+          high: dailyHigh / profile.feeds,
+          dailyLow,
+          dailyHigh,
+          feeds: profile.feeds
+        };
+      }
+
+      function getLastDirectRecord() {
+        return state.records
+          .filter((record) => record.type === "breast-direct" && record.at <= Date.now())
+          .sort((a, b) => b.at - a.at)[0] || null;
+      }
+
+      function formatGapMinutes(minutes) {
+        const safe = Math.max(0, Math.round(minutes));
+        if (safe < 1) return "不到1分钟";
+        if (safe < 60) return `${safe}分钟`;
+        const hours = Math.floor(safe / 60);
+        const mins = safe % 60;
+        return mins > 0 ? `${hours}小时${mins}分钟` : `${hours}小时`;
+      }
+
+      function getFormulaFeedFeatures(lastRecord, timestamp = Date.now()) {
+        const effectiveSec = Number(lastRecord.effectiveSec) || 0;
+        const totalSec = Number(lastRecord.totalSec) || effectiveSec;
+        const profile = getBabyProfile();
+        return {
+          effectiveSec,
+          totalSec,
+          ratio: Number.isFinite(lastRecord.ratio)
+            ? lastRecord.ratio
+            : totalSec > 0 ? effectiveSec / totalSec : 0,
+          longestEffectiveSec: Number(lastRecord.longestEffectiveSec) || effectiveSec,
+          sides: Number(lastRecord.sides) || 1,
+          cryingSec: Number(lastRecord.cryingSec) || 0,
+          sinceLastFeedMin: Math.max(0, (timestamp - lastRecord.at) / 60000),
+          ageDays: Number.isFinite(profile.ageDays) ? profile.ageDays : 30,
+          weight: Number.isFinite(profile.weight) ? profile.weight : 4.5
+        };
+      }
+
+      function estimateFormulaTopUp() {
+        const plan = calculateReferencePlan();
+        const lastRecord = getLastDirectRecord();
+        if (!plan.valid) {
+          return resultMessage("先完善宝宝信息", plan.warning, "完善资料后，才能结合月龄、体重、上次亲喂和历史记录估算。");
+        }
+        const perFeedText = formatMlRange(plan.low, plan.high);
+        if (!lastRecord) {
+          return resultMessage(
+            "还没有亲喂记录",
+            `可以先按每餐总奶量参考 ${perFeedText}，并结合宝宝当下的饥饿和满足信号少量试喂。`,
+            "记录一次母乳亲喂后，下一次奶粉喂养会同时参考亲喂质量、间隔和历史补奶量。"
+          );
+        }
+
+        const features = getFormulaFeedFeatures(lastRecord);
+        const cue = state.formulaCue || lastRecord.cue || "unsure";
+        const matches = getHistoryMatches(cue, features)
+          .filter((item) => item.similarity >= 0.12)
+          .slice(0, 5);
+        const gapText = formatGapMinutes(features.sinceLastFeedMin);
+        const lastFeedSummary =
+          `上次亲喂 ${formatClock(lastRecord.at)}，距现在约 ${gapText}；有效吃奶 ${formatTime(features.effectiveSec)}` +
+          `${lastRecord.cue && CUE_LABELS[lastRecord.cue] ? `，当时${CUE_LABELS[lastRecord.cue]}` : ""}。`;
+
+        if (matches.length < 2) {
+          return {
+            ...resultMessage(
+              "历史记录较少，暂时不好预估",
+              "可以先少补一些，并保持记录，后续会越估越准。",
+              `${lastFeedSummary} 当前没有足够相似的历史补奶记录。`
+            ),
+            allowFeedback: true,
+            hideHistory: true,
+            matches,
+            lastRecord,
+            features
+          };
+        }
+
+        const quantileByCue = {
+          satisfied: 0.4,
+          "still-hungry": 0.68,
+          crying: 0.82,
+          unsure: 0.5
+        };
+        const gapShift = Math.min(0.22, features.sinceLastFeedMin / 180 * 0.22);
+        const targetQuantile = Math.min(0.92, quantileByCue[cue] + gapShift);
+        const capHigh = roundTo5(plan.high);
+        let low = Math.min(roundTo5(weightedQuantile(matches, 0.25)), capHigh);
+        let high = Math.min(roundTo5(weightedQuantile(matches, 0.75)), capHigh);
+        let suggested = Math.min(roundTo5(weightedQuantile(matches, targetQuantile)), capHigh);
+        if (high < low) high = low;
+        suggested = Math.max(low, Math.min(high, suggested));
+        const rangeText = low === high ? `${low} ml` : `${low}–${high} ml`;
+        const amounts = [...new Set(matches.map((item) => `${item.consumed}`))].join("、");
+        const hasDemo = matches.some((item) => item.demo);
+        const currentCueText = state.formulaCue ? `现在${CUE_LABELS[state.formulaCue]}` : "现在状态未记录";
+
+        if (state.formulaCue === "satisfied") {
+          return {
+            kind: "value",
+            title: "通常可以先不喝",
+            explanation: `相似历史里，常见实际喝入在 ${rangeText}。但宝宝现在已经满足时可以为 0；如果之后又出现觅食信号，可以先试 ${suggested} ml。`,
+            basis: `${lastFeedSummary} ${currentCueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
+            saveText: `通常可以先不喝（相似历史参考 ${rangeText}）`,
+            matches,
+            lastRecord,
+            features
+          };
+        }
+
+        const cueNote = state.formulaCue === "crying"
+          ? "哭闹不一定都是饿，先安抚并排查尿布、胀气、困倦；仍表现找奶时再按这个量试喂。"
+          : "先冲这个量，不要求喝完；宝宝转开、闭嘴或推开就停。";
+        return {
+          kind: "value",
+          title: `建议先冲 ${suggested} ml`,
+          explanation: `最相似的 ${matches.length} 次喂养，实际喝入常见在 ${rangeText}。${cueNote}`,
+          basis: `${lastFeedSummary} ${currentCueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
+          saveText: `建议先冲 ${suggested} ml（相似历史 ${rangeText}）`,
+          matches,
+          lastRecord,
+          features
+        };
+      }
+
+      function appendHistoryRows(target, items) {
+        target.replaceChildren();
+        if (!items || !items.length) {
+          const empty = document.createElement("div");
+          empty.className = "history-empty";
+          empty.textContent = "还没有足够相似的历史记录。";
+          target.appendChild(empty);
+          return;
+        }
+        items.slice(0, 3).forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "history-row";
+          const copy = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = `实际喝 ${item.consumed} ml`;
+          const detail = document.createElement("span");
+          const gap = Number.isFinite(item.gapMin) ? ` · 间隔约${formatGapMinutes(item.gapMin)}` : "";
+          detail.textContent =
+            `${formatTime(item.effectiveSec)} 有效 · ${item.sides === 2 ? "双侧" : "单侧"}${gap}`;
+          copy.append(strong, detail);
+          const badge = document.createElement("em");
+          badge.textContent = item.similarity >= 0.48
+            ? "很相似"
+            : item.similarity >= 0.26
+              ? "较相似"
+              : "相近";
+          row.append(copy, badge);
+          target.appendChild(row);
+        });
+      }
+
+      function renderFormulaEstimate() {
+        const lastRecord = getLastDirectRecord();
+        if (lastRecord) {
+          const features = getFormulaFeedFeatures(lastRecord);
+          elements.formulaLastFeedTitle.textContent = `${formatClock(lastRecord.at)} 母乳亲喂`;
+          elements.formulaGapLabel.textContent = `已过 ${formatGapMinutes(features.sinceLastFeedMin)}`;
+          elements.formulaLastFeedDetails.textContent =
+            `有效吃奶 ${formatTime(features.effectiveSec)} · 共 ${formatTime(features.totalSec)}` +
+            `${lastRecord.cue && CUE_LABELS[lastRecord.cue] ? ` · 当时${CUE_LABELS[lastRecord.cue]}` : " · 当时状态未记录"}`;
+        } else {
+          elements.formulaLastFeedTitle.textContent = "还没有亲喂记录";
+          elements.formulaGapLabel.textContent = "—";
+          elements.formulaLastFeedDetails.textContent = "先记录一次母乳亲喂，之后的奶粉估算才能结合那次吃奶情况。";
+        }
+
+        elements.formulaCueButtons.forEach((button) => {
+          const selected = state.formulaCue === button.dataset.formulaCue;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        elements.formulaOutcomeButtons.forEach((button) => {
+          const selected = state.formulaOutcome === button.dataset.formulaOutcome;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+
+        const result = estimateFormulaTopUp();
+        state.formulaResult = result;
+        elements.formulaResultValue.textContent = result.title;
+        elements.formulaResultValue.classList.toggle("is-message", result.kind === "message");
+        elements.formulaResultExplanation.textContent = result.explanation;
+        elements.formulaResultBasis.textContent = result.basis;
+
+        const showHistory = Boolean(lastRecord) && result.hideHistory !== true && Array.isArray(result.matches) && result.matches.length >= 2;
+        elements.formulaHistoryCard.hidden = !showHistory;
+        if (showHistory) {
+          const allDemo = state.history.every((item) => item.demo);
+          const hasDemo = state.history.some((item) => item.demo);
+          elements.formulaHistoryTag.textContent = allDemo ? "演示历史" : hasDemo ? "演示 + 我的记录" : "我的记录";
+          appendHistoryRows(elements.formulaHistoryPreview, result.matches);
+        }
+      }
+
+      function openFormulaEstimate() {
+        state.formulaCue = null;
+        state.formulaOutcome = null;
+        elements.formulaActualAmount.value = "";
+        renderFormulaEstimate();
+        showView("formula-estimate");
+      }
+
+      function saveFormulaEstimate() {
+        const raw = elements.formulaActualAmount.value.trim();
+        const amount = Number(raw);
+        if (!Number.isFinite(amount) || amount <= 0 || amount > 300) {
+          showToast("请填写实际喝了多少 ml 配方奶");
+          elements.formulaActualAmount.focus();
+          return;
+        }
+
+        const consumed = Math.round(amount);
+        const lastRecord = getLastDirectRecord();
+        const nowTs = Date.now();
+        if (lastRecord) {
+          const features = getFormulaFeedFeatures(lastRecord, nowTs);
+          state.history.unshift({
+            id: `real-${nowTs}`,
+            demo: false,
+            createdAt: nowTs,
+            daysAgo: 0,
+            effectiveSec: features.effectiveSec,
+            totalSec: features.totalSec,
+            ratio: features.ratio,
+            longestEffectiveSec: features.longestEffectiveSec,
+            sides: features.sides,
+            cryingSec: features.cryingSec,
+            cue: state.formulaCue || lastRecord.cue || "unsure",
+            gapMin: Math.round(features.sinceLastFeedMin),
+            consumed,
+            outcome: state.formulaOutcome || null,
+            ageDays: features.ageDays,
+            weight: features.weight
+          });
+          persistRealTopUpHistory();
+        }
+
+        addDailyRecord({
+          type: "formula",
+          amountMl: consumed,
+          at: nowTs,
+          linkedDirectId: lastRecord ? lastRecord.id : null,
+          gapMin: lastRecord ? Math.round((nowTs - lastRecord.at) / 60000) : null,
+          cue: state.formulaCue,
+          outcome: state.formulaOutcome
+        });
+        showView("home");
+        showToast(`已记录奶粉喂养 ${consumed} ml`);
       }
 
       function calculateTopUp(plan) {
@@ -4767,6 +6517,7 @@
           sides: features.sides,
           cryingSec: features.cryingSec,
           cue: state.postFeedCue || "unsure",
+          gapMin: 0,
           consumed: amount,
           outcome,
           ageDays: features.ageDays,
@@ -4791,13 +6542,8 @@
             showToast("先填写实际喝了多少 ml");
             return;
           }
-          if (!hasOutcome) {
-            showToast("再选一下宝宝喝完后的状态");
-            return;
-          }
-
           const consumed = Math.round(actualAmount);
-          addTopUpHistory(consumed, state.topUpOutcome);
+          addTopUpHistory(consumed, state.topUpOutcome || null);
           state.topUp = {
             ...state.topUp,
             saveText: `${state.topUp.title} · 实际喝 ${consumed} ml`,
@@ -4901,11 +6647,9 @@
         const sums = summarizeDurations(state.summary.durations);
         renderBabyProfileCard();
         elements.calcContextEffective.textContent = formatTime(sums.effective);
-        elements.calcContextExtra.textContent = state.spit === "yes"
-          ? "吐奶不会自动加量"
-          : state.calcBmMethod === "unknown"
-            ? "用亲喂质量 + 历史补奶估算"
-            : "亲喂时长不等于毫升";
+        elements.calcContextExtra.textContent = state.calcBmMethod === "unknown"
+          ? "用亲喂质量 + 历史补奶估算"
+          : "亲喂时长不等于毫升";
 
         elements.planModeButtons.forEach((button) => {
           const selected = state.calcPlanMode === button.dataset.planMode;
@@ -4961,7 +6705,6 @@
         elements.calcResultValue.classList.toggle("is-message", result.kind === "message");
         elements.calcResultExplanation.textContent = result.explanation;
         elements.calcResultBasis.textContent = result.basis;
-        elements.calcSpitNote.hidden = state.spit !== "yes";
 
         renderHistoryPreview(result.matches || [], result.hideHistory === true);
 
@@ -4981,16 +6724,6 @@
 
       function openCalculator() {
         if (!state.summary) return;
-        if (state.spit === null) {
-          showToast("先选一下有没有吐奶，再计算补奶量");
-          elements.spitCard.scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
-        if (state.postFeedCue === null) {
-          showToast("先选一下宝宝喂完后的状态");
-          elements.postFeedCard.scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
         renderCalculator();
         showView("calculator");
       }
@@ -5003,6 +6736,9 @@
         elements.summaryView.hidden = view !== "summary";
         elements.calculatorView.hidden = view !== "calculator";
         elements.bottleView.hidden = view !== "bottle";
+        elements.formulaEstimateView.hidden = view !== "formula-estimate";
+        elements.diaperView.hidden = view !== "diaper";
+        elements.analysisView.hidden = view !== "analysis";
         elements.todayView.hidden = view !== "today";
         elements.profileView.hidden = view !== "profile";
         elements.successView.hidden = view !== "success";
@@ -5012,7 +6748,7 @@
 
         if (view === "home") {
           elements.pageTitle.textContent = "喂奶记录";
-          elements.lastFeedText.textContent = formatTodayTitle();
+          elements.lastFeedText.textContent = formatSelectedDate(state.selectedDate);
         } else if (view === "timer") {
           elements.pageTitle.textContent = "母乳亲喂";
           elements.lastFeedText.textContent = currentLastFeedText;
@@ -5031,6 +6767,15 @@
         } else if (view === "bottle") {
           elements.pageTitle.textContent = state.bottleType === "formula" ? "奶粉喂养" : "母乳瓶喂";
           elements.lastFeedText.textContent = "记录这一餐喝了多少";
+        } else if (view === "formula-estimate") {
+          elements.pageTitle.textContent = "估算奶粉量";
+          elements.lastFeedText.textContent = "结合上次亲喂与历史记录";
+        } else if (view === "diaper") {
+          elements.pageTitle.textContent = "换尿布";
+          elements.lastFeedText.textContent = "可同时记录尿尿和便便";
+        } else if (view === "analysis") {
+          elements.pageTitle.textContent = "喂养分析";
+          elements.lastFeedText.textContent = "按记录呈现规律，不作达标判断";
         } else if (view === "today") {
           elements.pageTitle.textContent = "今日记录";
           elements.lastFeedText.textContent = formatTodayTitle();
@@ -5045,6 +6790,9 @@
           summary: elements.summaryView,
           calculator: elements.calculatorView,
           bottle: elements.bottleView,
+          "formula-estimate": elements.formulaEstimateView,
+          diaper: elements.diaperView,
+          analysis: elements.analysisView,
           today: elements.todayView,
           profile: elements.profileView,
           success: elements.successView
@@ -5071,17 +6819,12 @@
           setMode("manual");
         }
         showView("timer");
-        elements.pageTitle.textContent = "母乳喂养";
+        elements.pageTitle.textContent = "母乳亲喂";
         elements.lastFeedText.textContent = currentLastFeedText;
       }
 
       function saveSummary() {
         if (!state.summary) return;
-        if (state.spit === null) {
-          showToast("先选一下有没有吐奶");
-          elements.spitCard.scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
 
         const sums = summarizeDurations(state.summary.durations);
         const sideText = sums.bySide.left > 0 && sums.bySide.right > 0
@@ -5089,11 +6832,6 @@
           : sums.bySide.left > 0
             ? "左侧"
             : "右侧";
-        const spitText = state.spit === "no"
-          ? "没有吐奶"
-          : state.spitAmount
-            ? `吐奶：${SPIT_AMOUNT_LABELS[state.spitAmount]}`
-            : "吐奶：已记录";
         const postFeedText = state.postFeedCue ? ` · 喂后${CUE_LABELS[state.postFeedCue]}` : "";
         const topUpLine = state.topUp && state.topUp.saveText
           ? `<br>本餐补配方奶参考：${state.topUp.saveText}`
@@ -5103,27 +6841,31 @@
           const formulaTopUpMl = state.topUp && Number.isFinite(state.topUp.actualConsumed)
             ? state.topUp.actualConsumed
             : undefined;
+          const feedFeatures = getCurrentFeedFeatures();
           addDailyRecord({
             type: "breast-direct",
             at: Date.now(),
             effectiveSec: sums.effective,
             totalSec: sums.total,
+            leftSec: sums.bySide.left,
+            rightSec: sums.bySide.right,
+            ratio: feedFeatures.ratio,
+            longestEffectiveSec: feedFeatures.longestEffectiveSec,
+            sides: feedFeatures.sides,
+            cryingSec: feedFeatures.cryingSec,
             formulaTopUpMl,
-            cue: state.postFeedCue,
-            spit: state.spit
+            cue: state.postFeedCue
           });
           state.summary.saved = true;
         }
 
         elements.successSummary.innerHTML =
           `<strong>共 ${formatTime(sums.total)}</strong> · 有效吃奶 ${formatTime(sums.effective)}<br>` +
-          `${sideText} · ${spitText}${postFeedText}${topUpLine}`;
+          `${sideText}${postFeedText}${topUpLine}`;
         elements.successMessage.textContent = state.topUp && Number.isFinite(state.topUp.actualConsumed)
           ? "实际补喂已记入历史，下一次相似亲喂会自动参考。"
           : state.topUp && state.topUp.kind === "value"
             ? "补奶参考已随本次记录保存。实际喂了多少，以宝宝状态和当次选择为准。"
-          : state.spit === "yes"
-            ? "吐奶已记录。下一顿不会自动加量，仍按平时计划和宝宝的饥饿信号来。"
             : "记录已放进今天的喂养日志。";
         currentLastFeedText = `上次：${sideText} · 刚刚`;
         showView("success");
@@ -5146,8 +6888,6 @@
         state.lastTick = now();
         state.summary = null;
         state.postFeedCue = null;
-        state.spit = null;
-        state.spitAmount = null;
         state.topUp = null;
         resetCalculatorForm();
         [
@@ -5208,27 +6948,37 @@
       elements.openCalculatorButton.addEventListener("click", openCalculator);
       elements.calculatorSaveButton.addEventListener("click", saveCalculatorRecord);
       elements.successDoneButton.addEventListener("click", finishSuccess);
-      elements.feedEntryButtons.forEach((button) => {
+      elements.homeActionButtons.forEach((button) => {
         button.addEventListener("click", () => {
-          const entry = button.dataset.feedEntry;
-          if (entry === "direct") {
+          const action = button.dataset.homeAction;
+          if (action === "direct") {
             renderTimer();
             showView("timer");
-          } else {
-            openBottleEntry(entry);
+          } else if (action === "formula" || action === "breast-bottle") {
+            openBottleEntry(action);
+          } else if (action === "diaper") {
+            openDiaperEntry();
+          } else if (action === "analysis") {
+            openAnalysis();
           }
         });
       });
-      elements.quickCareButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const type = button.dataset.quickCare;
-          addDailyRecord({ type, at: Date.now() });
-          showToast(`已记录${RECORD_META[type].label} ${formatClock(Date.now())}`);
-        });
+      elements.homePrevDateButton.addEventListener("click", () => {
+        state.selectedDate = shiftDateKey(state.selectedDate, -1);
+        renderHome();
       });
-      elements.openTodayButton.addEventListener("click", () => {
-        renderToday();
-        showView("today");
+      elements.homeNextDateButton.addEventListener("click", () => {
+        const today = localDateKey(Date.now());
+        state.selectedDate = shiftDateKey(state.selectedDate, 1);
+        if (state.selectedDate > today) state.selectedDate = today;
+        renderHome();
+      });
+      elements.homeDateInput.addEventListener("change", () => {
+        const today = localDateKey(Date.now());
+        state.selectedDate = elements.homeDateInput.value && elements.homeDateInput.value <= today
+          ? elements.homeDateInput.value
+          : today;
+        renderHome();
       });
       elements.quickAmountButtons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -5237,6 +6987,46 @@
         });
       });
       elements.saveBottleButton.addEventListener("click", saveBottleRecord);
+      elements.openFormulaEstimateButton.addEventListener("click", openFormulaEstimate);
+      elements.saveFormulaEstimateButton.addEventListener("click", saveFormulaEstimate);
+      elements.formulaCueButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const value = button.dataset.formulaCue;
+          state.formulaCue = state.formulaCue === value ? null : value;
+          renderFormulaEstimate();
+        });
+      });
+      elements.formulaOutcomeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const value = button.dataset.formulaOutcome;
+          state.formulaOutcome = state.formulaOutcome === value ? null : value;
+          renderFormulaEstimate();
+        });
+      });
+      elements.diaperTypeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          if (button.dataset.diaperType === "wet") state.diaperWet = !state.diaperWet;
+          if (button.dataset.diaperType === "dirty") state.diaperDirty = !state.diaperDirty;
+          if (!state.diaperDirty) state.poopTags = [];
+          renderDiaperForm();
+        });
+      });
+      elements.poopTagButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const tag = button.dataset.poopTag;
+          state.poopTags = state.poopTags.includes(tag)
+            ? state.poopTags.filter((item) => item !== tag)
+            : [...state.poopTags, tag];
+          renderDiaperForm();
+        });
+      });
+      elements.saveDiaperButton.addEventListener("click", saveDiaperRecord);
+      elements.analysisRangeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          state.analysisRange = Number(button.dataset.analysisRange);
+          renderAnalysis();
+        });
+      });
       elements.profileEntryButton.addEventListener("click", () => openProfile("home"));
       elements.editProfileFromCalcButton.addEventListener("click", () => openProfile("calculator"));
       elements.fillProfileFromCalcButton.addEventListener("click", () => openProfile("calculator"));
@@ -5247,7 +7037,9 @@
       elements.backButton.addEventListener("click", () => {
         if (state.view === "profile") {
           leaveProfile();
-        } else if (state.view === "timer" || state.view === "bottle" || state.view === "today") {
+        } else if (state.view === "formula-estimate") {
+          showView("bottle");
+        } else if (state.view === "timer" || state.view === "bottle" || state.view === "diaper" || state.view === "analysis" || state.view === "today") {
           renderHome();
           showView("home");
         } else if (state.view === "summary") {
@@ -5281,22 +7073,6 @@
         button.addEventListener("click", () => {
           const value = button.dataset.postFeedCue;
           state.postFeedCue = state.postFeedCue === value ? null : value;
-          renderSummary();
-        });
-      });
-
-      elements.spitButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          state.spit = button.dataset.spit;
-          if (state.spit === "no") state.spitAmount = null;
-          renderSummary();
-        });
-      });
-
-      elements.spitAmountButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const value = button.dataset.spitAmount;
-          state.spitAmount = state.spitAmount === value ? null : value;
           renderSummary();
         });
       });
@@ -5344,11 +7120,6 @@
         if (state.mode === "timer" && state.activeSide && !state.paused) {
           accumulateCurrent();
           if (state.view === "timer") renderTimer();
-          if (state.view === "home") {
-            const sums = sumDurations();
-            elements.directFeedHint.textContent =
-              `${SIDE_LABELS[state.activeSide]}喂奶中 ${formatTime(sums.total)} · 点击继续`;
-          }
         }
       }, 250);
 
