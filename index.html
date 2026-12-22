@@ -8602,10 +8602,50 @@
       showView("home");
 
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {
-            // 离线缓存失败不影响在线使用。
-          });
+        const hadController = Boolean(navigator.serviceWorker.controller);
+        let refreshingForUpdate = false;
+        const activateWaitingWorker = (registration) => {
+          if (registration && registration.waiting) {
+            registration.waiting.postMessage({ type: "SKIP_WAITING" });
+          }
+        };
+
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (hadController && !refreshingForUpdate) {
+            refreshingForUpdate = true;
+            window.location.reload();
+          }
+        });
+
+        window.addEventListener("load", async () => {
+          try {
+            const registration = await navigator.serviceWorker.register("./sw.js", {
+              updateViaCache: "none"
+            });
+            activateWaitingWorker(registration);
+            registration.addEventListener("updatefound", () => {
+              const installing = registration.installing;
+              if (!installing) return;
+              installing.addEventListener("statechange", () => {
+                if (installing.state === "installed") activateWaitingWorker(registration);
+              });
+            });
+            await registration.update();
+          } catch (error) {
+            // 更新或离线缓存失败不影响在线使用。
+          }
+        });
+
+        document.addEventListener("visibilitychange", async () => {
+          if (document.visibilityState !== "visible") return;
+          try {
+            const registration = await navigator.serviceWorker.getRegistration();
+            if (!registration) return;
+            activateWaitingWorker(registration);
+            await registration.update();
+          } catch (error) {
+            // 恢复前台时更新失败，下次继续尝试。
+          }
         });
       }
     })();
