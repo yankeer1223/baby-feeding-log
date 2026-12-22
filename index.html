@@ -1,0 +1,3743 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7fa">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="喂奶记录">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <title>母乳喂养 · 喂奶记录原型</title>
+  <style>
+    :root {
+      --ink: #2f2530;
+      --ink-soft: #6f616a;
+      --muted: #9b8d95;
+      --line: rgba(105, 70, 88, 0.1);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --rose: #e95886;
+      --rose-deep: #d94373;
+      --rose-soft: #fff0f5;
+      --rose-wash: #ffe4ee;
+      --effective: #e95886;
+      --soothing: #e7a13e;
+      --sleeping: #8298bc;
+      --crying: #9974cf;
+      --shadow-sm: 0 8px 24px rgba(117, 64, 89, 0.08);
+      --shadow-md: 0 18px 50px rgba(117, 64, 89, 0.13);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --safe-bottom: max(18px, env(safe-area-inset-bottom));
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #f8e9ef;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(255, 216, 231, 0.95), transparent 32%),
+        radial-gradient(circle at 88% 86%, rgba(235, 221, 250, 0.8), transparent 32%),
+        linear-gradient(145deg, #f9e8ef 0%, #f6eef2 50%, #f6eff6 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(233, 88, 134, 0.26);
+      outline-offset: 3px;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .phone {
+      position: relative;
+      width: min(430px, 100%);
+      height: min(900px, calc(100dvh - 28px));
+      min-height: 650px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(255, 201, 222, 0.5), transparent 27%),
+        linear-gradient(180deg, #fff6f9 0%, #fffafb 43%, #fff7fa 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 40px;
+      box-shadow: 0 32px 90px rgba(113, 52, 82, 0.2), 0 8px 28px rgba(113, 52, 82, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      width: 220px;
+      height: 220px;
+      top: -125px;
+      right: -65px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      filter: blur(2px);
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 3;
+      min-height: 72px;
+      padding: 11px 18px 5px;
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.52);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .icon-button:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .icon-button:active {
+      transform: scale(0.94);
+    }
+
+    .icon-button svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--ink);
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .topbar-copy {
+      min-width: 0;
+      text-align: center;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .topbar p {
+      margin: 5px 0 0;
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-spacer {
+      width: 42px;
+      height: 42px;
+    }
+
+    .view {
+      position: relative;
+      z-index: 1;
+      min-height: 0;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scroll {
+      min-height: 0;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      padding: 3px 18px 116px;
+    }
+
+    .scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .segmented {
+      width: 228px;
+      height: 43px;
+      margin: 2px auto 9px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.66);
+      box-shadow: inset 0 0 0 1px rgba(109, 70, 89, 0.06), 0 6px 18px rgba(114, 62, 88, 0.05);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      backdrop-filter: blur(16px);
+    }
+
+    .segmented button {
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .segmented button.is-active {
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(100, 61, 82, 0.12);
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: 15px 18px 14px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      background:
+        radial-gradient(circle at 92% 0%, rgba(255, 220, 233, 0.76), transparent 33%),
+        rgba(255, 255, 255, 0.84);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(18px);
+      transition: box-shadow 220ms ease, transform 220ms ease;
+    }
+
+    .hero-card.is-live {
+      box-shadow: 0 18px 45px rgba(212, 76, 122, 0.13);
+    }
+
+    .hero-card.is-paused {
+      background: rgba(255, 255, 255, 0.74);
+    }
+
+    .hero-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 32px;
+    }
+
+    .session-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .session-pill i {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #cbbcc4;
+      transition: background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .hero-card.is-live .session-pill i {
+      background: var(--rose);
+      box-shadow: 0 0 0 5px rgba(233, 88, 134, 0.12);
+      animation: pulse-dot 1.8s ease-in-out infinite;
+    }
+
+    .hero-card.is-paused .session-pill i {
+      background: var(--soothing);
+      box-shadow: 0 0 0 5px rgba(231, 161, 62, 0.12);
+    }
+
+    @keyframes pulse-dot {
+      50% {
+        box-shadow: 0 0 0 8px rgba(233, 88, 134, 0.04);
+      }
+    }
+
+    .timer-label {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .total-timer {
+      margin: 0;
+      text-align: center;
+      color: var(--ink);
+      font-size: clamp(47px, 13vw, 54px);
+      line-height: 1.12;
+      font-weight: 760;
+      letter-spacing: -0.055em;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .total-timer.is-idle {
+      color: #c7b9c1;
+    }
+
+    .timer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px 9px;
+      min-height: 21px;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-meta strong {
+      color: var(--rose-deep);
+      font-weight: 750;
+    }
+
+    .timer-meta .side-context {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .timer-meta .side-context::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #cbbdc4;
+    }
+
+    .timeline-block {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .timeline-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .timeline-bar {
+      height: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #f3e9ed;
+      display: flex;
+      gap: 2px;
+    }
+
+    .timeline-bar.is-summary {
+      height: 11px;
+    }
+
+    .timeline-segment {
+      min-width: 2px;
+      height: 100%;
+      border-radius: 999px;
+      animation: segment-in 260ms ease-out both;
+    }
+
+    @keyframes segment-in {
+      from {
+        opacity: 0.3;
+        transform: scaleY(0.65);
+      }
+      to {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+
+    .timeline-segment[data-status="effective"] {
+      background: var(--effective);
+    }
+
+    .timeline-segment[data-status="soothing"] {
+      background: var(--soothing);
+    }
+
+    .timeline-segment[data-status="sleeping"] {
+      background: var(--sleeping);
+    }
+
+    .timeline-segment[data-status="crying"] {
+      background: var(--crying);
+    }
+
+    .timeline-empty {
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(90deg, transparent 0 10%, rgba(255, 255, 255, 0.5) 10% 20%, transparent 20% 80%,
+        rgba(255, 255, 255, 0.5) 80% 90%, transparent 90%);
+      background-size: 70px 100%;
+      opacity: 0.6;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 14px 2px 8px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.3;
+      font-weight: 720;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.3;
+      text-align: right;
+    }
+
+    .side-picker {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(24px, 9vw, 40px);
+      padding: 2px 0 4px;
+    }
+
+    .side-button {
+      position: relative;
+      width: 122px;
+      height: 122px;
+      flex: 0 0 122px;
+      padding: 12px 11px 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 28%, #ffffff 0%, #fff9fb 62%, #fff4f8 100%);
+      box-shadow:
+        0 15px 30px rgba(148, 74, 106, 0.11),
+        inset 0 0 0 1px rgba(233, 88, 134, 0.035);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .side-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(148, 74, 106, 0.14);
+    }
+
+    .side-button:active {
+      transform: scale(0.965);
+    }
+
+    .side-button.is-active {
+      border: 2px solid rgba(233, 88, 134, 0.7);
+      background:
+        radial-gradient(circle at 38% 25%, #ffffff 0%, #fff2f7 53%, #ffe3ee 100%);
+      box-shadow:
+        0 17px 38px rgba(220, 74, 123, 0.19),
+        0 0 0 7px rgba(233, 88, 134, 0.075);
+    }
+
+    .side-button.is-active::after {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border: 1.5px solid rgba(233, 88, 134, 0.15);
+      border-radius: 50%;
+      animation: side-ring 2.1s ease-out infinite;
+    }
+
+    @keyframes side-ring {
+      0% {
+        transform: scale(0.96);
+        opacity: 0.9;
+      }
+      65%,
+      100% {
+        transform: scale(1.08);
+        opacity: 0;
+      }
+    }
+
+    .side-button.is-paused {
+      border: 2px solid rgba(231, 161, 62, 0.52);
+      background:
+        radial-gradient(circle at 38% 25%, #ffffff 0%, #fff9ef 55%, #fff0d9 100%);
+      box-shadow:
+        0 15px 32px rgba(184, 120, 44, 0.14),
+        0 0 0 6px rgba(231, 161, 62, 0.07);
+    }
+
+    .side-button.is-paused::after {
+      display: none;
+    }
+
+    .side-label {
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 720;
+      line-height: 1.2;
+    }
+
+    .side-main {
+      min-height: 39px;
+      margin: 4px 0 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .side-icon {
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      color: var(--rose);
+      font-size: 15px;
+      line-height: 1;
+      transition: font-size 160ms ease;
+    }
+
+    .side-button.is-active .side-icon,
+    .side-button.is-paused .side-icon {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--rose);
+      color: transparent;
+      font-size: 0;
+      box-shadow: 0 0 0 5px rgba(233, 88, 134, 0.11);
+    }
+
+    .side-button.is-paused .side-icon {
+      width: 18px;
+      height: 18px;
+      color: #b77a27;
+      background: transparent;
+      box-shadow: none;
+      font-size: 14px;
+    }
+
+    .side-time {
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 760;
+      letter-spacing: -0.035em;
+    }
+
+    .side-button.is-idle .side-time {
+      color: var(--ink-soft);
+      font-weight: 650;
+    }
+
+    .side-sub {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 620;
+      line-height: 1.2;
+    }
+
+    .side-button.is-active .side-sub,
+    .side-button.is-paused .side-sub {
+      color: var(--rose-deep);
+    }
+
+    .side-button.is-paused .side-sub {
+      color: #b47a25;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .status-button {
+      --tone: var(--effective);
+      position: relative;
+      min-height: 72px;
+      padding: 10px 12px 9px;
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: 0 7px 20px rgba(107, 65, 84, 0.055);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 150ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .status-button[data-status="soothing"] {
+      --tone: var(--soothing);
+    }
+
+    .status-button[data-status="sleeping"] {
+      --tone: var(--sleeping);
+    }
+
+    .status-button[data-status="crying"] {
+      --tone: var(--crying);
+    }
+
+    .status-button:active {
+      transform: scale(0.975);
+    }
+
+    .status-button.is-selected {
+      border-color: color-mix(in srgb, var(--tone) 52%, white);
+      background: color-mix(in srgb, var(--tone) 9%, white);
+      box-shadow: 0 9px 25px color-mix(in srgb, var(--tone) 16%, transparent);
+    }
+
+    .status-button.is-selected::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 12px;
+      right: 14px;
+      top: 12px;
+      border-right: 2px solid var(--tone);
+      border-bottom: 2px solid var(--tone);
+      transform: rotate(42deg);
+    }
+
+    .status-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-right: 18px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .status-name i {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--tone);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 11%, transparent);
+    }
+
+    .status-desc {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .status-time {
+      display: block;
+      margin-top: 6px;
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 720;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-button.is-selected .status-time {
+      color: var(--tone);
+    }
+
+    .manual-card {
+      padding: 19px 18px 17px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(18px);
+    }
+
+    .manual-card h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 720;
+    }
+
+    .manual-card > p {
+      margin: 6px 0 17px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .manual-side-card {
+      padding: 14px;
+      border-radius: 19px;
+      background: #fff7fa;
+      border: 1px solid rgba(233, 88, 134, 0.08);
+    }
+
+    .manual-side-card + .manual-side-card {
+      margin-top: 11px;
+    }
+
+    .manual-side-title {
+      margin-bottom: 11px;
+      font-size: 14px;
+      font-weight: 720;
+    }
+
+    .manual-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .manual-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .number-wrap {
+      height: 43px;
+      padding: 0 10px;
+      border: 1px solid rgba(117, 79, 97, 0.11);
+      border-radius: 13px;
+      background: white;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .number-wrap input {
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+      font-size: 17px;
+      font-weight: 720;
+      font-variant-numeric: tabular-nums;
+      appearance: textfield;
+    }
+
+    .number-wrap input::-webkit-inner-spin-button,
+    .number-wrap input::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+
+    .number-wrap span {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .manual-note {
+      margin: 14px 2px 0;
+      padding: 11px 12px;
+      border-radius: 14px;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.66);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .cta-dock {
+      position: absolute;
+      z-index: 8;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 18px var(--safe-bottom);
+      background: linear-gradient(180deg, rgba(255, 248, 250, 0) 0%, rgba(255, 248, 250, 0.94) 29%, #fff8fa 55%, #fff7fa 100%);
+      pointer-events: none;
+    }
+
+    .primary-button {
+      pointer-events: auto;
+      width: 100%;
+      height: 54px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(135deg, #ee6c96 0%, var(--rose) 48%, #d84676 100%);
+      box-shadow: 0 14px 30px rgba(220, 74, 123, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      font-size: 16px;
+      font-weight: 740;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+    }
+
+    .primary-button:hover {
+      box-shadow: 0 17px 34px rgba(220, 74, 123, 0.31), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .primary-button:active {
+      transform: translateY(1px) scale(0.988);
+    }
+
+    .primary-button:disabled {
+      opacity: 0.43;
+      box-shadow: none;
+    }
+
+    /* 总结页 */
+    .summary-intro {
+      margin: 3px 6px 14px;
+      text-align: center;
+    }
+
+    .summary-intro .eyebrow {
+      color: var(--rose-deep);
+      font-size: 11px;
+      font-weight: 720;
+      letter-spacing: 0.12em;
+    }
+
+    .summary-intro h2 {
+      margin: 5px 0 0;
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 760;
+      letter-spacing: -0.02em;
+    }
+
+    .summary-hero {
+      padding: 21px 19px 17px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      background:
+        radial-gradient(circle at 94% 0%, rgba(255, 216, 231, 0.72), transparent 34%),
+        rgba(255, 255, 255, 0.86);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-total {
+      text-align: center;
+      font-size: 49px;
+      line-height: 1.1;
+      font-weight: 760;
+      letter-spacing: -0.055em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-effective {
+      margin: 5px 0 0;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .summary-effective strong {
+      color: var(--rose-deep);
+      font-weight: 750;
+    }
+
+    .summary-timeline {
+      margin-top: 17px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+    }
+
+    .summary-timeline-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .state-stats {
+      margin-top: 15px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .state-stat {
+      --tone: var(--effective);
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: #fbf7f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .state-stat[data-status="soothing"] {
+      --tone: var(--soothing);
+    }
+
+    .state-stat[data-status="sleeping"] {
+      --tone: var(--sleeping);
+    }
+
+    .state-stat[data-status="crying"] {
+      --tone: var(--crying);
+    }
+
+    .state-stat-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .state-stat-name i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--tone);
+    }
+
+    .state-stat strong {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 720;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .side-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .side-stats span {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .side-stats strong {
+      color: var(--ink);
+      font-weight: 720;
+    }
+
+    .review-card {
+      margin-top: 12px;
+      padding: 17px 17px 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 7px 24px rgba(107, 65, 84, 0.05);
+    }
+
+    .review-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 720;
+      line-height: 1.35;
+    }
+
+    .review-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .choice-chip {
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1.5px solid rgba(113, 77, 95, 0.09);
+      border-radius: 999px;
+      color: var(--ink-soft);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform 140ms ease, color 150ms ease, border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+    }
+
+    .choice-chip:active {
+      transform: scale(0.97);
+    }
+
+    .choice-chip.is-selected {
+      color: var(--rose-deep);
+      border-color: rgba(233, 88, 134, 0.42);
+      background: var(--rose-soft);
+      box-shadow: 0 6px 16px rgba(233, 88, 134, 0.09);
+    }
+
+    .spit-choice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .spit-choice button {
+      min-height: 49px;
+      border: 1.5px solid rgba(113, 77, 95, 0.09);
+      border-radius: 16px;
+      background: #fff;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 680;
+      cursor: pointer;
+      transition: transform 140ms ease, color 150ms ease, border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+    }
+
+    .spit-choice button:active {
+      transform: scale(0.98);
+    }
+
+    .spit-choice button.is-selected {
+      color: var(--rose-deep);
+      border-color: rgba(233, 88, 134, 0.43);
+      background: var(--rose-soft);
+      box-shadow: 0 7px 18px rgba(233, 88, 134, 0.09);
+    }
+
+    .spit-details {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      animation: reveal 220ms ease both;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .spit-details > label {
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .spit-details .choice-row {
+      margin-top: 8px;
+    }
+
+    .spit-details .choice-chip {
+      min-height: 37px;
+      padding: 0 14px;
+      font-size: 12px;
+    }
+
+    .spit-info {
+      margin-top: 13px;
+      padding: 13px 13px 12px;
+      border-radius: 16px;
+      background: #fff9ef;
+      border: 1px solid rgba(220, 154, 66, 0.14);
+    }
+
+    .spit-info strong {
+      display: block;
+      color: #7d5a2f;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .spit-info p {
+      margin: 5px 0 0;
+      color: #8f7351;
+      font-size: 11.5px;
+      line-height: 1.62;
+    }
+
+    .spit-info p + p {
+      margin-top: 7px;
+      color: #a08361;
+    }
+
+    .calculator-entry {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(233, 88, 134, 0.13);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(255, 218, 233, 0.56), transparent 36%),
+        rgba(255, 255, 255, 0.84);
+      box-shadow: 0 7px 24px rgba(107, 65, 84, 0.055);
+    }
+
+    .calculator-entry-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .calculator-entry-icon {
+      width: 43px;
+      height: 43px;
+      flex: 0 0 43px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #ffe9f1, #ffd9e7);
+      color: var(--rose-deep);
+      display: grid;
+      place-items: center;
+    }
+
+    .calculator-entry-icon svg {
+      width: 23px;
+      height: 23px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .calculator-entry h3 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 720;
+    }
+
+    .calculator-entry p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .outline-button {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 13px;
+      padding: 0 16px;
+      border: 1.5px solid rgba(233, 88, 134, 0.28);
+      border-radius: 14px;
+      color: var(--rose-deep);
+      background: rgba(255, 255, 255, 0.86);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 140ms ease, background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .outline-button:hover {
+      background: #fff;
+      border-color: rgba(233, 88, 134, 0.45);
+      box-shadow: 0 8px 18px rgba(233, 88, 134, 0.08);
+    }
+
+    .outline-button:active {
+      transform: scale(0.985);
+    }
+
+    .outline-button svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* 补奶量估算 */
+    .calc-context {
+      margin: 1px 3px 13px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.63);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-context strong {
+      color: var(--rose-deep);
+      font-weight: 720;
+    }
+
+    .calc-context span:last-child {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .calc-card {
+      margin-top: 12px;
+      padding: 17px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 7px 24px rgba(107, 65, 84, 0.05);
+    }
+
+    .calc-card:first-of-type {
+      margin-top: 0;
+    }
+
+    .calc-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .calc-card h3 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 720;
+    }
+
+    .calc-card-head p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .example-tag {
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #ad6b82;
+      background: #fff0f5;
+      font-size: 9.5px;
+      font-weight: 650;
+    }
+
+    .calc-fields {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .calc-field {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 620;
+    }
+
+    .calc-input-wrap {
+      height: 45px;
+      padding: 0 10px;
+      border: 1px solid rgba(117, 79, 97, 0.11);
+      border-radius: 13px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .calc-input-wrap:focus-within {
+      border-color: rgba(233, 88, 134, 0.42);
+      box-shadow: 0 0 0 3px rgba(233, 88, 134, 0.08);
+    }
+
+    .calc-input-wrap input,
+    .calc-input-wrap select {
+      min-width: 0;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+      font-size: 15px;
+      font-weight: 720;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-input-wrap input {
+      appearance: textfield;
+    }
+
+    .calc-input-wrap input::-webkit-inner-spin-button,
+    .calc-input-wrap input::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+
+    .calc-input-wrap select {
+      appearance: none;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .calc-input-wrap span {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .mini-segmented {
+      width: 100%;
+      height: 39px;
+      margin-top: 13px;
+      padding: 3px;
+      border-radius: 12px;
+      background: #f7eff2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+
+    .mini-segmented.is-three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mini-segmented button {
+      border: 0;
+      border-radius: 10px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+    }
+
+    .mini-segmented button.is-selected {
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(97, 59, 79, 0.09);
+    }
+
+    .plan-box {
+      margin-top: 13px;
+      padding: 13px;
+      border-radius: 16px;
+      background: #fff7fa;
+      border: 1px solid rgba(233, 88, 134, 0.075);
+    }
+
+    .plan-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-row + .plan-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(109, 70, 89, 0.08);
+    }
+
+    .plan-row span {
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .plan-row strong {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 740;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plan-row.is-key strong {
+      color: var(--rose-deep);
+      font-size: 16px;
+    }
+
+    .plan-note,
+    .plan-warning {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.55;
+    }
+
+    .plan-warning {
+      padding: 10px 11px;
+      border-radius: 12px;
+      color: #8b673d;
+      background: #fff8ec;
+    }
+
+    .doctor-fields {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bm-amount-wrap {
+      margin-top: 12px;
+      padding: 13px;
+      border-radius: 16px;
+      background: #fff7fa;
+      border: 1px solid rgba(233, 88, 134, 0.075);
+    }
+
+    .bm-amount-wrap label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 620;
+    }
+
+    .bm-unknown-note {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      color: #7d673f;
+      background: #fff8ec;
+      font-size: 11px;
+      line-height: 1.58;
+    }
+
+    .cue-reference {
+      margin-top: 13px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      color: var(--ink-soft);
+      background: #fff7fa;
+      border: 1px solid rgba(233, 88, 134, 0.075);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 10.5px;
+      line-height: 1.45;
+      animation: reveal 220ms ease both;
+    }
+
+    .cue-reference strong {
+      color: var(--rose-deep);
+      font-weight: 720;
+    }
+
+    .cue-reference button {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--rose-deep);
+      background: #fff;
+      font-size: 10px;
+      font-weight: 680;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(110, 66, 88, 0.06);
+    }
+
+    .history-card {
+      overflow: hidden;
+    }
+
+    .history-list {
+      margin-top: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-row {
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: #fff7fa;
+      border: 1px solid rgba(233, 88, 134, 0.065);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .history-row strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 720;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-row span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .history-row em {
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--rose-deep);
+      background: #fff;
+      font-size: 9.5px;
+      font-style: normal;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(110, 66, 88, 0.06);
+    }
+
+    .history-empty {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 15px;
+      color: var(--muted);
+      background: #fff7fa;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .feedback-card {
+      margin-top: 12px;
+    }
+
+    .feedback-card .choice-row {
+      margin-top: 10px;
+    }
+
+    .feedback-card .choice-chip {
+      min-height: 38px;
+      padding: 0 13px;
+      font-size: 12px;
+    }
+
+    .feedback-amount {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 15px;
+      background: #fff7fa;
+      border: 1px solid rgba(233, 88, 134, 0.07);
+    }
+
+    .feedback-amount label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 620;
+    }
+
+    .result-card {
+      margin-top: 12px;
+      padding: 19px 17px 17px;
+      border-radius: var(--radius-xl);
+      color: #fff;
+      background:
+        radial-gradient(circle at 95% 0%, rgba(255, 255, 255, 0.2), transparent 34%),
+        linear-gradient(145deg, #ee6e98 0%, #e25382 53%, #d54576 100%);
+      box-shadow: 0 16px 34px rgba(215, 67, 116, 0.22);
+    }
+
+    .result-label {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.05em;
+    }
+
+    .result-value {
+      margin-top: 5px;
+      font-size: 35px;
+      line-height: 1.22;
+      font-weight: 760;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-value.is-message {
+      font-size: 23px;
+      letter-spacing: -0.015em;
+    }
+
+    .result-explanation {
+      margin: 7px 0 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 11.5px;
+      line-height: 1.58;
+    }
+
+    .result-basis {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 10.5px;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-spit-note {
+      margin-top: 11px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      color: #6f3e22;
+      background: #fff1df;
+      font-size: 10.5px;
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: absolute;
+      z-index: 30;
+      left: 50%;
+      bottom: 104px;
+      width: max-content;
+      max-width: calc(100% - 52px);
+      padding: 10px 15px;
+      border-radius: 999px;
+      color: white;
+      background: rgba(52, 38, 49, 0.92);
+      box-shadow: 0 10px 30px rgba(52, 38, 49, 0.22);
+      font-size: 12px;
+      font-weight: 620;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      transition: opacity 180ms ease, transform 180ms ease;
+      backdrop-filter: blur(12px);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* 保存完成 */
+    .success-view {
+      align-items: center;
+      justify-content: center;
+      padding: 30px 24px calc(30px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+
+    .success-mark {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffedf4, #ffdce9);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 18px 40px rgba(233, 88, 134, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+
+    .success-mark svg {
+      width: 37px;
+      height: 37px;
+      fill: none;
+      stroke: var(--rose-deep);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .success-view h2 {
+      margin: 24px 0 0;
+      font-size: 23px;
+      font-weight: 760;
+      letter-spacing: -0.02em;
+    }
+
+    .success-view p {
+      max-width: 290px;
+      margin: 9px auto 0;
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .success-summary {
+      width: 100%;
+      margin-top: 23px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: var(--shadow-sm);
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .success-summary strong {
+      color: var(--ink);
+    }
+
+    .success-view .primary-button {
+      max-width: 320px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        display: block;
+        background: #fff7fa;
+      }
+
+      .phone {
+        width: 100%;
+        height: 100dvh;
+        min-height: 620px;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media (max-height: 740px) and (min-width: 521px) {
+      .topbar {
+        min-height: 68px;
+        padding-top: 10px;
+      }
+
+      .total-timer {
+        font-size: 45px;
+      }
+
+      .hero-card {
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+
+      .side-button {
+        width: 118px;
+        height: 118px;
+        flex-basis: 118px;
+      }
+    }
+
+    @media (max-width: 365px) {
+      .scroll {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .cta-dock {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .side-picker {
+        gap: 20px;
+      }
+
+      .side-button {
+        width: 122px;
+        height: 122px;
+        flex-basis: 122px;
+      }
+
+      .status-button {
+        padding-left: 11px;
+        padding-right: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" id="app">
+    <header class="topbar" id="topbar">
+      <button class="icon-button" id="backButton" type="button" aria-label="返回">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </button>
+      <div class="topbar-copy">
+        <h1 id="pageTitle">母乳喂养</h1>
+        <p id="lastFeedText">上次：右侧 · 2小时48分前</p>
+      </div>
+      <div class="topbar-spacer" aria-hidden="true"></div>
+    </header>
+
+    <section class="view" id="timerView">
+      <div class="scroll">
+        <div class="segmented" role="tablist" aria-label="记录方式">
+          <button class="is-active" id="timerTab" type="button" role="tab" aria-selected="true">计时</button>
+          <button id="manualTab" type="button" role="tab" aria-selected="false">手动输入</button>
+        </div>
+
+        <div id="timerPanel">
+          <section class="hero-card" id="heroCard" aria-label="本次喂养计时">
+            <div class="hero-topline">
+              <div class="session-pill">
+                <i aria-hidden="true"></i>
+                <span id="sessionText">准备开始</span>
+              </div>
+            </div>
+
+            <div class="timer-label">本次已记录</div>
+            <div class="total-timer is-idle" id="totalTimer">00:00</div>
+            <div class="timer-meta">
+              <span>有效吃奶 <strong id="effectiveTimer">00:00</strong></span>
+              <span class="side-context" id="sideContext">先选择一侧</span>
+            </div>
+
+            <div class="timeline-block">
+              <div class="timeline-title-row">
+                <span>状态轨迹</span>
+                <span id="timelineHint">开始后自动记录</span>
+              </div>
+              <div class="timeline-bar" id="timelineBar" aria-label="本次喂养状态时间线">
+                <div class="timeline-empty"></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="section-heading">
+            <h2>喂哪一侧</h2>
+            <span id="sideHint">点一侧开始</span>
+          </div>
+          <div class="side-picker">
+            <button class="side-button is-idle" type="button" data-side="left" aria-label="左侧开始">
+              <span class="side-label">左侧</span>
+              <span class="side-main">
+                <span class="side-icon" aria-hidden="true">▶</span>
+                <span class="side-time" id="leftSideTime">00:00</span>
+              </span>
+              <span class="side-sub" id="leftSideSub">点击开始</span>
+            </button>
+            <button class="side-button is-idle" type="button" data-side="right" aria-label="右侧开始">
+              <span class="side-label">右侧</span>
+              <span class="side-main">
+                <span class="side-icon" aria-hidden="true">▶</span>
+                <span class="side-time" id="rightSideTime">00:00</span>
+              </span>
+              <span class="side-sub" id="rightSideSub">点击开始</span>
+            </button>
+          </div>
+
+          <div class="section-heading">
+            <h2>当前状态</h2>
+            <span>状态变了再点一下</span>
+          </div>
+          <div class="status-grid" id="statusGrid" aria-label="宝宝当前吃奶状态">
+            <button class="status-button is-selected" type="button" data-status="effective" aria-pressed="true">
+              <span class="status-name"><i aria-hidden="true"></i>有效吃奶</span>
+              <span class="status-desc">连续吞咽、咕咚咕咚</span>
+              <strong class="status-time" data-status-time="effective">00:00</strong>
+            </button>
+            <button class="status-button" type="button" data-status="soothing" aria-pressed="false">
+              <span class="status-name"><i aria-hidden="true"></i>安抚吸吮</span>
+              <span class="status-desc">含着轻吸、没有吞咽</span>
+              <strong class="status-time" data-status-time="soothing">00:00</strong>
+            </button>
+            <button class="status-button" type="button" data-status="sleeping" aria-pressed="false">
+              <span class="status-name"><i aria-hidden="true"></i>睡着了</span>
+              <span class="status-desc">闭眼或停止吸吮</span>
+              <strong class="status-time" data-status-time="sleeping">00:00</strong>
+            </button>
+            <button class="status-button" type="button" data-status="crying" aria-pressed="false">
+              <span class="status-name"><i aria-hidden="true"></i>哭闹</span>
+              <span class="status-desc">哭闹、烦躁、扭动</span>
+              <strong class="status-time" data-status-time="crying">00:00</strong>
+            </button>
+          </div>
+        </div>
+
+        <div id="manualPanel" hidden>
+          <section class="manual-card">
+            <h2>手动补记一次</h2>
+            <p>填左右两侧各吃了多久、其中多少时间在有效吃奶。其余时间会先记为安抚吸吮。</p>
+
+            <div class="manual-side-card">
+              <div class="manual-side-title">左侧</div>
+              <div class="manual-fields">
+                <label class="manual-field">
+                  总时长
+                  <span class="number-wrap">
+                    <input id="manualLeftTotal" type="number" inputmode="numeric" min="0" max="180" value="0" aria-label="左侧总时长，分钟">
+                    <span>分钟</span>
+                  </span>
+                </label>
+                <label class="manual-field">
+                  有效吃奶
+                  <span class="number-wrap">
+                    <input id="manualLeftEffective" type="number" inputmode="numeric" min="0" max="180" value="0" aria-label="左侧有效吃奶，分钟">
+                    <span>分钟</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="manual-side-card">
+              <div class="manual-side-title">右侧</div>
+              <div class="manual-fields">
+                <label class="manual-field">
+                  总时长
+                  <span class="number-wrap">
+                    <input id="manualRightTotal" type="number" inputmode="numeric" min="0" max="180" value="0" aria-label="右侧总时长，分钟">
+                    <span>分钟</span>
+                  </span>
+                </label>
+                <label class="manual-field">
+                  有效吃奶
+                  <span class="number-wrap">
+                    <input id="manualRightEffective" type="number" inputmode="numeric" min="0" max="180" value="0" aria-label="右侧有效吃奶，分钟">
+                    <span>分钟</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="manual-note">有效吃奶时长不会超过这一侧的总时长；如果只是补记，不需要还原中间每次状态切换。</div>
+          </section>
+        </div>
+      </div>
+
+      <div class="cta-dock" id="timerDock">
+        <button class="primary-button" id="endButton" type="button" disabled>结束并总结</button>
+      </div>
+    </section>
+
+    <section class="view" id="summaryView" hidden>
+      <div class="scroll">
+        <div class="summary-intro">
+          <div class="eyebrow">本次母乳喂养</div>
+          <h2>这次吃得怎么样？</h2>
+        </div>
+
+        <section class="summary-hero">
+          <div class="summary-total" id="summaryTotal">00:00</div>
+          <p class="summary-effective">有效吃奶 <strong id="summaryEffective">00:00</strong> · 约占 <span id="summaryEffectivePercent">0%</span></p>
+
+          <div class="summary-timeline">
+            <div class="summary-timeline-label">
+              <span>状态轨迹</span>
+              <span id="summaryTimelineHint">按状态自动分段</span>
+            </div>
+            <div class="timeline-bar is-summary" id="summaryTimelineBar"></div>
+          </div>
+
+          <div class="state-stats" id="summaryStateStats">
+            <div class="state-stat" data-status="effective">
+              <span class="state-stat-name"><i aria-hidden="true"></i>有效吃奶</span>
+              <strong data-summary-status="effective">00:00</strong>
+            </div>
+            <div class="state-stat" data-status="soothing">
+              <span class="state-stat-name"><i aria-hidden="true"></i>安抚吸吮</span>
+              <strong data-summary-status="soothing">00:00</strong>
+            </div>
+            <div class="state-stat" data-status="sleeping">
+              <span class="state-stat-name"><i aria-hidden="true"></i>睡着了</span>
+              <strong data-summary-status="sleeping">00:00</strong>
+            </div>
+            <div class="state-stat" data-status="crying">
+              <span class="state-stat-name"><i aria-hidden="true"></i>哭闹</span>
+              <strong data-summary-status="crying">00:00</strong>
+            </div>
+          </div>
+
+          <div class="side-stats">
+            <span>左侧 <strong id="summaryLeft">00:00</strong></span>
+            <span>右侧 <strong id="summaryRight">00:00</strong></span>
+          </div>
+        </section>
+
+        <section class="review-card" id="postFeedCard">
+          <div class="review-head">
+            <div>
+              <h3>亲喂后，宝宝现在是什么状态？</h3>
+              <p>只选一次；后面的补奶估算会直接使用这个状态</p>
+            </div>
+          </div>
+          <div class="choice-row" id="postFeedChoices" aria-label="亲喂后的宝宝状态">
+            <button class="choice-chip" type="button" data-post-feed-cue="satisfied">满足放松</button>
+            <button class="choice-chip" type="button" data-post-feed-cue="still-hungry">还在找奶</button>
+            <button class="choice-chip" type="button" data-post-feed-cue="crying">哭闹难安抚</button>
+            <button class="choice-chip" type="button" data-post-feed-cue="unsure">说不准</button>
+          </div>
+        </section>
+
+        <section class="review-card" id="spitCard">
+          <div class="review-head">
+            <div>
+              <h3>有没有吐奶？</h3>
+              <p>按实际看到的情况记，不需要估算毫升</p>
+            </div>
+          </div>
+          <div class="spit-choice" aria-label="本餐是否吐奶">
+            <button type="button" data-spit="no">没有</button>
+            <button type="button" data-spit="yes">吐了</button>
+          </div>
+
+          <div class="spit-details" id="spitDetails" hidden>
+            <label>大概多少（可选）</label>
+            <div class="choice-row" aria-label="吐奶量">
+              <button class="choice-chip" type="button" data-spit-amount="tiny">一点点</button>
+              <button class="choice-chip" type="button" data-spit-amount="some">吐出一口</button>
+              <button class="choice-chip" type="button" data-spit-amount="much">吐得比较多</button>
+            </div>
+            <div class="spit-info">
+              <strong>吐奶后，不需要自动多冲一点</strong>
+              <p>多数吐奶和胃容量小、反流有关，实际吐掉多少也很难估。下一顿仍按平时计划和宝宝的饥饿信号来，不把这次吐掉的量直接补回去；硬加量反而可能让吐奶更多。</p>
+              <p>如果反复大量吐奶、呈喷射状，或伴有精神差、尿量明显减少、体重增长不理想，请及时咨询儿科医生。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="calculator-entry">
+          <div class="calculator-entry-top">
+            <div class="calculator-entry-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 3h6v3H9z"></path>
+                <path d="M8 6h8l1 4v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9z"></path>
+                <path d="M8 12h8"></path>
+                <path d="M11 15h2"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>还需要补配方奶吗？</h3>
+              <p>按体重、月龄和本餐母乳量，估算这一餐的补奶范围。</p>
+            </div>
+          </div>
+          <button class="outline-button" id="openCalculatorButton" type="button">
+            计算本餐补奶量
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M14 7l5 5-5 5"></path>
+            </svg>
+          </button>
+        </section>
+      </div>
+
+      <div class="cta-dock" id="summaryDock">
+        <button class="primary-button" id="saveButton" type="button">保存记录</button>
+      </div>
+    </section>
+
+    <section class="view" id="calculatorView" hidden>
+      <div class="scroll">
+        <div class="calc-context">
+          <span>本次母乳喂养：<strong>有效吃奶 <span id="calcContextEffective">00:00</span></strong></span>
+          <span id="calcContextExtra">亲喂时长不等于毫升</span>
+        </div>
+
+        <section class="calc-card">
+          <div class="calc-card-head">
+            <div>
+              <h3>宝宝的基本信息</h3>
+              <p>先改成宝宝的实际数据再计算</p>
+            </div>
+            <span class="example-tag">请核对</span>
+          </div>
+          <div class="calc-fields">
+            <label class="calc-field">
+              月龄
+              <span class="calc-input-wrap">
+                <input id="calcAgeValue" type="number" inputmode="decimal" min="0" step="0.5" value="1" aria-label="宝宝月龄">
+                <select id="calcAgeUnit" aria-label="月龄单位">
+                  <option value="days">天</option>
+                  <option value="weeks">周</option>
+                  <option value="months" selected>个月</option>
+                </select>
+              </span>
+            </label>
+            <label class="calc-field">
+              体重
+              <span class="calc-input-wrap">
+                <input id="calcWeight" type="number" inputmode="decimal" min="0.5" max="20" step="0.1" value="4.5" aria-label="宝宝体重">
+                <span>kg</span>
+              </span>
+            </label>
+            <label class="calc-field">
+              每天餐次
+              <span class="calc-input-wrap">
+                <input id="calcFeeds" type="number" inputmode="numeric" min="1" max="14" step="1" value="8" aria-label="每天喂奶餐次">
+                <span>餐</span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="calc-card">
+          <div class="calc-card-head">
+            <div>
+              <h3>这一餐的目标量</h3>
+              <p>常规参考只适用于健康足月、2周至6个月宝宝</p>
+            </div>
+          </div>
+
+          <div class="mini-segmented" aria-label="目标量计算方式">
+            <button class="is-selected" type="button" data-plan-mode="reference" aria-pressed="true">参考范围</button>
+            <button type="button" data-plan-mode="doctor" aria-pressed="false">医生计划</button>
+          </div>
+
+          <div id="referencePlanPanel">
+            <div class="plan-box">
+              <div class="plan-row">
+                <span>每日总奶量（含母乳）</span>
+                <strong id="calcDailyTarget">675–900 ml</strong>
+              </div>
+              <div class="plan-row is-key">
+                <span>每餐总奶量参考</span>
+                <strong id="calcPerFeedTarget">85–115 ml</strong>
+              </div>
+              <p class="plan-note" id="calcPlanNote">按健康足月宝宝常用参考 150–200 ml/kg/天估算的全天母乳 + 配方奶总量，不是处方。</p>
+            </div>
+            <p class="plan-warning" id="referencePlanWarning" hidden></p>
+          </div>
+
+          <div id="doctorPlanPanel" hidden>
+            <div class="mini-segmented" aria-label="医生计划输入方式">
+              <button class="is-selected" type="button" data-doctor-basis="daily" aria-pressed="true">每日总量</button>
+              <button type="button" data-doctor-basis="per-feed" aria-pressed="false">每餐量</button>
+            </div>
+            <div class="doctor-fields">
+              <label class="calc-field">
+                <span id="doctorInputLabel">医生建议的每日总奶量</span>
+                <span class="calc-input-wrap">
+                  <input id="calcDoctorValue" type="number" inputmode="numeric" min="0" max="2000" step="5" placeholder="例如 750" aria-label="医生建议的奶量">
+                  <span>ml</span>
+                </span>
+              </label>
+            </div>
+            <p class="plan-note">按医生或儿保给出的目标计算，不自行按体重增减。</p>
+          </div>
+        </section>
+
+        <section class="calc-card">
+          <div class="calc-card-head">
+            <div>
+              <h3>本餐已经吃了多少母乳？</h3>
+              <p>只看实际量，不用“有效吃奶几分钟”折算</p>
+            </div>
+          </div>
+
+          <div class="mini-segmented is-three" aria-label="母乳量记录方式">
+            <button type="button" data-bm-method="bottle" aria-pressed="false">瓶喂</button>
+            <button type="button" data-bm-method="weighed" aria-pressed="false">亲喂称重</button>
+            <button type="button" data-bm-method="unknown" aria-pressed="false">无法测量</button>
+          </div>
+
+          <div class="bm-amount-wrap" id="bmAmountWrap" hidden>
+            <label for="calcBmAmount" id="bmAmountLabel">本餐母乳量</label>
+            <span class="calc-input-wrap">
+              <input id="calcBmAmount" type="number" inputmode="decimal" min="0" max="500" step="5" placeholder="例如 40" aria-label="本餐母乳量">
+              <span>ml</span>
+            </span>
+          </div>
+
+          <div class="bm-unknown-note" id="bmUnknownNote" hidden>
+            亲喂时长不会直接换算成毫升。工具会结合本次亲喂质量、喂后状态，以及历史上相似喂养实际补了多少，给出一个先冲量。
+          </div>
+
+          <div class="cue-reference" id="cueReference" hidden>
+            <span>本次使用：<strong id="cueReferenceText">还在找奶</strong></span>
+            <button id="editCueButton" type="button">回总结修改</button>
+          </div>
+        </section>
+
+        <section class="calc-card history-card" id="historyCard" hidden>
+          <div class="calc-card-head">
+            <div>
+              <h3>相似喂养的补奶记录</h3>
+              <p>看历史上相近的亲喂质量，实际补了多少</p>
+            </div>
+            <span class="example-tag" id="historyTag">演示历史</span>
+          </div>
+          <div class="history-list" id="historyPreview"></div>
+        </section>
+
+        <section class="result-card" id="calcResultCard" aria-live="polite">
+          <div class="result-label">本餐补配方奶参考</div>
+          <div class="result-value is-message" id="calcResultValue">先记录本餐母乳量</div>
+          <p class="result-explanation" id="calcResultExplanation">补齐宝宝信息，再选择本餐母乳量怎么记录。</p>
+          <div class="result-basis" id="calcResultBasis">结果为冲好后的配方奶量，不是奶粉克数；先看宝宝饥饿和满足信号，不强迫喝完。</div>
+          <div class="result-spit-note" id="calcSpitNote" hidden>本餐有吐奶记录：计算不会自动为下一顿加量。</div>
+        </section>
+
+        <section class="calc-card feedback-card" id="topUpFeedback" hidden>
+          <div class="calc-card-head">
+            <div>
+              <h3>喂完后，记录实际补了多少</h3>
+              <p>下一次遇到相似的亲喂，会参考这一次的结果</p>
+            </div>
+          </div>
+          <div class="feedback-amount">
+            <label for="actualTopUpAmount">实际喝入</label>
+            <span class="calc-input-wrap">
+              <input id="actualTopUpAmount" type="number" inputmode="decimal" min="0" max="300" step="5" placeholder="例如 45" aria-label="实际补喂奶粉量">
+              <span>ml</span>
+            </span>
+          </div>
+          <div class="choice-row" aria-label="补奶后的宝宝状态">
+            <button class="choice-chip" type="button" data-topup-outcome="satisfied">喝完满足</button>
+            <button class="choice-chip" type="button" data-topup-outcome="still-hungry">还想吃</button>
+            <button class="choice-chip" type="button" data-topup-outcome="left-some">剩下了一些</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="cta-dock" id="calculatorDock">
+        <button class="primary-button" id="calculatorSaveButton" type="button">保存这次记录</button>
+      </div>
+    </section>
+
+    <section class="view success-view" id="successView" hidden>
+      <div class="success-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 12.5l4.2 4.2L19 7"></path>
+        </svg>
+      </div>
+      <h2>这次喂养已保存</h2>
+      <p id="successMessage">记录已放进今天的喂养日志。</p>
+      <div class="success-summary" id="successSummary"></div>
+      <button class="primary-button" id="successDoneButton" type="button">完成</button>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STATUS = ["effective", "soothing", "sleeping", "crying"];
+      const STATUS_LABELS = {
+        effective: "有效吃奶",
+        soothing: "安抚吸吮",
+        sleeping: "睡着了",
+        crying: "哭闹"
+      };
+      const SIDE_LABELS = { left: "左侧", right: "右侧" };
+      const SPIT_AMOUNT_LABELS = { tiny: "一点点", some: "吐出一口", much: "吐得比较多" };
+      const CUE_LABELS = {
+        satisfied: "满足放松",
+        "still-hungry": "还在找奶",
+        crying: "哭闹难安抚",
+        unsure: "说不准"
+      };
+      const OUTCOME_LABELS = {
+        satisfied: "喝完满足",
+        "still-hungry": "还想吃",
+        "left-some": "剩下了一些"
+      };
+      const DEMO_HISTORY = [
+        { id: "demo-1", demo: true, daysAgo: 1, effectiveSec: 660, totalSec: 930, ratio: 0.71, longestEffectiveSec: 330, sides: 2, cryingSec: 30, cue: "still-hungry", consumed: 60, outcome: "still-hungry", ageDays: 32, weight: 4.5 },
+        { id: "demo-2", demo: true, daysAgo: 2, effectiveSec: 540, totalSec: 840, ratio: 0.64, longestEffectiveSec: 300, sides: 2, cryingSec: 0, cue: "still-hungry", consumed: 50, outcome: "satisfied", ageDays: 30, weight: 4.4 },
+        { id: "demo-3", demo: true, daysAgo: 3, effectiveSec: 420, totalSec: 690, ratio: 0.61, longestEffectiveSec: 270, sides: 1, cryingSec: 90, cue: "still-hungry", consumed: 55, outcome: "satisfied", ageDays: 29, weight: 4.3 },
+        { id: "demo-4", demo: true, daysAgo: 4, effectiveSec: 720, totalSec: 900, ratio: 0.8, longestEffectiveSec: 390, sides: 2, cryingSec: 0, cue: "satisfied", consumed: 35, outcome: "left-some", ageDays: 27, weight: 4.3 },
+        { id: "demo-5", demo: true, daysAgo: 5, effectiveSec: 600, totalSec: 910, ratio: 0.66, longestEffectiveSec: 330, sides: 2, cryingSec: 20, cue: "still-hungry", consumed: 60, outcome: "still-hungry", ageDays: 25, weight: 4.2 },
+        { id: "demo-6", demo: true, daysAgo: 7, effectiveSec: 480, totalSec: 760, ratio: 0.63, longestEffectiveSec: 270, sides: 2, cryingSec: 0, cue: "still-hungry", consumed: 45, outcome: "satisfied", ageDays: 23, weight: 4.1 },
+        { id: "demo-7", demo: true, daysAgo: 9, effectiveSec: 300, totalSec: 600, ratio: 0.5, longestEffectiveSec: 180, sides: 1, cryingSec: 120, cue: "crying", consumed: 65, outcome: "satisfied", ageDays: 21, weight: 4.0 },
+        { id: "demo-8", demo: true, daysAgo: 11, effectiveSec: 780, totalSec: 980, ratio: 0.8, longestEffectiveSec: 420, sides: 2, cryingSec: 0, cue: "satisfied", consumed: 30, outcome: "left-some", ageDays: 19, weight: 3.9 }
+      ];
+      const HISTORY_STORAGE_KEY = "feeding-record-topup-history-v1";
+
+      function loadRealTopUpHistory() {
+        try {
+          const raw = window.localStorage.getItem(HISTORY_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed
+            .filter((item) => item && Number.isFinite(Number(item.consumed)))
+            .map((item) => ({
+              ...item,
+              demo: false,
+              daysAgo: Number.isFinite(item.createdAt)
+                ? Math.max(0, Math.floor((Date.now() - item.createdAt) / 86400000))
+                : 0
+            }));
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function persistRealTopUpHistory() {
+        try {
+          const realHistory = state.history.filter((item) => !item.demo);
+          window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(realHistory));
+        } catch (error) {
+          // file:// 或隐私模式不允许本地存储时，本次会话内仍然可以正常学习和估算。
+        }
+      }
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+      const elements = {
+        phone: $("#app"),
+        topbar: $("#topbar"),
+        backButton: $("#backButton"),
+        pageTitle: $("#pageTitle"),
+        lastFeedText: $("#lastFeedText"),
+        timerView: $("#timerView"),
+        summaryView: $("#summaryView"),
+        calculatorView: $("#calculatorView"),
+        successView: $("#successView"),
+        timerTab: $("#timerTab"),
+        manualTab: $("#manualTab"),
+        timerPanel: $("#timerPanel"),
+        manualPanel: $("#manualPanel"),
+        heroCard: $("#heroCard"),
+        sessionText: $("#sessionText"),
+        totalTimer: $("#totalTimer"),
+        effectiveTimer: $("#effectiveTimer"),
+        sideContext: $("#sideContext"),
+        timelineBar: $("#timelineBar"),
+        timelineHint: $("#timelineHint"),
+        leftSideTime: $("#leftSideTime"),
+        rightSideTime: $("#rightSideTime"),
+        leftSideSub: $("#leftSideSub"),
+        rightSideSub: $("#rightSideSub"),
+        sideButtons: $$(".side-button"),
+        statusButtons: $$(".status-button"),
+        sideHint: $("#sideHint"),
+        endButton: $("#endButton"),
+        manualLeftTotal: $("#manualLeftTotal"),
+        manualLeftEffective: $("#manualLeftEffective"),
+        manualRightTotal: $("#manualRightTotal"),
+        manualRightEffective: $("#manualRightEffective"),
+        summaryTotal: $("#summaryTotal"),
+        summaryEffective: $("#summaryEffective"),
+        summaryEffectivePercent: $("#summaryEffectivePercent"),
+        summaryTimelineBar: $("#summaryTimelineBar"),
+        summaryTimelineHint: $("#summaryTimelineHint"),
+        summaryStateStats: $$("[data-summary-status]"),
+        summaryLeft: $("#summaryLeft"),
+        summaryRight: $("#summaryRight"),
+        postFeedCard: $("#postFeedCard"),
+        postFeedButtons: $$("[data-post-feed-cue]"),
+        spitButtons: $$("[data-spit]"),
+        spitAmountButtons: $$("[data-spit-amount]"),
+        spitDetails: $("#spitDetails"),
+        spitCard: $("#spitCard"),
+        saveButton: $("#saveButton"),
+        openCalculatorButton: $("#openCalculatorButton"),
+        calcContextEffective: $("#calcContextEffective"),
+        calcContextExtra: $("#calcContextExtra"),
+        calcAgeValue: $("#calcAgeValue"),
+        calcAgeUnit: $("#calcAgeUnit"),
+        calcWeight: $("#calcWeight"),
+        calcFeeds: $("#calcFeeds"),
+        planModeButtons: $$("[data-plan-mode]"),
+        referencePlanPanel: $("#referencePlanPanel"),
+        doctorPlanPanel: $("#doctorPlanPanel"),
+        doctorBasisButtons: $$("[data-doctor-basis]"),
+        calcDoctorValue: $("#calcDoctorValue"),
+        doctorInputLabel: $("#doctorInputLabel"),
+        calcDailyTarget: $("#calcDailyTarget"),
+        calcPerFeedTarget: $("#calcPerFeedTarget"),
+        calcPlanNote: $("#calcPlanNote"),
+        referencePlanWarning: $("#referencePlanWarning"),
+        bmMethodButtons: $$("[data-bm-method]"),
+        bmAmountWrap: $("#bmAmountWrap"),
+        bmAmountLabel: $("#bmAmountLabel"),
+        calcBmAmount: $("#calcBmAmount"),
+        bmUnknownNote: $("#bmUnknownNote"),
+        cueReference: $("#cueReference"),
+        cueReferenceText: $("#cueReferenceText"),
+        editCueButton: $("#editCueButton"),
+        historyCard: $("#historyCard"),
+        historyTag: $("#historyTag"),
+        historyPreview: $("#historyPreview"),
+        calcResultCard: $("#calcResultCard"),
+        calcResultValue: $("#calcResultValue"),
+        calcResultExplanation: $("#calcResultExplanation"),
+        calcResultBasis: $("#calcResultBasis"),
+        calcSpitNote: $("#calcSpitNote"),
+        topUpFeedback: $("#topUpFeedback"),
+        actualTopUpAmount: $("#actualTopUpAmount"),
+        topUpOutcomeButtons: $$("[data-topup-outcome]"),
+        calculatorSaveButton: $("#calculatorSaveButton"),
+        successMessage: $("#successMessage"),
+        successSummary: $("#successSummary"),
+        successDoneButton: $("#successDoneButton"),
+        toast: $("#toast")
+      };
+
+      const emptyDurations = () => ({
+        left: { effective: 0, soothing: 0, sleeping: 0, crying: 0 },
+        right: { effective: 0, soothing: 0, sleeping: 0, crying: 0 }
+      });
+
+      const state = {
+        view: "timer",
+        mode: "timer",
+        activeSide: null,
+        currentStatus: "effective",
+        paused: false,
+        durations: emptyDurations(),
+        segments: [],
+        lastTick: 0,
+        summary: null,
+        postFeedCue: null,
+        spit: null,
+        spitAmount: null,
+        calcPlanMode: "reference",
+        calcDoctorBasis: "daily",
+        calcBmMethod: null,
+        topUpOutcome: null,
+        topUp: null,
+        history: [...loadRealTopUpHistory(), ...structuredClone(DEMO_HISTORY)],
+        toastTimer: null
+      };
+
+      function sumDurations() {
+        let total = 0;
+        let effective = 0;
+        const byStatus = { effective: 0, soothing: 0, sleeping: 0, crying: 0 };
+        const bySide = { left: 0, right: 0 };
+
+        ["left", "right"].forEach((side) => {
+          STATUS.forEach((status) => {
+            const seconds = state.durations[side][status] || 0;
+            total += seconds;
+            effective += status === "effective" ? seconds : 0;
+            byStatus[status] += seconds;
+            bySide[side] += seconds;
+          });
+        });
+
+        return { total, effective, byStatus, bySide };
+      }
+
+      function formatTime(seconds, forceHours = false) {
+        const safe = Math.max(0, Math.floor(seconds));
+        const hours = Math.floor(safe / 3600);
+        const minutes = Math.floor((safe % 3600) / 60);
+        const secs = safe % 60;
+        const mm = String(minutes).padStart(2, "0");
+        const ss = String(secs).padStart(2, "0");
+        if (hours > 0 || forceHours) {
+          return `${String(hours).padStart(2, "0")}:${mm}:${ss}`;
+        }
+        return `${mm}:${ss}`;
+      }
+
+      function formatMinutes(minutes) {
+        const safe = Math.max(0, Math.round(minutes * 60));
+        return formatTime(safe);
+      }
+
+      function now() {
+        return performance.now();
+      }
+
+      function accumulateCurrent() {
+        if (!state.activeSide || state.paused) {
+          state.lastTick = now();
+          return;
+        }
+
+        const current = now();
+        const delta = Math.max(0, (current - state.lastTick) / 1000);
+        state.lastTick = current;
+        if (delta <= 0) return;
+
+        const side = state.activeSide;
+        const status = state.currentStatus;
+        state.durations[side][status] += delta;
+
+        const last = state.segments[state.segments.length - 1];
+        if (last && last.side === side && last.status === status) {
+          last.seconds += delta;
+        } else {
+          state.segments.push({ side, status, seconds: delta });
+        }
+      }
+
+      function startSession(side) {
+        state.activeSide = side;
+        state.currentStatus = "effective";
+        state.paused = false;
+        state.lastTick = now();
+        if (!state.segments.length || state.segments[state.segments.length - 1].side !== side ||
+            state.segments[state.segments.length - 1].status !== "effective") {
+          state.segments.push({ side, status: "effective", seconds: 0 });
+        }
+        renderTimer();
+      }
+
+      function switchSide(side) {
+        accumulateCurrent();
+        state.activeSide = side;
+        state.paused = false;
+        state.currentStatus = "effective";
+        state.lastTick = now();
+        const last = state.segments[state.segments.length - 1];
+        if (!last || last.side !== side || last.status !== "effective") {
+          state.segments.push({ side, status: "effective", seconds: 0 });
+        }
+        renderTimer();
+      }
+
+      function setStatus(status) {
+        if (!state.activeSide) {
+          showToast("先点左侧或右侧开始");
+          return;
+        }
+        accumulateCurrent();
+        if (state.currentStatus === status) {
+          renderTimer();
+          return;
+        }
+        state.currentStatus = status;
+        state.lastTick = now();
+        const last = state.segments[state.segments.length - 1];
+        if (!last || last.side !== state.activeSide || last.status !== status) {
+          state.segments.push({ side: state.activeSide, status, seconds: 0 });
+        }
+        renderTimer();
+      }
+
+      function togglePause() {
+        if (!state.activeSide) return;
+        accumulateCurrent();
+        state.paused = !state.paused;
+        state.lastTick = now();
+        renderTimer();
+      }
+
+      function renderTimeline(target, segments, fallbackDurations = null, emptyMarkup = true) {
+        let source = segments
+          .map((segment) => ({ ...segment }))
+          .filter((segment) => segment.seconds > 0);
+
+        if (!source.length && fallbackDurations) {
+          ["left", "right"].forEach((side) => {
+            STATUS.forEach((status) => {
+              const seconds = fallbackDurations[side][status] || 0;
+              if (seconds > 0) source.push({ side, status, seconds });
+            });
+          });
+        }
+
+        const total = source.reduce((sum, segment) => sum + segment.seconds, 0);
+        if (!source.length || total <= 0) {
+          delete target.dataset.timelineKey;
+          if (emptyMarkup) {
+            if (!target.querySelector(".timeline-empty")) {
+              target.replaceChildren();
+              const empty = document.createElement("div");
+              empty.className = "timeline-empty";
+              target.appendChild(empty);
+            }
+          } else {
+            target.replaceChildren();
+          }
+          return;
+        }
+
+        const timelineKey = source.map((segment) => `${segment.side}:${segment.status}`).join("|");
+        if (target.dataset.timelineKey !== timelineKey || target.children.length !== source.length) {
+          target.replaceChildren();
+          source.forEach((segment) => {
+            const node = document.createElement("span");
+            node.className = "timeline-segment";
+            node.dataset.status = segment.status;
+            target.appendChild(node);
+          });
+          target.dataset.timelineKey = timelineKey;
+        }
+
+        source.forEach((segment, index) => {
+          const node = target.children[index];
+          node.style.flexGrow = String(Math.max(segment.seconds, 0.015));
+          node.style.flexBasis = "0";
+          node.title = `${SIDE_LABELS[segment.side]} · ${STATUS_LABELS[segment.status]} · ${formatTime(segment.seconds)}`;
+          node.style.animationDelay = `${Math.min(index * 16, 140)}ms`;
+        });
+      }
+
+      function renderTimer() {
+        const sums = sumDurations();
+        const isIdle = !state.activeSide;
+        const totalText = formatTime(sums.total);
+
+        elements.totalTimer.textContent = totalText;
+        elements.effectiveTimer.textContent = formatTime(sums.effective);
+        elements.totalTimer.classList.toggle("is-idle", sums.total <= 0 && isIdle);
+        elements.heroCard.classList.toggle("is-live", !isIdle && !state.paused);
+        elements.heroCard.classList.toggle("is-paused", !isIdle && state.paused);
+
+        if (isIdle) {
+          elements.sessionText.textContent = "准备开始";
+          elements.sideContext.textContent = "先选择一侧";
+          elements.timelineHint.textContent = "开始后自动记录";
+          elements.sideHint.textContent = "点一侧开始";
+        } else {
+          const sideLabel = SIDE_LABELS[state.activeSide];
+          if (state.paused) {
+            elements.sessionText.textContent = `${sideLabel} · 已暂停`;
+            elements.sideContext.textContent = `${sideLabel} · 暂停`;
+            elements.timelineHint.textContent = `再点${sideLabel}继续计时`;
+            elements.sideHint.textContent = "再点当前侧继续，点另一侧换边";
+          } else {
+            const statusLabel = STATUS_LABELS[state.currentStatus];
+            elements.sessionText.textContent = `${sideLabel} · ${statusLabel}`;
+            elements.sideContext.textContent = `${sideLabel} · ${statusLabel}`;
+            elements.timelineHint.textContent = `${state.segments.filter((s) => s.seconds > 0).length} 段状态`;
+            elements.sideHint.textContent = "点另一侧即可换边";
+          }
+        }
+
+        const sideTotals = sums.bySide;
+        elements.leftSideTime.textContent = formatTime(sideTotals.left);
+        elements.rightSideTime.textContent = formatTime(sideTotals.right);
+
+        elements.sideButtons.forEach((button) => {
+          const side = button.dataset.side;
+          const active = state.activeSide === side;
+          button.classList.toggle("is-active", active && !state.paused);
+          button.classList.toggle("is-paused", active && state.paused);
+          button.classList.toggle("is-idle", sums.total <= 0 && !state.activeSide);
+          button.setAttribute(
+            "aria-label",
+            active
+              ? state.paused
+                ? `${SIDE_LABELS[side]}已暂停，点击继续`
+                : `${SIDE_LABELS[side]}正在吃奶，点击暂停`
+              : state.activeSide
+                ? `切换到${SIDE_LABELS[side]}`
+                : `${SIDE_LABELS[side]}开始`
+          );
+          const sub = side === "left" ? elements.leftSideSub : elements.rightSideSub;
+          const icon = $(".side-icon", button);
+          if (active) {
+            sub.textContent = state.paused ? "点击继续" : "吃奶中 · 点击暂停";
+            icon.textContent = state.paused ? "▶" : "●";
+          } else if (state.activeSide) {
+            sub.textContent = `切到${SIDE_LABELS[side]}`;
+            icon.textContent = "⇄";
+          } else {
+            sub.textContent = "点击开始";
+            icon.textContent = "▶";
+          }
+        });
+
+        elements.statusButtons.forEach((button) => {
+          const status = button.dataset.status;
+          const selected = Boolean(state.activeSide) && state.currentStatus === status;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+          const timeNode = $(`[data-status-time="${status}"]`, button);
+          timeNode.textContent = formatTime(sums.byStatus[status]);
+        });
+
+        renderTimeline(elements.timelineBar, state.segments);
+        elements.endButton.disabled = state.mode === "timer" ? sums.total <= 0 : manualTotalMinutes() <= 0;
+        elements.endButton.textContent = state.mode === "timer" ? "结束并总结" : "生成总结";
+      }
+
+      function manualTotalMinutes() {
+        return numberValue(elements.manualLeftTotal) + numberValue(elements.manualRightTotal);
+      }
+
+      function numberValue(input) {
+        const value = Number(input.value);
+        if (!Number.isFinite(value)) return 0;
+        return Math.max(0, Math.min(180, Math.round(value)));
+      }
+
+      function normalizeManualPair(totalInput, effectiveInput) {
+        let total = numberValue(totalInput);
+        let effective = numberValue(effectiveInput);
+        totalInput.value = String(total);
+        if (effective > total) effective = total;
+        effectiveInput.value = String(effective);
+      }
+
+      function manualStateFromForm() {
+        normalizeManualPair(elements.manualLeftTotal, elements.manualLeftEffective);
+        normalizeManualPair(elements.manualRightTotal, elements.manualRightEffective);
+        const leftTotal = numberValue(elements.manualLeftTotal);
+        const leftEffective = numberValue(elements.manualLeftEffective);
+        const rightTotal = numberValue(elements.manualRightTotal);
+        const rightEffective = numberValue(elements.manualRightEffective);
+
+        const durations = emptyDurations();
+        durations.left.effective = leftEffective * 60;
+        durations.left.soothing = Math.max(0, leftTotal - leftEffective) * 60;
+        durations.right.effective = rightEffective * 60;
+        durations.right.soothing = Math.max(0, rightTotal - rightEffective) * 60;
+
+        return { durations, segments: [] };
+      }
+
+      function setMode(mode) {
+        if (mode === state.mode) return;
+        if (mode === "manual" && state.activeSide && sumDurations().total > 0) {
+          showToast("喂奶计时中，结束后再手动补记");
+          return;
+        }
+
+        state.mode = mode;
+        const isTimer = mode === "timer";
+        elements.timerTab.classList.toggle("is-active", isTimer);
+        elements.manualTab.classList.toggle("is-active", !isTimer);
+        elements.timerTab.setAttribute("aria-selected", String(isTimer));
+        elements.manualTab.setAttribute("aria-selected", String(!isTimer));
+        elements.timerPanel.hidden = !isTimer;
+        elements.manualPanel.hidden = isTimer;
+        renderTimer();
+      }
+
+      function openSummary() {
+        if (state.mode === "timer") {
+          accumulateCurrent();
+          const sums = sumDurations();
+          if (sums.total <= 0) {
+            showToast("先喂一会儿，再结束并总结");
+            return;
+          }
+          const lastSide = state.activeSide;
+          state.paused = true;
+          state.activeSide = null;
+          state.summary = {
+            sourceMode: "timer",
+            lastSide,
+            durations: structuredClone(state.durations),
+            segments: structuredClone(state.segments)
+          };
+        } else {
+          const manual = manualStateFromForm();
+          const total = numberValue(elements.manualLeftTotal) + numberValue(elements.manualRightTotal);
+          if (total <= 0) {
+            showToast("先填写至少一侧的时长");
+            return;
+          }
+          state.summary = {
+            sourceMode: "manual",
+            lastSide: null,
+            durations: manual.durations,
+            segments: []
+          };
+        }
+        state.postFeedCue = null;
+        state.spit = null;
+        state.spitAmount = null;
+        state.topUp = null;
+        renderSummary();
+        showView("summary");
+      }
+
+      function summarizeDurations(durations) {
+        const result = { total: 0, effective: 0, byStatus: {}, bySide: { left: 0, right: 0 } };
+        STATUS.forEach((status) => {
+          result.byStatus[status] = 0;
+        });
+        ["left", "right"].forEach((side) => {
+          STATUS.forEach((status) => {
+            const value = durations[side][status] || 0;
+            result.total += value;
+            result.effective += status === "effective" ? value : 0;
+            result.byStatus[status] += value;
+            result.bySide[side] += value;
+          });
+        });
+        return result;
+      }
+
+      function renderSummary() {
+        const { durations, segments, sourceMode } = state.summary;
+        const sums = summarizeDurations(durations);
+        const percent = sums.total > 0 ? Math.round((sums.effective / sums.total) * 100) : 0;
+
+        elements.summaryTotal.textContent = formatTime(sums.total);
+        elements.summaryEffective.textContent = formatTime(sums.effective);
+        elements.summaryEffectivePercent.textContent = `${percent}%`;
+        elements.summaryLeft.textContent = formatTime(sums.bySide.left);
+        elements.summaryRight.textContent = formatTime(sums.bySide.right);
+        elements.summaryTimelineHint.textContent = sourceMode === "manual" ? "按状态汇总展示" : "按当时切换自动分段";
+
+        elements.summaryStateStats.forEach((node) => {
+          const status = node.dataset.summaryStatus;
+          node.textContent = formatTime(sums.byStatus[status]);
+        });
+
+        renderTimeline(elements.summaryTimelineBar, segments, durations, true);
+
+        elements.postFeedButtons.forEach((button) => {
+          button.classList.toggle("is-selected", state.postFeedCue === button.dataset.postFeedCue);
+        });
+        elements.spitButtons.forEach((button) => {
+          button.classList.toggle("is-selected", state.spit === button.dataset.spit);
+        });
+        elements.spitAmountButtons.forEach((button) => {
+          button.classList.toggle("is-selected", state.spitAmount === button.dataset.spitAmount);
+        });
+        elements.spitDetails.hidden = state.spit !== "yes";
+      }
+
+      function roundTo5(value) {
+        return Math.max(0, Math.round(value / 5) * 5);
+      }
+
+      function formatMlRange(low, high) {
+        const a = roundTo5(low);
+        const b = roundTo5(high);
+        return a === b ? `${a} ml` : `${a}–${b} ml`;
+      }
+
+      function getBabyProfile() {
+        const ageRaw = elements.calcAgeValue.value.trim();
+        const ageValue = Number(ageRaw);
+        const ageUnit = elements.calcAgeUnit.value;
+        const weightRaw = elements.calcWeight.value.trim();
+        const weight = Number(weightRaw);
+        const feedsRaw = elements.calcFeeds.value.trim();
+        const feeds = Number(feedsRaw);
+
+        let ageDays = NaN;
+        if (ageRaw !== "" && Number.isFinite(ageValue) && ageValue >= 0) {
+          if (ageUnit === "days") ageDays = ageValue;
+          if (ageUnit === "weeks") ageDays = ageValue * 7;
+          if (ageUnit === "months") ageDays = ageValue * 30.4375;
+        }
+
+        return {
+          ageDays,
+          weight: weightRaw !== "" && Number.isFinite(weight) ? weight : NaN,
+          feeds: feedsRaw !== "" && Number.isFinite(feeds) ? Math.round(feeds) : NaN
+        };
+      }
+
+      function calculatePlan() {
+        const profile = getBabyProfile();
+        const feedsValid = Number.isFinite(profile.feeds) && profile.feeds >= 1 && profile.feeds <= 14;
+
+        if (state.calcPlanMode === "doctor") {
+          const raw = elements.calcDoctorValue.value.trim();
+          const value = Number(raw);
+          if (!feedsValid) {
+            return {
+              valid: false,
+              reference: false,
+              warning: "先填写每天喂几餐，才能把医生给的目标换算到这一餐。"
+            };
+          }
+          if (raw === "" || !Number.isFinite(value) || value <= 0 || value > 2000) {
+            return {
+              valid: false,
+              reference: false,
+              warning: "请填写医生或儿保给出的每日总量或每餐量。"
+            };
+          }
+
+          const daily = state.calcDoctorBasis === "daily" ? value : value * profile.feeds;
+          const perFeed = state.calcDoctorBasis === "daily" ? value / profile.feeds : value;
+          return {
+            valid: true,
+            reference: false,
+            exact: true,
+            low: perFeed,
+            high: perFeed,
+            dailyLow: daily,
+            dailyHigh: daily,
+            feeds: profile.feeds
+          };
+        }
+
+        if (!Number.isFinite(profile.ageDays) ||
+            !Number.isFinite(profile.weight) ||
+            profile.weight < 0.5 ||
+            profile.weight > 20 ||
+            !feedsValid) {
+          return {
+            valid: false,
+            reference: true,
+            warning: "请填写完整的月龄、体重和每天餐次。"
+          };
+        }
+
+        if (profile.ageDays < 14) {
+          return {
+            valid: false,
+            reference: true,
+            warning: "出生前两周的奶量变化很快，不直接套用这个参考公式。请切换到“医生计划”，按儿科医生或儿保建议填写。"
+          };
+        }
+
+        if (profile.ageDays > 183) {
+          return {
+            valid: false,
+            reference: true,
+            warning: "满6个月后辅食会影响总奶量，不再直接套用这个参考公式。请切换到“医生计划”。"
+          };
+        }
+
+        const dailyLow = profile.weight * 150;
+        const dailyHigh = profile.weight * 200;
+        return {
+          valid: true,
+          reference: true,
+          exact: false,
+          low: dailyLow / profile.feeds,
+          high: dailyHigh / profile.feeds,
+          dailyLow,
+          dailyHigh,
+          feeds: profile.feeds
+        };
+      }
+
+      function resultMessage(title, explanation, basis) {
+        return {
+          kind: "message",
+          title,
+          explanation,
+          basis,
+          saveText: null
+        };
+      }
+
+      function getCurrentFeedFeatures() {
+        const sums = summarizeDurations(state.summary.durations);
+        let longestEffective = 0;
+
+        if (state.summary.segments.length) {
+          let currentRun = 0;
+          state.summary.segments.forEach((segment) => {
+            if (segment.status === "effective") {
+              currentRun += segment.seconds;
+              longestEffective = Math.max(longestEffective, currentRun);
+            } else {
+              currentRun = 0;
+            }
+          });
+        } else {
+          longestEffective = sums.effective;
+        }
+
+        const sides = ["left", "right"].filter((side) => sums.bySide[side] > 0).length || 1;
+        const profile = getBabyProfile();
+        return {
+          effectiveSec: sums.effective,
+          totalSec: sums.total,
+          ratio: sums.total > 0 ? sums.effective / sums.total : 0,
+          longestEffectiveSec: Math.max(0, longestEffective),
+          sides,
+          cryingSec: sums.byStatus.crying,
+          ageDays: Number.isFinite(profile.ageDays) ? profile.ageDays : 30,
+          weight: Number.isFinite(profile.weight) ? profile.weight : 4.5
+        };
+      }
+
+      function cueDistance(a, b) {
+        if (a === b) return 0;
+        if (a === "unsure" || b === "unsure") return 0.25;
+        if ((a === "satisfied" && b === "crying") || (a === "crying" && b === "satisfied")) return 1;
+        if ((a === "satisfied" && b === "still-hungry") || (a === "still-hungry" && b === "satisfied")) return 0.72;
+        return 0.38;
+      }
+
+      function getHistoryMatches(cue) {
+        if (!state.summary || !state.history.length) return [];
+        const current = getCurrentFeedFeatures();
+        const currentCue = cue || "unsure";
+
+        return state.history
+          .map((record) => {
+            const effectiveDiff = Math.abs(current.effectiveSec - record.effectiveSec) /
+              Math.max(300, current.effectiveSec);
+            const ratioDiff = Math.abs(current.ratio - record.ratio);
+            const longestDiff = Math.abs(current.longestEffectiveSec - record.longestEffectiveSec) /
+              Math.max(300, current.longestEffectiveSec);
+            const cryingDiff = Math.abs(current.cryingSec - record.cryingSec) /
+              Math.max(180, current.cryingSec + 60);
+            const sidesDiff = Math.abs(current.sides - record.sides) * 0.38;
+            const ageDiff = Math.min(1.5, Math.abs(current.ageDays - record.ageDays) / 90);
+            const weightDiff = Math.min(1.5, Math.abs(current.weight - record.weight) / 2);
+            const distance =
+              effectiveDiff * 0.95 +
+              ratioDiff * 1.15 +
+              longestDiff * 0.75 +
+              cryingDiff * 0.45 +
+              sidesDiff +
+              cueDistance(currentCue, record.cue) * 0.72 +
+              ageDiff * 0.17 +
+              weightDiff * 0.17;
+            const similarity = Math.exp(-1.55 * distance);
+            const recency = Math.pow(0.985, Math.max(0, record.daysAgo));
+            return {
+              ...record,
+              similarity,
+              weight: similarity * recency
+            };
+          })
+          .sort((a, b) => b.weight - a.weight);
+      }
+
+      function weightedQuantile(items, quantile) {
+        const sorted = [...items].sort((a, b) => a.consumed - b.consumed);
+        const totalWeight = sorted.reduce((sum, item) => sum + item.weight, 0);
+        if (!sorted.length || totalWeight <= 0) return 0;
+        const target = totalWeight * quantile;
+        let cumulative = 0;
+        for (const item of sorted) {
+          cumulative += item.weight;
+          if (cumulative >= target) return item.consumed;
+        }
+        return sorted[sorted.length - 1].consumed;
+      }
+
+      function estimateDirectTopUp(plan) {
+        const cue = state.postFeedCue;
+        if (!cue) {
+          return {
+            ...resultMessage(
+              "宝宝现在是什么状态？",
+              "亲喂量无法测量时，喂后表现是重要线索。选一下宝宝是满足、还在找奶，还是哭闹难安抚。",
+              "工具会从历史里找有效吃奶时长、占比、换边、哭闹和喂后状态最接近的记录。"
+            ),
+            matches: []
+          };
+        }
+
+        const matches = getHistoryMatches(cue).filter((item) => item.similarity >= 0.12).slice(0, 5);
+        if (matches.length < 2) {
+          return {
+            ...resultMessage(
+              "历史还比较少",
+              "先按医生计划或宝宝饥饿信号少量试喂；喂完后记录实际喝了多少，下一次才会越估越准。",
+              `本次已记录：有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}，喂后${CUE_LABELS[cue]}。`
+            ),
+            matches
+          };
+        }
+
+        const quantileByCue = {
+          satisfied: 0.4,
+          "still-hungry": 0.68,
+          crying: 0.82,
+          unsure: 0.5
+        };
+        const capHigh = plan.reference ? roundTo5(plan.high) : Math.round(plan.high);
+        let low = Math.min(roundTo5(weightedQuantile(matches, 0.25)), capHigh);
+        let high = Math.min(roundTo5(weightedQuantile(matches, 0.75)), capHigh);
+        let suggested = Math.min(roundTo5(weightedQuantile(matches, quantileByCue[cue])), capHigh);
+        if (high < low) high = low;
+        suggested = Math.max(low, Math.min(high, suggested));
+        const rangeText = low === high ? `${low} ml` : `${low}–${high} ml`;
+        const amounts = [...new Set(matches.map((item) => `${item.consumed}`))].join("、");
+        const hasDemo = matches.some((item) => item.demo);
+
+        if (cue === "satisfied") {
+          return {
+            kind: "value",
+            title: "通常可以先不补",
+            explanation: `相似喂养里，常见实际补奶在 ${rangeText}。但宝宝已经满足时可以为 0，不必为了凑历史再喂；如果后面又出现觅食信号，可以先试 ${suggested} ml。`,
+            basis: `本次有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}、占 ${Math.round(getCurrentFeedFeatures().ratio * 100)}%、喂后满足。最相似的 ${matches.length} 次历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。这是试喂量，不要求喝完。`,
+            saveText: `通常可先不补（相似历史参考 ${rangeText}）`,
+            matches,
+            suggested,
+            rangeText
+          };
+        }
+
+        const cueNote = cue === "crying"
+          ? "哭闹不一定都是饿，先安抚并排查尿布、胀气、困倦；如果仍表现找奶，再按这个量试喂。"
+          : "先冲这个量，不要求喝完；宝宝转开、闭嘴或推开就停。";
+        return {
+          kind: "value",
+          title: `建议先冲 ${suggested} ml`,
+          explanation: `最相似的 ${matches.length} 次补奶，实际喝入常见在 ${rangeText}。${cueNote}`,
+          basis: `本次有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}、占 ${Math.round(getCurrentFeedFeatures().ratio * 100)}%、${getCurrentFeedFeatures().sides === 2 ? "双侧" : "单侧"}、喂后${CUE_LABELS[cue]}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
+          saveText: `建议先冲 ${suggested} ml（相似历史 ${rangeText}）`,
+          matches,
+          suggested,
+          rangeText
+        };
+      }
+
+      function calculateTopUp(plan) {
+        const method = state.calcBmMethod;
+        const perFeedText = plan.valid
+          ? plan.reference
+            ? formatMlRange(plan.low, plan.high)
+            : `${Math.round(plan.low)} ml`
+          : "";
+
+        if (!plan.valid) {
+          return resultMessage("先完善宝宝信息", plan.warning, "结果会显示为冲好后的配方奶量，不是奶粉克数。");
+        }
+
+        if (!method) {
+          return resultMessage(
+            "先记录本餐母乳量",
+            "选择瓶喂、亲喂称重，或者选择“无法测量”。亲喂时长不会被当作毫升数。",
+            `这一餐每餐参考：${perFeedText}。`
+          );
+        }
+
+        if (method === "unknown") {
+          return estimateDirectTopUp(plan);
+        }
+
+        const raw = elements.calcBmAmount.value.trim();
+        const amount = Number(raw);
+        if (raw === "" || !Number.isFinite(amount) || amount < 0 || amount > 500) {
+          const basis = plan.reference
+            ? `每餐参考 ${perFeedText}。`
+            : `医生计划每餐 ${Math.round(plan.low)} ml。`;
+          return resultMessage(
+            "填一下母乳量",
+            "输入本餐已经吃到的母乳毫升数，才能从每餐目标里扣掉。",
+            `${basis} 亲喂称重法用“喂后体重 − 喂前体重”，差值约为毫升数。`
+          );
+        }
+
+        const breastMilk = Math.max(0, Math.round(amount));
+        const lowNeed = Math.max(0, plan.low - breastMilk);
+        const highNeed = Math.max(0, plan.high - breastMilk);
+        let displayNeed;
+        let saveText;
+
+        if (plan.exact) {
+          const amountNeeded = Math.round(lowNeed);
+          displayNeed = amountNeeded > 0 ? `约 ${amountNeeded} ml` : "0 ml";
+          saveText = displayNeed;
+        } else {
+          displayNeed = formatMlRange(lowNeed, highNeed);
+          displayNeed = displayNeed === "0 ml" ? displayNeed : `约 ${displayNeed}`;
+          saveText = displayNeed;
+        }
+
+        let explanation;
+        if (highNeed <= 0) {
+          explanation = "已知母乳量已经达到这一餐的参考范围，通常不需要再补配方奶；如果宝宝已经满足，不用为了凑数字再喂。";
+        } else if (lowNeed <= 0) {
+          explanation = "如果宝宝已经满足，本餐可以为 0；只有仍然明显找奶时，才在这个范围内少量补，不强迫喝完。";
+        } else {
+          explanation = "这是冲好后需要补的配方奶范围；先看宝宝的饥饿和满足信号，不强迫喝完。";
+        }
+
+        const basisPrefix = plan.reference
+          ? `每餐参考 ${perFeedText} − 已知母乳 ${breastMilk} ml`
+          : `医生计划每餐 ${Math.round(plan.low)} ml − 已知母乳 ${breastMilk} ml`;
+        return {
+          kind: "value",
+          title: displayNeed,
+          explanation,
+          basis: `${basisPrefix} → 本餐缺口 ${saveText}。这是冲好后的配方奶量，不是奶粉克数。`,
+          saveText
+        };
+      }
+
+      function renderHistoryPreview(matches = []) {
+        const visible = state.calcBmMethod === "unknown";
+        elements.historyCard.hidden = !visible;
+        if (!visible) return;
+
+        const allDemo = state.history.length > 0 && state.history.every((item) => item.demo);
+        const hasDemo = state.history.some((item) => item.demo);
+        elements.historyTag.textContent = allDemo
+          ? "演示历史"
+          : hasDemo
+            ? "演示 + 我的记录"
+            : "我的记录";
+
+        const fallback = [...state.history].sort((a, b) => a.daysAgo - b.daysAgo).slice(0, 3);
+        const shown = matches && matches.length ? matches.slice(0, 3) : fallback;
+        elements.historyPreview.replaceChildren();
+
+        if (!shown.length) {
+          const empty = document.createElement("div");
+          empty.className = "history-empty";
+          empty.textContent = "还没有历史补奶。先按少量试喂并记录实际喝了多少，下一次就会开始学习。";
+          elements.historyPreview.appendChild(empty);
+          return;
+        }
+
+        shown.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "history-row";
+
+          const copy = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = `实际喝 ${item.consumed} ml`;
+          const detail = document.createElement("span");
+          detail.textContent =
+            `${formatTime(item.effectiveSec)} 有效 · ${item.sides === 2 ? "双侧" : "单侧"} · ${CUE_LABELS[item.cue]}`;
+          copy.append(strong, detail);
+
+          const badge = document.createElement("em");
+          if (Number.isFinite(item.similarity)) {
+            badge.textContent = item.similarity >= 0.48
+              ? "很相似"
+              : item.similarity >= 0.26
+                ? "较相似"
+                : "相近";
+          } else {
+            badge.textContent = item.daysAgo === 0 ? "刚刚" : `${item.daysAgo}天前`;
+          }
+          row.append(copy, badge);
+          elements.historyPreview.appendChild(row);
+        });
+      }
+
+      function addTopUpHistory(amount, outcome) {
+        const features = getCurrentFeedFeatures();
+        state.history.unshift({
+          id: `real-${Date.now()}`,
+          demo: false,
+          createdAt: Date.now(),
+          daysAgo: 0,
+          effectiveSec: features.effectiveSec,
+          totalSec: features.totalSec,
+          ratio: features.ratio,
+          longestEffectiveSec: features.longestEffectiveSec,
+          sides: features.sides,
+          cryingSec: features.cryingSec,
+          cue: state.postFeedCue || "unsure",
+          consumed: amount,
+          outcome,
+          ageDays: features.ageDays,
+          weight: features.weight
+        });
+        persistRealTopUpHistory();
+      }
+
+      function saveCalculatorRecord() {
+        const actualRaw = elements.actualTopUpAmount.value.trim();
+        const actualAmount = Number(actualRaw);
+        const hasActual = actualRaw !== "";
+        const hasOutcome = Boolean(state.topUpOutcome);
+        const shouldRecordOutcome =
+          state.calcBmMethod === "unknown" &&
+          state.topUp &&
+          state.topUp.kind === "value" &&
+          (hasActual || hasOutcome);
+
+        if (shouldRecordOutcome) {
+          if (!hasActual || !Number.isFinite(actualAmount) || actualAmount < 0 || actualAmount > 300) {
+            showToast("先填写实际喝了多少 ml");
+            return;
+          }
+          if (!hasOutcome) {
+            showToast("再选一下宝宝喝完后的状态");
+            return;
+          }
+
+          const consumed = Math.round(actualAmount);
+          addTopUpHistory(consumed, state.topUpOutcome);
+          state.topUp = {
+            ...state.topUp,
+            saveText: `${state.topUp.title} · 实际喝 ${consumed} ml`,
+            actualConsumed: consumed
+          };
+        }
+
+        saveSummary();
+      }
+
+      function renderCalculator() {
+        if (!state.summary) return;
+        const sums = summarizeDurations(state.summary.durations);
+        elements.calcContextEffective.textContent = formatTime(sums.effective);
+        elements.calcContextExtra.textContent = state.spit === "yes"
+          ? "吐奶不会自动加量"
+          : state.calcBmMethod === "unknown"
+            ? "用亲喂质量 + 历史补奶估算"
+            : "亲喂时长不等于毫升";
+
+        elements.planModeButtons.forEach((button) => {
+          const selected = state.calcPlanMode === button.dataset.planMode;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        const isReference = state.calcPlanMode === "reference";
+        elements.referencePlanPanel.hidden = !isReference;
+        elements.doctorPlanPanel.hidden = isReference;
+
+        elements.doctorBasisButtons.forEach((button) => {
+          const selected = state.calcDoctorBasis === button.dataset.doctorBasis;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        elements.doctorInputLabel.textContent = state.calcDoctorBasis === "daily"
+          ? "医生建议的每日总奶量"
+          : "医生建议的每餐奶量";
+
+        const plan = calculatePlan();
+        if (isReference) {
+          if (plan.valid) {
+            elements.calcDailyTarget.textContent = formatMlRange(plan.dailyLow, plan.dailyHigh);
+            elements.calcPerFeedTarget.textContent = formatMlRange(plan.low, plan.high);
+            elements.calcPlanNote.hidden = false;
+            elements.referencePlanWarning.hidden = true;
+          } else {
+            elements.calcDailyTarget.textContent = "—";
+            elements.calcPerFeedTarget.textContent = "—";
+            elements.calcPlanNote.hidden = true;
+            elements.referencePlanWarning.hidden = false;
+            elements.referencePlanWarning.textContent = plan.warning;
+          }
+        }
+
+        elements.bmMethodButtons.forEach((button) => {
+          const selected = state.calcBmMethod === button.dataset.bmMethod;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        const needsAmount = state.calcBmMethod === "bottle" || state.calcBmMethod === "weighed";
+        elements.bmAmountWrap.hidden = !needsAmount;
+        elements.bmUnknownNote.hidden = state.calcBmMethod !== "unknown";
+        if (state.calcBmMethod === "bottle") {
+          elements.bmAmountLabel.textContent = "本餐瓶喂母乳量";
+        } else if (state.calcBmMethod === "weighed") {
+          elements.bmAmountLabel.textContent = "称重估算的母乳量（喂后 − 喂前）";
+        }
+
+        elements.cueReference.hidden = state.calcBmMethod !== "unknown";
+        elements.cueReferenceText.textContent = state.postFeedCue
+          ? CUE_LABELS[state.postFeedCue]
+          : "未记录";
+
+        const result = calculateTopUp(plan);
+        state.topUp = result;
+        elements.calcResultValue.textContent = result.title;
+        elements.calcResultValue.classList.toggle("is-message", result.kind === "message");
+        elements.calcResultExplanation.textContent = result.explanation;
+        elements.calcResultBasis.textContent = result.basis;
+        elements.calcSpitNote.hidden = state.spit !== "yes";
+
+        renderHistoryPreview(result.matches || []);
+
+        const showFeedback = state.calcBmMethod === "unknown" && result.kind === "value";
+        elements.topUpFeedback.hidden = !showFeedback;
+        elements.topUpOutcomeButtons.forEach((button) => {
+          const selected = state.topUpOutcome === button.dataset.topupOutcome;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        const hasFeedback = elements.actualTopUpAmount.value.trim() !== "" || Boolean(state.topUpOutcome);
+        elements.calculatorSaveButton.textContent = showFeedback && hasFeedback
+          ? "记录实际补喂并保存"
+          : "保存这次记录";
+      }
+
+      function openCalculator() {
+        if (!state.summary) return;
+        if (state.spit === null) {
+          showToast("先选一下有没有吐奶，再计算补奶量");
+          elements.spitCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        if (state.postFeedCue === null) {
+          showToast("先选一下宝宝喂完后的状态");
+          elements.postFeedCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        renderCalculator();
+        showView("calculator");
+      }
+
+      function showView(view) {
+        hideToast();
+        state.view = view;
+        elements.timerView.hidden = view !== "timer";
+        elements.summaryView.hidden = view !== "summary";
+        elements.calculatorView.hidden = view !== "calculator";
+        elements.successView.hidden = view !== "success";
+        elements.topbar.hidden = view === "success";
+
+        if (view === "timer") {
+          elements.pageTitle.textContent = "母乳喂养";
+          elements.lastFeedText.textContent = currentLastFeedText;
+        } else if (view === "summary") {
+          elements.pageTitle.textContent = "喂养总结";
+          const sums = summarizeDurations(state.summary.durations);
+          const sideText = sums.bySide.left > 0 && sums.bySide.right > 0
+            ? "左右两侧"
+            : sums.bySide.left > 0
+              ? "左侧"
+              : "右侧";
+          elements.lastFeedText.textContent = `${sideText} · 刚刚结束`;
+        } else if (view === "calculator") {
+          elements.pageTitle.textContent = "估算补奶量";
+          elements.lastFeedText.textContent = "健康足月宝宝 · 仅作参考";
+        }
+
+        const activeView = view === "timer"
+          ? elements.timerView
+          : view === "calculator"
+            ? elements.calculatorView
+            : elements.summaryView;
+        const scroll = $(".scroll", activeView);
+        if (scroll) scroll.scrollTop = 0;
+      }
+
+      function editSummary() {
+        if (state.view !== "summary") return;
+        if (state.summary.sourceMode === "timer") {
+          state.durations = structuredClone(state.summary.durations);
+          state.segments = structuredClone(state.summary.segments);
+          state.paused = true;
+          state.activeSide = state.summary.lastSide || "left";
+          state.currentStatus = "effective";
+          state.lastTick = now();
+          state.mode = "timer";
+          setMode("timer");
+          renderTimer();
+        } else {
+          state.mode = "manual";
+          setMode("manual");
+        }
+        showView("timer");
+        elements.pageTitle.textContent = "母乳喂养";
+        elements.lastFeedText.textContent = currentLastFeedText;
+      }
+
+      function saveSummary() {
+        if (!state.summary) return;
+        if (state.spit === null) {
+          showToast("先选一下有没有吐奶");
+          elements.spitCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        const sums = summarizeDurations(state.summary.durations);
+        const sideText = sums.bySide.left > 0 && sums.bySide.right > 0
+          ? "左右两侧"
+          : sums.bySide.left > 0
+            ? "左侧"
+            : "右侧";
+        const spitText = state.spit === "no"
+          ? "没有吐奶"
+          : state.spitAmount
+            ? `吐奶：${SPIT_AMOUNT_LABELS[state.spitAmount]}`
+            : "吐奶：已记录";
+        const postFeedText = state.postFeedCue ? ` · 喂后${CUE_LABELS[state.postFeedCue]}` : "";
+        const topUpLine = state.topUp && state.topUp.saveText
+          ? `<br>本餐补配方奶参考：${state.topUp.saveText}`
+          : "";
+
+        elements.successSummary.innerHTML =
+          `<strong>共 ${formatTime(sums.total)}</strong> · 有效吃奶 ${formatTime(sums.effective)}<br>` +
+          `${sideText} · ${spitText}${postFeedText}${topUpLine}`;
+        elements.successMessage.textContent = state.topUp && Number.isFinite(state.topUp.actualConsumed)
+          ? "实际补喂已记入历史，下一次相似亲喂会自动参考。"
+          : state.topUp && state.topUp.kind === "value"
+            ? "补奶参考已随本次记录保存。实际喂了多少，以宝宝状态和当次选择为准。"
+          : state.spit === "yes"
+            ? "吐奶已记录。下一顿不会自动加量，仍按平时计划和宝宝的饥饿信号来。"
+            : "记录已放进今天的喂养日志。";
+        currentLastFeedText = `上次：${sideText} · 刚刚`;
+        showView("success");
+      }
+
+      function finishSuccess() {
+        resetSession();
+        state.mode = "timer";
+        setMode("timer");
+        showView("timer");
+        elements.lastFeedText.textContent = currentLastFeedText;
+        renderTimer();
+      }
+
+      function resetSession() {
+        state.activeSide = null;
+        state.currentStatus = "effective";
+        state.paused = false;
+        state.durations = emptyDurations();
+        state.segments = [];
+        state.lastTick = now();
+        state.summary = null;
+        state.postFeedCue = null;
+        state.spit = null;
+        state.spitAmount = null;
+        state.topUp = null;
+        resetCalculatorForm();
+        [
+          elements.manualLeftTotal,
+          elements.manualLeftEffective,
+          elements.manualRightTotal,
+          elements.manualRightEffective
+        ].forEach((input) => {
+          input.value = "0";
+        });
+      }
+
+      function resetCalculatorForm() {
+        state.calcPlanMode = "reference";
+        state.calcDoctorBasis = "daily";
+        state.calcBmMethod = null;
+        state.topUpOutcome = null;
+        elements.calcAgeValue.value = "1";
+        elements.calcAgeUnit.value = "months";
+        elements.calcWeight.value = "4.5";
+        elements.calcFeeds.value = "8";
+        elements.calcDoctorValue.value = "";
+        elements.calcBmAmount.value = "";
+        elements.actualTopUpAmount.value = "";
+      }
+
+      let currentLastFeedText = "上次：右侧 · 2小时48分前";
+
+      function showToast(message) {
+        hideToast();
+        elements.toast.textContent = message;
+        elements.toast.classList.add("is-visible");
+        state.toastTimer = window.setTimeout(() => {
+          elements.toast.classList.remove("is-visible");
+        }, 2100);
+      }
+
+      function hideToast() {
+        window.clearTimeout(state.toastTimer);
+        elements.toast.classList.remove("is-visible");
+      }
+
+      elements.sideButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const side = button.dataset.side;
+          if (!state.activeSide) {
+            startSession(side);
+          } else if (state.activeSide !== side) {
+            switchSide(side);
+          } else {
+            togglePause();
+          }
+        });
+      });
+
+      elements.statusButtons.forEach((button) => {
+        button.addEventListener("click", () => setStatus(button.dataset.status));
+      });
+
+      elements.endButton.addEventListener("click", openSummary);
+      elements.saveButton.addEventListener("click", saveSummary);
+      elements.openCalculatorButton.addEventListener("click", openCalculator);
+      elements.calculatorSaveButton.addEventListener("click", saveCalculatorRecord);
+      elements.successDoneButton.addEventListener("click", finishSuccess);
+
+      elements.backButton.addEventListener("click", () => {
+        if (state.view === "summary") {
+          editSummary();
+        } else if (state.view === "calculator") {
+          renderSummary();
+          showView("summary");
+        } else {
+          showToast("这是原型首页");
+        }
+      });
+
+      elements.timerTab.addEventListener("click", () => setMode("timer"));
+      elements.manualTab.addEventListener("click", () => setMode("manual"));
+
+      [
+        [elements.manualLeftTotal, elements.manualLeftEffective],
+        [elements.manualRightTotal, elements.manualRightEffective]
+      ].forEach(([totalInput, effectiveInput]) => {
+        totalInput.addEventListener("input", () => {
+          normalizeManualPair(totalInput, effectiveInput);
+          renderTimer();
+        });
+        effectiveInput.addEventListener("input", () => {
+          normalizeManualPair(totalInput, effectiveInput);
+          renderTimer();
+        });
+      });
+
+      elements.postFeedButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const value = button.dataset.postFeedCue;
+          state.postFeedCue = state.postFeedCue === value ? null : value;
+          renderSummary();
+        });
+      });
+
+      elements.spitButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          state.spit = button.dataset.spit;
+          if (state.spit === "no") state.spitAmount = null;
+          renderSummary();
+        });
+      });
+
+      elements.spitAmountButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const value = button.dataset.spitAmount;
+          state.spitAmount = state.spitAmount === value ? null : value;
+          renderSummary();
+        });
+      });
+
+      elements.topUpOutcomeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const value = button.dataset.topupOutcome;
+          state.topUpOutcome = state.topUpOutcome === value ? null : value;
+          renderCalculator();
+        });
+      });
+
+      elements.actualTopUpAmount.addEventListener("input", renderCalculator);
+
+      elements.editCueButton.addEventListener("click", () => {
+        renderSummary();
+        showView("summary");
+        window.setTimeout(() => {
+          elements.postFeedCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 30);
+      });
+
+      [
+        elements.calcAgeValue,
+        elements.calcAgeUnit,
+        elements.calcWeight,
+        elements.calcFeeds,
+        elements.calcDoctorValue,
+        elements.calcBmAmount
+      ].forEach((input) => {
+        input.addEventListener("input", renderCalculator);
+        input.addEventListener("change", renderCalculator);
+      });
+
+      elements.planModeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          state.calcPlanMode = button.dataset.planMode;
+          renderCalculator();
+        });
+      });
+
+      elements.doctorBasisButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          state.calcDoctorBasis = button.dataset.doctorBasis;
+          renderCalculator();
+        });
+      });
+
+      elements.bmMethodButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          state.calcBmMethod = button.dataset.bmMethod;
+          renderCalculator();
+        });
+      });
+
+      window.setInterval(() => {
+        if (state.view === "timer" && state.mode === "timer" && state.activeSide && !state.paused) {
+          accumulateCurrent();
+          renderTimer();
+        }
+      }, 250);
+
+      renderTimer();
+      showView("timer");
+
+      if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {
+            // 离线缓存失败不影响在线使用。
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
