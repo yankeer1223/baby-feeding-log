@@ -2921,6 +2921,82 @@
       font-weight: 760;
     }
 
+    .ruler-slider {
+      position: relative;
+      width: 100%;
+      height: 64px;
+      margin-top: 4px;
+      overflow: hidden;
+      touch-action: none;
+      cursor: ew-resize;
+      user-select: none;
+    }
+
+    .ruler-slider::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 2px;
+      height: 6px;
+      background: radial-gradient(circle, rgba(214, 131, 164, 0.68) 1.25px, transparent 1.55px) center / 8px 6px repeat-x;
+    }
+
+    .ruler-slider .amount-slider {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      appearance: none;
+    }
+
+    .ruler-ticks {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 7px;
+      height: 43px;
+      pointer-events: none;
+    }
+
+    .ruler-tick {
+      position: absolute;
+      bottom: 0;
+      width: 1px;
+      height: 14px;
+      background: rgba(177, 143, 160, 0.28);
+      transform: translateX(-50%);
+      transition: left 90ms ease-out;
+    }
+
+    .ruler-tick.is-major {
+      height: 31px;
+      background: rgba(168, 132, 150, 0.48);
+    }
+
+    .ruler-pointer {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: 11px;
+      width: 6px;
+      height: 47px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #eb80a7 0%, #d64b7b 100%);
+      box-shadow: 0 4px 10px rgba(213, 74, 121, 0.28);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .ruler-slider:focus-visible {
+      outline: 2px solid rgba(233, 88, 134, 0.25);
+      outline-offset: 2px;
+      border-radius: 12px;
+    }
+
     .quick-amounts {
       display: flex;
       gap: 7px;
@@ -6973,22 +7049,65 @@
       function renderSliderWindow(slider) {
         const target = SLIDER_LABEL_TARGETS[slider.id];
         const scale = target ? document.querySelector(`[data-slider-labels="${target}"]`) : null;
-        if (!scale) return;
         const min = Number(slider.min) || 0;
         const max = Number(slider.max) || 240;
         const current = Number(slider.value) || 0;
-        const start = Math.max(min, Math.min(max - 20, current - 10));
-        scale.replaceChildren();
-        for (let offset = 0; offset <= 20; offset += 5) {
-          const value = start + offset;
-          const label = document.createElement("span");
-          label.textContent = String(value);
-          if (value === current) label.classList.add("is-current");
-          scale.appendChild(label);
+        if (scale) {
+          scale.replaceChildren();
+          for (let offset = -10; offset <= 10; offset += 5) {
+            const value = current + offset;
+            const label = document.createElement("span");
+            label.textContent = value >= min && value <= max ? String(value) : "";
+            if (offset === 0) label.classList.add("is-current");
+            scale.appendChild(label);
+          }
+        }
+        const shell = slider.closest(".ruler-slider");
+        if (shell) {
+          shell.setAttribute("aria-valuenow", String(current));
+          shell.querySelectorAll(".ruler-tick").forEach((tick) => {
+            const value = Number(tick.dataset.value);
+            const delta = value - current;
+            tick.style.left = `calc(50% + ${delta * 5}%)`;
+          });
         }
       }
 
       function bindAmountSlider(input, slider, onChange = () => {}) {
+        const shell = document.createElement("div");
+        shell.className = "ruler-slider";
+        shell.tabIndex = 0;
+        shell.setAttribute("role", "slider");
+        shell.setAttribute("aria-label", slider.getAttribute("aria-label") || "滑动调整奶量");
+        shell.setAttribute("aria-valuemin", slider.min);
+        shell.setAttribute("aria-valuemax", slider.max);
+
+        const ticks = document.createElement("div");
+        ticks.className = "ruler-ticks";
+        for (let value = Number(slider.min) || 0; value <= (Number(slider.max) || 240); value += 5) {
+          const tick = document.createElement("i");
+          tick.className = `ruler-tick${value % 10 === 0 ? " is-major" : ""}`;
+          tick.dataset.value = String(value);
+          ticks.appendChild(tick);
+        }
+        const pointer = document.createElement("i");
+        pointer.className = "ruler-pointer";
+        pointer.setAttribute("aria-hidden", "true");
+        slider.parentNode.insertBefore(shell, slider);
+        shell.append(ticks, slider, pointer);
+        slider.tabIndex = -1;
+        slider.setAttribute("aria-hidden", "true");
+
+        const applyValue = (value) => {
+          const min = Number(slider.min) || 0;
+          const max = Number(slider.max) || 240;
+          const next = Math.max(min, Math.min(max, Math.round(value / 5) * 5));
+          slider.value = String(next);
+          input.value = String(next);
+          renderSliderWindow(slider);
+          onChange();
+        };
+
         renderSliderWindow(slider);
         input.addEventListener("input", () => {
           syncSliderFromInput(input, slider);
@@ -6998,6 +7117,48 @@
           input.value = slider.value;
           renderSliderWindow(slider);
           onChange();
+        });
+
+        let drag = null;
+        shell.addEventListener("pointerdown", (event) => {
+          drag = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startValue: Number(slider.value) || 0,
+            width: shell.clientWidth
+          };
+          shell.setPointerCapture(event.pointerId);
+          event.preventDefault();
+        });
+        shell.addEventListener("pointermove", (event) => {
+          if (!drag || event.pointerId !== drag.pointerId) return;
+          const steps = Math.round((event.clientX - drag.startX) / (drag.width * 0.25));
+          applyValue(drag.startValue + steps * 5);
+        });
+        const finishDrag = (event) => {
+          if (!drag || event.pointerId !== drag.pointerId) return;
+          drag = null;
+        };
+        shell.addEventListener("pointerup", finishDrag);
+        shell.addEventListener("pointercancel", finishDrag);
+        shell.addEventListener("wheel", (event) => {
+          event.preventDefault();
+          applyValue((Number(slider.value) || 0) + (event.deltaY < 0 ? 5 : -5));
+        }, { passive: false });
+        shell.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+            event.preventDefault();
+            applyValue((Number(slider.value) || 0) + 5);
+          } else if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+            event.preventDefault();
+            applyValue((Number(slider.value) || 0) - 5);
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            applyValue(Number(slider.min) || 0);
+          } else if (event.key === "End") {
+            event.preventDefault();
+            applyValue(Number(slider.max) || 240);
+          }
         });
       }
 
