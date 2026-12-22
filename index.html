@@ -5975,7 +5975,7 @@
         return parts.join(" · ");
       }
 
-      function createRecordRow(record, editable = false) {
+      function createRecordRow(record, editable = false, showRelative = false) {
         const meta = RECORD_META[record.type] || { label: "记录", icon: "记" };
         const row = document.createElement("div");
         row.className = `record-row record-type-${record.type}`;
@@ -6006,10 +6006,12 @@
           secondary.textContent = secondaryText;
           details.appendChild(secondary);
         }
-        const relative = document.createElement("span");
-        relative.className = "record-relative";
-        relative.textContent = formatRelativeTime(record.at);
-        details.appendChild(relative);
+        if (showRelative) {
+          const relative = document.createElement("span");
+          relative.className = "record-relative";
+          relative.textContent = formatRelativeTime(record.at);
+          details.appendChild(relative);
+        }
 
         row.append(time, icon, label, details);
         if (editable) {
@@ -6120,8 +6122,11 @@
           elements.homeTimeline.appendChild(empty);
           return;
         }
+        const relativeFeedIds = new Set(
+          getFeedingRecords(records).slice(0, 2).map((record) => record.id)
+        );
         records.forEach((record) => {
-          elements.homeTimeline.appendChild(createRecordRow(record, true));
+          elements.homeTimeline.appendChild(createRecordRow(record, true, relativeFeedIds.has(record.id)));
         });
       }
 
@@ -6151,8 +6156,11 @@
           elements.todayRecordList.appendChild(empty);
           return;
         }
+        const relativeFeedIds = new Set(
+          getFeedingRecords(records).slice(0, 2).map((record) => record.id)
+        );
         records.forEach((record) => {
-          elements.todayRecordList.appendChild(createRecordRow(record, true));
+          elements.todayRecordList.appendChild(createRecordRow(record, true, relativeFeedIds.has(record.id)));
         });
       }
 
