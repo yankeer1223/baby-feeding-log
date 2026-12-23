@@ -6177,6 +6177,8 @@
         editRecordAt: null,
         timePickerTimestamp: Date.now(),
         timePickerCallback: null,
+        timePickerMin: null,
+        timePickerMax: null,
         activeSide: null,
         currentStatus: "effective",
         paused: false,
@@ -7693,18 +7695,27 @@
         return `${date.getMonth() + 1}月${date.getDate()}日 ${formatTimeInputValue(timestamp)}`;
       }
 
-      function clampPickerTimestamp(timestamp) {
-        const max = roundToMinute(Date.now());
-        const min = roundToMinute(max - 365 * 86400000);
+      function clampPickerTimestamp(timestamp, minTimestamp = null, maxTimestamp = null) {
+        const nowMax = roundToMinute(Date.now());
+        const max = Number.isFinite(maxTimestamp) ? maxTimestamp : nowMax;
+        const min = Number.isFinite(minTimestamp) ? minTimestamp : roundToMinute(max - 365 * 86400000);
         return Math.max(min, Math.min(max, timestamp));
       }
 
-      function shiftPickerTimestamp(timestamp, column, delta) {
+      function rawShiftPickerTimestamp(timestamp, column, delta) {
         const date = new Date(timestamp);
         if (column === "date") date.setDate(date.getDate() + delta);
         if (column === "hour") date.setHours(date.getHours() + delta);
         if (column === "minute") date.setMinutes(date.getMinutes() + delta);
-        return clampPickerTimestamp(date.getTime());
+        return date.getTime();
+      }
+
+      function shiftPickerTimestamp(timestamp, column, delta) {
+        return clampPickerTimestamp(
+          rawShiftPickerTimestamp(timestamp, column, delta),
+          state.timePickerMin,
+          state.timePickerMax
+        );
       }
 
       function formatPickerColumnValue(timestamp, column) {
@@ -7722,21 +7733,34 @@
         const timestamp = state.timePickerTimestamp;
         elements.timePickerColumns.forEach((column) => {
           const key = column.dataset.pickerColumn;
-          const previous = shiftPickerTimestamp(timestamp, key, -1);
-          const next = shiftPickerTimestamp(timestamp, key, 1);
+          const previousRaw = rawShiftPickerTimestamp(timestamp, key, -1);
+          const nextRaw = rawShiftPickerTimestamp(timestamp, key, 1);
+          const previousValid = previousRaw >= state.timePickerMin && previousRaw <= state.timePickerMax;
+          const nextValid = nextRaw >= state.timePickerMin && nextRaw <= state.timePickerMax;
+          const previous = clampPickerTimestamp(previousRaw, state.timePickerMin, state.timePickerMax);
+          const next = clampPickerTimestamp(nextRaw, state.timePickerMin, state.timePickerMax);
           const previousButton = $(".picker-adjacent.previous", column);
           const nextButton = $(".picker-adjacent.next", column);
           const selected = $(".picker-selected", column);
-          previousButton.textContent = previous === timestamp ? "" : formatPickerColumnValue(previous, key);
-          previousButton.disabled = previous === timestamp;
+          previousButton.textContent = previousValid ? formatPickerColumnValue(previous, key) : "";
+          previousButton.disabled = !previousValid;
           selected.textContent = formatPickerColumnValue(timestamp, key);
-          nextButton.textContent = next === timestamp ? "" : formatPickerColumnValue(next, key);
-          nextButton.disabled = next === timestamp;
+          nextButton.textContent = nextValid ? formatPickerColumnValue(next, key) : "";
+          nextButton.disabled = !nextValid;
         });
       }
 
-      function openTimePicker(title, timestamp, callback) {
-        state.timePickerTimestamp = clampPickerTimestamp(roundToMinute(timestamp));
+      function openTimePicker(title, timestamp, callback, options = {}) {
+        const nowMax = roundToMinute(Date.now());
+        state.timePickerMax = Number.isFinite(options.maxTimestamp) ? options.maxTimestamp : nowMax;
+        state.timePickerMin = Number.isFinite(options.minTimestamp)
+          ? Math.min(options.minTimestamp, state.timePickerMax)
+          : roundToMinute(state.timePickerMax - 365 * 86400000);
+        state.timePickerTimestamp = clampPickerTimestamp(
+          roundToMinute(timestamp),
+          state.timePickerMin,
+          state.timePickerMax
+        );
         state.timePickerCallback = callback;
         elements.timePickerTitle.textContent = title;
         renderTimePicker();
@@ -7745,6 +7769,8 @@
 
       function closeTimePicker() {
         state.timePickerCallback = null;
+        state.timePickerMin = null;
+        state.timePickerMax = null;
         elements.timePickerOverlay.hidden = true;
       }
 
@@ -9333,18 +9359,32 @@
       elements.manualStartTimeButton.addEventListener("click", () => {
         openTimePicker("开始时间", manualStartTimestamp() || Date.now(), (timestamp) => {
           state.manualStartAt = timestamp;
+          if (state.manualEndManual && state.manualEndAt <= timestamp) {
+            state.manualEndManual = false;
+          }
           renderManualForm();
         });
       });
       elements.manualEndTimeButton.addEventListener("click", () => {
-        const fallback = Number.isFinite(state.manualStartAt)
-          ? state.manualStartAt + manualTotalMinutes() * 60000
-          : Date.now();
-        openTimePicker("结束时间", state.manualEndAt || fallback, (timestamp) => {
-          state.manualEndAt = timestamp;
-          state.manualEndManual = true;
-          renderManualForm();
-        });
+        if (!Number.isFinite(state.manualStartAt)) {
+          showToast("请先选择开始时间");
+          return;
+        }
+        const earliest = state.manualStartAt + Math.max(1, manualTotalMinutes()) * 60000;
+        const latest = Math.max(roundToMinute(Date.now()), earliest);
+        openTimePicker(
+          "结束时间",
+          Math.max(earliest, state.manualEndAt || earliest),
+          (timestamp) => {
+            state.manualEndAt = timestamp;
+            state.manualEndManual = true;
+            renderManualForm();
+          },
+          {
+            minTimestamp: earliest,
+            maxTimestamp: latest
+          }
+        );
       });
       elements.bottleTimeButton.addEventListener("click", () => {
         openTimePicker("喂养时间", state.bottleAt || Date.now(), (timestamp) => {
