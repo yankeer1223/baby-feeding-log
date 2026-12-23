@@ -3226,6 +3226,10 @@
       background: var(--crying);
     }
 
+    .daily-summary-row.mixed i {
+      background: #c06b9c;
+    }
+
     .daily-summary-row.diaper i {
       background: #d6a04c;
     }
@@ -3585,6 +3589,15 @@
       grid-template-columns: 1fr 1fr;
       gap: 9px;
       margin-top: 16px;
+    }
+
+    .diaper-time-row {
+      margin-top: 8px;
+    }
+
+    .diaper-time-row .manual-time-picker strong {
+      color: var(--ink);
+      font-size: 14px;
     }
 
     .diaper-type-button {
@@ -4789,13 +4802,17 @@
             <i aria-hidden="true"></i>
             <span id="homeDirectSummary">母乳亲喂 0次</span>
           </div>
-          <div class="daily-summary-row bottle">
+          <div class="daily-summary-row bottle" id="homeBottleMilkRow">
             <i aria-hidden="true"></i>
             <span id="homeBottleSummary">瓶喂母乳 0次 0ml</span>
           </div>
-          <div class="daily-summary-row formula">
+          <div class="daily-summary-row formula" id="homeFormulaMilkRow">
             <i aria-hidden="true"></i>
             <span id="homeFormulaSummary">配方奶 0次 0ml</span>
+          </div>
+          <div class="daily-summary-row mixed" id="homeCombinedMilkRow" hidden>
+            <i aria-hidden="true"></i>
+            <span id="homeCombinedMilkSummary"></span>
           </div>
           <div class="daily-summary-row diaper">
             <i aria-hidden="true"></i>
@@ -5266,33 +5283,10 @@
           <div class="history-list" id="historyPreview"></div>
         </section>
 
-        <section class="calc-card feedback-card" id="topUpFeedback" hidden>
-          <div class="calc-card-head">
-            <div>
-              <h3><span class="step-number is-soft">＋</span>喂完后，实际补了多少配方奶？</h3>
-              <p>不论亲喂还是瓶喂母乳，都可以记录；下一次相似喂养会参考</p>
-            </div>
-          </div>
-          <div class="feedback-amount">
-            <label for="actualTopUpAmount">实际喝入的配方奶</label>
-            <span class="calc-input-wrap">
-              <input id="actualTopUpAmount" type="number" inputmode="decimal" min="0" max="300" step="5" placeholder="例如 45" aria-label="实际补喂奶粉量">
-              <span>ml</span>
-            </span>
-            <input class="amount-slider" id="actualTopUpSlider" type="range" min="0" max="240" step="5" value="45" aria-label="滑动选择实际补入的配方奶量">
-            <div class="slider-scale" data-slider-labels="actualTopUpAmount"></div>
-          </div>
-          <span class="feedback-cue-label">补奶后宝宝的状态（可选）</span>
-          <div class="choice-row" aria-label="补奶后的宝宝状态">
-            <button class="choice-chip" type="button" data-topup-outcome="satisfied">喝完满足</button>
-            <button class="choice-chip" type="button" data-topup-outcome="still-hungry">还想吃</button>
-            <button class="choice-chip" type="button" data-topup-outcome="left-some">剩下了一些</button>
-          </div>
-        </section>
       </div>
 
       <div class="cta-dock" id="calculatorDock">
-        <button class="primary-button" id="calculatorSaveButton" type="button">保存这次记录</button>
+        <button class="primary-button" id="calculatorSaveButton" type="button">保存亲喂并返回首页</button>
       </div>
     </section>
 
@@ -5447,8 +5441,14 @@
     <section class="view" id="diaperView" hidden>
       <div class="scroll">
         <section class="diaper-card">
-          <h2>这次换尿布有什么？</h2>
-          <p>可以只选一种，也可以同时选择尿尿和便便。</p>
+          <h2>这次换尿布有什么？（可多选）</h2>
+          <div class="manual-form-row diaper-time-row">
+            <span>换尿布时间</span>
+            <button class="manual-time-picker" id="diaperTimeButton" type="button">
+              <strong id="diaperTimeText"></strong>
+              <em aria-hidden="true">›</em>
+            </button>
+          </div>
           <div class="diaper-type-grid">
             <button class="diaper-type-button" type="button" data-diaper-type="wet" aria-pressed="false">
               <span class="diaper-type-icon wet" aria-hidden="true">尿</span>
@@ -5838,11 +5838,6 @@
         crying: "哭闹难安抚",
         unsure: "说不准"
       };
-      const OUTCOME_LABELS = {
-        satisfied: "喝完满足",
-        "still-hungry": "还想吃",
-        "left-some": "剩下了一些"
-      };
       const DEMO_HISTORY = [
         { id: "demo-1", demo: true, daysAgo: 1, effectiveSec: 660, totalSec: 930, ratio: 0.71, longestEffectiveSec: 330, sides: 2, cryingSec: 30, cue: "still-hungry", consumed: 60, outcome: "still-hungry", ageDays: 32, weight: 4.5 },
         { id: "demo-2", demo: true, daysAgo: 2, effectiveSec: 540, totalSec: 840, ratio: 0.64, longestEffectiveSec: 300, sides: 2, cryingSec: 0, cue: "still-hungry", consumed: 50, outcome: "satisfied", ageDays: 30, weight: 4.4 },
@@ -5964,8 +5959,12 @@
         homeDateInput: $("#homeDateInput"),
         homeDateLabel: $("#homeDateLabel"),
         homeDirectSummary: $("#homeDirectSummary"),
+        homeBottleMilkRow: $("#homeBottleMilkRow"),
         homeBottleSummary: $("#homeBottleSummary"),
+        homeFormulaMilkRow: $("#homeFormulaMilkRow"),
         homeFormulaSummary: $("#homeFormulaSummary"),
+        homeCombinedMilkRow: $("#homeCombinedMilkRow"),
+        homeCombinedMilkSummary: $("#homeCombinedMilkSummary"),
         homeDiaperSummary: $("#homeDiaperSummary"),
         homeTimeline: $("#homeTimeline"),
         activeFeedFloat: $("#activeFeedFloat"),
@@ -6011,6 +6010,8 @@
         poopTagSection: $("#poopTagSection"),
         poopTagButtons: $$("[data-poop-tag]"),
         diaperNoteInput: $("#diaperNoteInput"),
+        diaperTimeButton: $("#diaperTimeButton"),
+        diaperTimeText: $("#diaperTimeText"),
         saveDiaperButton: $("#saveDiaperButton"),
         analysisRangeButtons: $$("[data-analysis-range]"),
         analysisTypeButtons: $$("[data-analysis-type]"),
@@ -6137,10 +6138,6 @@
         calcResultValue: $("#calcResultValue"),
         calcResultExplanation: $("#calcResultExplanation"),
         calcResultBasis: $("#calcResultBasis"),
-        topUpFeedback: $("#topUpFeedback"),
-        actualTopUpAmount: $("#actualTopUpAmount"),
-        actualTopUpSlider: $("#actualTopUpSlider"),
-        topUpOutcomeButtons: $$("[data-topup-outcome]"),
         calculatorSaveButton: $("#calculatorSaveButton"),
         profileNickname: $("#profileNickname"),
         profileBirthDate: $("#profileBirthDate"),
@@ -6191,7 +6188,6 @@
         calcPlanMode: "reference",
         calcDoctorBasis: "daily",
         calcBmMethod: null,
-        topUpOutcome: null,
         topUp: null,
         formulaCue: null,
         formulaOutcome: null,
@@ -6204,6 +6200,7 @@
         diaperWet: false,
         diaperDirty: false,
         poopTags: [],
+        diaperAt: Date.now(),
         editingRecordId: null,
         editDiaperWet: false,
         editDiaperDirty: false,
@@ -6609,10 +6606,22 @@
           if (sideParts.length) directText += `（${sideParts.join("｜")}）`;
         }
         elements.homeDirectSummary.textContent = directText;
-        elements.homeBottleSummary.textContent =
-          `瓶喂母乳 ${summary.bottles.length}次 ${Math.round(summary.bottleMl)}ml`;
-        elements.homeFormulaSummary.textContent =
-          `配方奶 ${summary.formulaFeedCount}次 ${Math.round(summary.formulaMl)}ml`;
+        const bottleCount = summary.bottles.length;
+        const bottleMl = Math.round(summary.bottleMl);
+        const formulaCount = summary.formulaFeedCount;
+        const formulaMl = Math.round(summary.formulaMl);
+        if (bottleCount > 0) {
+          elements.homeBottleMilkRow.hidden = true;
+          elements.homeFormulaMilkRow.hidden = true;
+          elements.homeCombinedMilkRow.hidden = false;
+          elements.homeCombinedMilkSummary.textContent =
+            `配方奶 ${formulaCount}次 ${formulaMl}ml，瓶喂母乳 ${bottleCount}次 ${bottleMl}ml，总共${formulaMl + bottleMl}ml`;
+        } else {
+          elements.homeCombinedMilkRow.hidden = true;
+          elements.homeBottleMilkRow.hidden = true;
+          elements.homeFormulaMilkRow.hidden = false;
+          elements.homeFormulaSummary.textContent = `配方奶 ${formulaCount}次 ${formulaMl}ml`;
+        }
         elements.homeDiaperSummary.textContent =
           `换尿布 ${summary.diaperCount}次` +
           (summary.diaperCount > 0 ? `（尿尿 ${summary.peeCount} · 便便 ${summary.poopCount}）` : "");
@@ -6700,7 +6709,42 @@
         }
         const rounded = Math.round(amount);
         const type = state.bottleType;
-        addDailyRecord({ type, amountMl: rounded, at: state.bottleAt || Date.now() });
+        const timestamp = state.bottleAt || Date.now();
+        const linkedDirect = type === "formula" ? getLastDirectRecord(timestamp) : null;
+        if (linkedDirect) {
+          const features = getFormulaFeedFeatures(linkedDirect, timestamp);
+          state.history.unshift({
+            id: `real-${timestamp}`,
+            demo: false,
+            createdAt: timestamp,
+            daysAgo: 0,
+            effectiveSec: features.effectiveSec,
+            totalSec: features.totalSec,
+            ratio: features.ratio,
+            longestEffectiveSec: features.longestEffectiveSec,
+            sides: features.sides,
+            cryingSec: features.cryingSec,
+            cue: linkedDirect.cue || "unsure",
+            gapMin: Math.round(features.sinceLastFeedMin),
+            consumed: rounded,
+            outcome: null,
+            ageDays: features.ageDays,
+            weight: features.weight
+          });
+          persistRealTopUpHistory();
+        }
+        addDailyRecord({
+          type,
+          amountMl: rounded,
+          at: timestamp,
+          ...(linkedDirect
+            ? {
+                linkedDirectId: linkedDirect.id,
+                gapMin: Math.max(0, Math.round((timestamp - linkedDirect.at) / 60000)),
+                cue: linkedDirect.cue || null
+              }
+            : {})
+        });
         showView("home");
         showToast(`已记录${RECORD_META[type].label} ${rounded} ml`);
       }
@@ -6724,6 +6768,8 @@
         state.diaperWet = false;
         state.diaperDirty = false;
         state.poopTags = [];
+        state.diaperAt = roundToMinute(Date.now());
+        elements.diaperTimeText.textContent = formatPickerButtonTime(state.diaperAt);
         elements.diaperNoteInput.value = "";
         renderDiaperForm();
         showView("diaper");
@@ -6740,7 +6786,7 @@
           dirty: state.diaperDirty,
           poopTags: state.diaperDirty ? [...state.poopTags] : [],
           note: elements.diaperNoteInput.value.trim(),
-          at: Date.now()
+          at: state.diaperAt || Date.now()
         });
         showView("home");
         showToast("已记录这次换尿布");
@@ -7517,7 +7563,6 @@
       const SLIDER_LABEL_TARGETS = {
         bottleAmountSlider: "bottleAmountInput",
         calcBmAmountSlider: "calcBmAmount",
-        actualTopUpSlider: "actualTopUpAmount",
         formulaActualSlider: "formulaActualAmount",
         editAmountSlider: "editAmountInput",
         editTopUpSlider: "editTopUpInput"
@@ -8371,8 +8416,12 @@
       }
 
       function getLastDirectRecord(beforeTimestamp = Date.now()) {
+        const targetMinute = Math.floor(beforeTimestamp / 60000);
         return state.records
-          .filter((record) => record.type === "breast-direct" && record.at <= beforeTimestamp)
+          .filter((record) =>
+            record.type === "breast-direct" &&
+            (record.at <= beforeTimestamp || Math.floor(record.at / 60000) === targetMinute)
+          )
           .sort((a, b) => b.at - a.at)[0] || null;
       }
 
@@ -8752,57 +8801,6 @@
         });
       }
 
-      function addTopUpHistory(amount, outcome) {
-        const features = getCurrentFeedFeatures();
-        state.history.unshift({
-          id: `real-${Date.now()}`,
-          demo: false,
-          createdAt: Date.now(),
-          daysAgo: 0,
-          effectiveSec: features.effectiveSec,
-          totalSec: features.totalSec,
-          ratio: features.ratio,
-          longestEffectiveSec: features.longestEffectiveSec,
-          sides: features.sides,
-          cryingSec: features.cryingSec,
-          cue: state.postFeedCue || "unsure",
-          gapMin: 0,
-          consumed: amount,
-          outcome,
-          ageDays: features.ageDays,
-          weight: features.weight
-        });
-        persistRealTopUpHistory();
-      }
-
-      function saveCalculatorRecord() {
-        const actualRaw = elements.actualTopUpAmount.value.trim();
-        const actualAmount = Number(actualRaw);
-        const hasActual = actualRaw !== "";
-        const hasOutcome = Boolean(state.topUpOutcome);
-        const shouldRecordOutcome =
-          Boolean(state.calcBmMethod) &&
-          state.topUp &&
-          (state.topUp.kind === "value" || state.topUp.allowFeedback === true) &&
-          (hasActual || hasOutcome);
-
-        if (shouldRecordOutcome) {
-          if (!hasActual || !Number.isFinite(actualAmount) || actualAmount < 0 || actualAmount > 300) {
-            showToast("先填写实际喝了多少 ml");
-            return;
-          }
-          const consumed = Math.round(actualAmount);
-          addTopUpHistory(consumed, state.topUpOutcome || null);
-          state.topUp = {
-            ...state.topUp,
-            saveText: `${state.topUp.title} · 实际喝 ${consumed} ml`,
-            actualConsumed: consumed
-          };
-        }
-
-        saveSummary();
-      }
-
       function renderProfileAgeHint() {
         const ageDays = getAgeDaysFromBirthDate(elements.profileBirthDate.value);
         if (Number.isFinite(ageDays)) {
@@ -8956,19 +8954,7 @@
         elements.calcResultBasis.textContent = result.basis;
 
         renderHistoryPreview(result.matches || [], result.hideHistory === true);
-
-        const showFeedback = Boolean(state.calcBmMethod) &&
-          (result.kind === "value" || result.allowFeedback === true);
-        elements.topUpFeedback.hidden = !showFeedback;
-        elements.topUpOutcomeButtons.forEach((button) => {
-          const selected = state.topUpOutcome === button.dataset.topupOutcome;
-          button.classList.toggle("is-selected", selected);
-          button.setAttribute("aria-pressed", String(selected));
-        });
-        const hasFeedback = elements.actualTopUpAmount.value.trim() !== "" || Boolean(state.topUpOutcome);
-        elements.calculatorSaveButton.textContent = showFeedback && hasFeedback
-          ? "记录实际补喂并保存"
-          : "保存这次记录";
+        elements.calculatorSaveButton.textContent = "保存亲喂并返回首页";
       }
 
       function openCalculator() {
@@ -8995,7 +8981,7 @@
         elements.backButton.hidden = view === "home";
         elements.profileEntryButton.hidden = view !== "home";
         elements.topbarActions.hidden = view !== "home";
-        elements.lastFeedText.hidden = view === "home";
+        elements.lastFeedText.hidden = view === "home" || view === "diaper";
 
         if (view === "home") {
           elements.pageTitle.textContent = "喂奶记录";
@@ -9022,7 +9008,7 @@
           elements.lastFeedText.textContent = "结合上次亲喂与历史记录";
         } else if (view === "diaper") {
           elements.pageTitle.textContent = "换尿布";
-          elements.lastFeedText.textContent = "可同时记录尿尿和便便";
+          elements.lastFeedText.textContent = "";
         } else if (view === "analysis") {
           elements.pageTitle.textContent = "喂养分析";
           elements.lastFeedText.textContent = "按记录呈现规律，不作达标判断";
@@ -9081,24 +9067,19 @@
         if (!state.summary) return;
 
         const sums = summarizeDurations(state.summary.durations);
+        const cameFromCalculator = state.view === "calculator";
         const sideText = sums.bySide.left > 0 && sums.bySide.right > 0
           ? "左右两侧"
           : sums.bySide.left > 0
             ? "左侧"
             : "右侧";
-        const formulaTopUpMl = state.topUp && Number.isFinite(state.topUp.actualConsumed)
-          ? state.topUp.actualConsumed
-          : undefined;
         saveSummaryDraft({
-          formulaTopUpMl,
           cue: state.postFeedCue
         });
 
-        const saveMessage = state.topUp && Number.isFinite(state.topUp.actualConsumed)
-          ? "实际补喂已记入历史，下一次相似亲喂会自动参考。"
-          : state.topUp && state.topUp.kind === "value"
-            ? "补奶参考已随本次记录保存。实际喂了多少，以宝宝状态和当次选择为准。"
-            : "记录已放进今天的喂养日志。";
+        const saveMessage = cameFromCalculator
+          ? "亲喂记录已保存；补奶后可在首页新增一条奶粉喂养记录。"
+          : "记录已放进今天的喂养日志。";
         currentLastFeedText = `上次：${sideText} · 刚刚`;
         resetSession();
         setMode("timer");
@@ -9135,14 +9116,10 @@
         state.calcPlanMode = "reference";
         state.calcDoctorBasis = "daily";
         state.calcBmMethod = null;
-        state.topUpOutcome = null;
         elements.calcDoctorValue.value = "";
         elements.calcBmAmount.value = "";
         elements.calcBmAmountSlider.value = "40";
         renderSliderWindow(elements.calcBmAmountSlider);
-        elements.actualTopUpAmount.value = "";
-        elements.actualTopUpSlider.value = "45";
-        renderSliderWindow(elements.actualTopUpSlider);
       }
 
       let currentLastFeedText = "上次：右侧 · 2小时48分前";
@@ -9181,7 +9158,7 @@
       elements.endButton.addEventListener("click", openSummary);
       elements.saveButton.addEventListener("click", saveSummary);
       elements.openCalculatorButton.addEventListener("click", openCalculator);
-      elements.calculatorSaveButton.addEventListener("click", saveCalculatorRecord);
+      elements.calculatorSaveButton.addEventListener("click", saveSummary);
       elements.homeActionButtons.forEach((button) => {
         button.addEventListener("click", () => {
           const action = button.dataset.homeAction;
@@ -9404,6 +9381,12 @@
           elements.editRecordTimeText.textContent = formatPickerButtonTime(timestamp);
         });
       });
+      elements.diaperTimeButton.addEventListener("click", () => {
+        openTimePicker("换尿布时间", state.diaperAt || Date.now(), (timestamp) => {
+          state.diaperAt = timestamp;
+          elements.diaperTimeText.textContent = formatPickerButtonTime(timestamp);
+        });
+      });
       elements.timePickerCancelButton.addEventListener("click", closeTimePicker);
       elements.timePickerConfirmButton.addEventListener("click", () => {
         const callback = state.timePickerCallback;
@@ -9450,16 +9433,7 @@
         });
       });
 
-      elements.topUpOutcomeButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const value = button.dataset.topupOutcome;
-          state.topUpOutcome = state.topUpOutcome === value ? null : value;
-          renderCalculator();
-        });
-      });
-
       bindAmountSlider(elements.bottleAmountInput, elements.bottleAmountSlider);
-      bindAmountSlider(elements.actualTopUpAmount, elements.actualTopUpSlider, renderCalculator);
       bindAmountSlider(elements.calcBmAmount, elements.calcBmAmountSlider, renderCalculator);
       bindAmountSlider(elements.formulaActualAmount, elements.formulaActualSlider);
 
