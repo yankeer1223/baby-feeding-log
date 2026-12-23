@@ -919,6 +919,9 @@
       position: relative;
       min-width: 100px;
       min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: flex-end;
@@ -2789,6 +2792,25 @@
       line-height: 1.5;
     }
 
+    .bottle-time-row {
+      margin-top: 8px;
+    }
+
+    .formula-time-card {
+      padding: 0 16px;
+      margin-top: 12px;
+    }
+
+    .formula-time-card .manual-form-row {
+      border-bottom: 0;
+    }
+
+    .bottle-time-row .manual-time-picker strong,
+    .formula-time-card .manual-time-picker strong {
+      color: var(--ink);
+      font-size: 14px;
+    }
+
     .bottle-amount-box {
       margin-top: 18px;
       padding: 15px;
@@ -3327,11 +3349,11 @@
     .active-feed-float {
       position: absolute;
       z-index: 14;
-      left: 18px;
-      right: 18px;
-      bottom: calc(84px + env(safe-area-inset-bottom));
-      min-height: 58px;
-      padding: 9px 11px 9px 13px;
+      left: 14px;
+      right: 14px;
+      bottom: calc(102px + env(safe-area-inset-bottom));
+      min-height: 60px;
+      padding: 8px 9px 8px 11px;
       border: 1px solid rgba(233, 88, 134, 0.2);
       border-radius: 999px;
       color: var(--ink);
@@ -3340,8 +3362,21 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      cursor: pointer;
       backdrop-filter: blur(18px);
+    }
+
+    .active-feed-main {
+      min-width: 0;
+      flex: 1 1 auto;
+      padding: 0;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
     }
 
     .active-feed-pulse {
@@ -3376,14 +3411,35 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .active-feed-open {
+    .active-feed-actions {
       flex: 0 0 auto;
-      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .active-feed-actions button {
+      min-width: 43px;
+      height: 34px;
+      padding: 0 8px;
+      border: 0;
       border-radius: 999px;
-      color: #fff;
-      background: var(--rose);
+      color: var(--ink-soft);
+      background: #fff;
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 680;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(105, 64, 84, 0.07);
+    }
+
+    .active-feed-actions button[data-float-action="pause"] {
+      color: var(--rose-deep);
+      background: #ffe9f2;
+    }
+
+    .active-feed-actions button[data-float-action="stop"] {
+      color: #b05a66;
+      background: #fff2f3;
     }
 
     .home-dock {
@@ -4306,6 +4362,19 @@
       margin-top: 0;
     }
 
+    .edit-time-field .manual-time-picker {
+      width: 100%;
+      height: 48px;
+      padding: 0 4px;
+      border-bottom: 1px solid var(--line);
+      justify-content: space-between;
+    }
+
+    .edit-time-field .manual-time-picker strong {
+      color: var(--ink);
+      font-size: 15px;
+    }
+
     .edit-direct-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -4336,6 +4405,129 @@
       font-size: 12.5px;
       font-weight: 680;
       cursor: pointer;
+    }
+
+    .time-picker-overlay {
+      position: absolute;
+      z-index: 60;
+      inset: 0;
+      background: rgba(54, 38, 48, 0.38);
+      display: flex;
+      align-items: flex-end;
+      backdrop-filter: blur(2px);
+    }
+
+    .time-picker-sheet {
+      width: 100%;
+      padding: 15px 16px calc(18px + env(safe-area-inset-bottom));
+      border-radius: 28px 28px 0 0;
+      background: #fff;
+      box-shadow: 0 -18px 45px rgba(71, 43, 58, 0.18);
+      animation: picker-in 180ms ease-out both;
+    }
+
+    @keyframes picker-in {
+      from {
+        transform: translateY(30px);
+        opacity: 0.7;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .time-picker-head {
+      min-height: 44px;
+      display: grid;
+      grid-template-columns: 72px 1fr 72px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .time-picker-head strong {
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 720;
+    }
+
+    .time-picker-head button {
+      height: 40px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .time-picker-head button:first-child {
+      color: var(--ink-soft);
+      text-align: left;
+    }
+
+    .time-picker-head button:last-child {
+      color: var(--rose-deep);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .time-picker-wheels {
+      margin-top: 13px;
+      padding: 10px 8px 8px;
+      border-radius: 22px;
+      background: #faf7fa;
+      display: grid;
+      grid-template-columns: 1.65fr 0.8fr 0.8fr;
+      gap: 8px;
+    }
+
+    .time-picker-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .picker-adjacent {
+      width: 100%;
+      height: 42px;
+      padding: 0;
+      border: 0;
+      color: #bcadb5;
+      background: transparent;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .picker-selected {
+      width: 100%;
+      height: 52px;
+      border-radius: 18px;
+      color: var(--ink);
+      background: #f0ecf2;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+      font-weight: 750;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-picker-column[data-picker-column="date"] .picker-selected {
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+
+    .time-picker-column > span {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 9.5px;
+      font-weight: 600;
     }
 
     .toast {
@@ -4572,14 +4764,20 @@
         <div class="day-timeline" id="homeTimeline"></div>
       </div>
 
-      <button class="active-feed-float" id="activeFeedFloat" type="button" hidden>
-        <span class="active-feed-pulse" aria-hidden="true"></span>
-        <span class="active-feed-copy">
-          <strong id="activeFeedFloatTitle">正在左侧亲喂</strong>
-          <small id="activeFeedFloatTime">00:00</small>
-        </span>
-        <span class="active-feed-open">继续 ›</span>
-      </button>
+      <div class="active-feed-float" id="activeFeedFloat" hidden>
+        <button class="active-feed-main" id="activeFeedFloatMain" type="button" aria-label="返回亲喂计时">
+          <span class="active-feed-pulse" aria-hidden="true"></span>
+          <span class="active-feed-copy">
+            <strong id="activeFeedFloatTitle">正在左侧亲喂</strong>
+            <small id="activeFeedFloatTime">00:00</small>
+          </span>
+        </button>
+        <div class="active-feed-actions" id="activeFeedFloatActions">
+          <button type="button" data-float-action="switch">换边</button>
+          <button id="activeFeedPauseButton" type="button" data-float-action="pause">暂停</button>
+          <button type="button" data-float-action="stop">终止</button>
+        </div>
+      </div>
 
       <nav class="home-dock" aria-label="快速记录与功能入口">
         <button type="button" data-home-action="direct">
@@ -4712,11 +4910,10 @@
 
             <div class="manual-form-row">
               <span>开始时间</span>
-              <label class="manual-time-picker">
-                <input id="manualStartTime" type="time">
+              <button class="manual-time-picker" id="manualStartTimeButton" type="button">
                 <strong id="manualStartTimeText">请选择</strong>
                 <em aria-hidden="true">›</em>
-              </label>
+              </button>
             </div>
 
             <div class="manual-form-row manual-duration-heading">
@@ -5084,6 +5281,13 @@
         <section class="bottle-entry-card">
           <h2 id="bottlePageHeading">母乳瓶喂</h2>
           <p id="bottlePageSubtitle">记录这一餐瓶喂了多少母乳。</p>
+          <div class="manual-form-row bottle-time-row">
+            <span>喂养时间</span>
+            <button class="manual-time-picker" id="bottleTimeButton" type="button">
+              <strong id="bottleTimeText"></strong>
+              <em aria-hidden="true">›</em>
+            </button>
+          </div>
           <div class="bottle-amount-box">
             <label for="bottleAmountInput" id="bottleAmountLabel">这一餐喝了多少母乳？</label>
             <div class="bottle-amount-input">
@@ -5118,6 +5322,16 @@
             <strong id="formulaGapLabel">—</strong>
           </div>
           <p id="formulaLastFeedDetails">先记录一次母乳亲喂，之后的奶粉估算才能结合那次吃奶情况。</p>
+        </section>
+
+        <section class="calc-card formula-time-card">
+          <div class="manual-form-row">
+            <span>喂养时间</span>
+            <button class="manual-time-picker" id="formulaTimeButton" type="button">
+              <strong id="formulaTimeText"></strong>
+              <em aria-hidden="true">›</em>
+            </button>
+          </div>
         </section>
 
         <section class="calc-card">
@@ -5409,10 +5623,13 @@
           <span class="edit-record-kicker" id="editRecordKicker">编辑记录</span>
           <h2 id="editRecordTitle">编辑记录</h2>
 
-          <label class="profile-field edit-time-field">
-            记录时间
-            <input id="editRecordTime" type="datetime-local">
-          </label>
+          <div class="profile-field edit-time-field">
+            <span>记录时间</span>
+            <button class="manual-time-picker" id="editRecordTimeButton" type="button">
+              <strong id="editRecordTimeText"></strong>
+              <em aria-hidden="true">›</em>
+            </button>
+          </div>
 
           <div id="editAmountSection" hidden>
             <div class="feedback-amount">
@@ -5528,6 +5745,36 @@
         <button class="primary-button" id="saveProfileButton" type="button">保存宝宝资料</button>
       </div>
     </section>
+
+    <div class="time-picker-overlay" id="timePickerOverlay" hidden>
+      <div class="time-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="timePickerTitle">
+        <div class="time-picker-head">
+          <button id="timePickerCancelButton" type="button">取消</button>
+          <strong id="timePickerTitle">选择时间</strong>
+          <button id="timePickerConfirmButton" type="button">确定</button>
+        </div>
+        <div class="time-picker-wheels">
+          <div class="time-picker-column" data-picker-column="date">
+            <button class="picker-adjacent previous" type="button" data-picker-delta="-1"></button>
+            <div class="picker-selected"></div>
+            <button class="picker-adjacent next" type="button" data-picker-delta="1"></button>
+            <span>日期</span>
+          </div>
+          <div class="time-picker-column" data-picker-column="hour">
+            <button class="picker-adjacent previous" type="button" data-picker-delta="-1"></button>
+            <div class="picker-selected"></div>
+            <button class="picker-adjacent next" type="button" data-picker-delta="1"></button>
+            <span>时</span>
+          </div>
+          <div class="time-picker-column" data-picker-column="minute">
+            <button class="picker-adjacent previous" type="button" data-picker-delta="-1"></button>
+            <div class="picker-selected"></div>
+            <button class="picker-adjacent next" type="button" data-picker-delta="1"></button>
+            <span>分</span>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
@@ -5680,6 +5927,10 @@
         homeDiaperSummary: $("#homeDiaperSummary"),
         homeTimeline: $("#homeTimeline"),
         activeFeedFloat: $("#activeFeedFloat"),
+        activeFeedFloatMain: $("#activeFeedFloatMain"),
+        activeFeedFloatActions: $("#activeFeedFloatActions"),
+        activeFeedPauseButton: $("#activeFeedPauseButton"),
+        activeFeedFloatActionButtons: $$("[data-float-action]"),
         activeFeedFloatTitle: $("#activeFeedFloatTitle"),
         activeFeedFloatTime: $("#activeFeedFloatTime"),
         homeActionButtons: $$("[data-home-action]"),
@@ -5690,6 +5941,8 @@
         bottleAmountLabel: $("#bottleAmountLabel"),
         bottleAmountInput: $("#bottleAmountInput"),
         bottleAmountSlider: $("#bottleAmountSlider"),
+        bottleTimeButton: $("#bottleTimeButton"),
+        bottleTimeText: $("#bottleTimeText"),
         quickAmountButtons: $$("[data-quick-amount]"),
         bottleNote: $("#bottleNote"),
         saveBottleButton: $("#saveBottleButton"),
@@ -5707,6 +5960,8 @@
         formulaActualSlider: $("#formulaActualSlider"),
         formulaOutcomeButtons: $$("[data-formula-outcome]"),
         saveFormulaEstimateButton: $("#saveFormulaEstimateButton"),
+        formulaTimeButton: $("#formulaTimeButton"),
+        formulaTimeText: $("#formulaTimeText"),
         diaperTypeButtons: $$("[data-diaper-type]"),
         poopTagSection: $("#poopTagSection"),
         poopTagButtons: $$("[data-poop-tag]"),
@@ -5736,7 +5991,8 @@
         analysisPeakWindows: $("#analysisPeakWindows"),
         editRecordKicker: $("#editRecordKicker"),
         editRecordTitle: $("#editRecordTitle"),
-        editRecordTime: $("#editRecordTime"),
+        editRecordTimeButton: $("#editRecordTimeButton"),
+        editRecordTimeText: $("#editRecordTimeText"),
         editAmountSection: $("#editAmountSection"),
         editAmountLabel: $("#editAmountLabel"),
         editAmountInput: $("#editAmountInput"),
@@ -5784,7 +6040,7 @@
         statusButtons: $$(".status-button"),
         sideHint: $("#sideHint"),
         endButton: $("#endButton"),
-        manualStartTime: $("#manualStartTime"),
+        manualStartTimeButton: $("#manualStartTimeButton"),
         manualStartTimeText: $("#manualStartTimeText"),
         manualLeftValue: $("#manualLeftValue"),
         manualLeftUp: $("#manualLeftUp"),
@@ -5853,6 +6109,11 @@
         profileFeeds: $("#profileFeeds"),
         profileAgeHint: $("#profileAgeHint"),
         saveProfileButton: $("#saveProfileButton"),
+        timePickerOverlay: $("#timePickerOverlay"),
+        timePickerTitle: $("#timePickerTitle"),
+        timePickerCancelButton: $("#timePickerCancelButton"),
+        timePickerConfirmButton: $("#timePickerConfirmButton"),
+        timePickerColumns: $$("[data-picker-column]"),
         toast: $("#toast")
       };
 
@@ -5868,6 +6129,13 @@
         manualRightMin: 0,
         manualStatus: "effective",
         manualLastSide: "right",
+        manualStartAt: null,
+        timerEnded: false,
+        bottleAt: Date.now(),
+        formulaAt: Date.now(),
+        editRecordAt: null,
+        timePickerTimestamp: Date.now(),
+        timePickerCallback: null,
         activeSide: null,
         currentStatus: "effective",
         paused: false,
@@ -6263,14 +6531,25 @@
 
       function renderActiveFeedFloat() {
         const active = Boolean(state.mode === "timer" && state.activeSide);
-        elements.activeFeedFloat.hidden = !active;
-        if (!active) return;
+        const ended = Boolean(state.mode === "timer" && state.timerEnded && state.summary);
+        elements.activeFeedFloat.hidden = !active && !ended;
+        if (!active && !ended) return;
+        elements.activeFeedFloatActions.hidden = !active;
+        if (ended) {
+          const lastSide = state.summary.lastSide || getLastUsedSide();
+          const sideLabel = lastSide ? SIDE_LABELS[lastSide] : "";
+          const sums = summarizeDurations(state.summary.durations);
+          elements.activeFeedFloatTitle.textContent = `${sideLabel}亲喂已结束`;
+          elements.activeFeedFloatTime.textContent = formatTime(sums.total);
+          return;
+        }
         const sums = sumDurations();
         const sideLabel = SIDE_LABELS[state.activeSide];
         elements.activeFeedFloatTitle.textContent = state.paused
           ? `${sideLabel}亲喂已暂停`
           : `正在${sideLabel}亲喂`;
         elements.activeFeedFloatTime.textContent = formatTime(sums.total);
+        elements.activeFeedPauseButton.textContent = state.paused ? "继续" : "暂停";
       }
 
       function renderHome() {
@@ -6371,6 +6650,8 @@
         elements.bottleAmountInput.value = "";
         elements.bottleAmountSlider.value = "90";
         renderSliderWindow(elements.bottleAmountSlider);
+        state.bottleAt = roundToMinute(Date.now());
+        elements.bottleTimeText.textContent = formatPickerButtonTime(state.bottleAt);
         showView("bottle");
       }
 
@@ -6383,7 +6664,7 @@
         }
         const rounded = Math.round(amount);
         const type = state.bottleType;
-        addDailyRecord({ type, amountMl: rounded, at: Date.now() });
+        addDailyRecord({ type, amountMl: rounded, at: state.bottleAt || Date.now() });
         showView("home");
         showToast(`已记录${RECORD_META[type].label} ${rounded} ml`);
       }
@@ -6460,7 +6741,8 @@
         const meta = RECORD_META[record.type] || { label: "记录" };
         elements.editRecordKicker.textContent = meta.label;
         elements.editRecordTitle.textContent = `编辑${meta.label}记录`;
-        elements.editRecordTime.value = formatDateTimeLocal(record.at);
+        state.editRecordAt = record.at;
+        elements.editRecordTimeText.textContent = formatPickerButtonTime(record.at);
 
         const isAmount = record.type === "breast-bottle" || record.type === "formula";
         const isDirect = record.type === "breast-direct";
@@ -6495,7 +6777,7 @@
       function saveEditedRecord() {
         const record = state.records.find((item) => item.id === state.editingRecordId);
         if (!record) return;
-        const timestamp = new Date(elements.editRecordTime.value).getTime();
+        const timestamp = state.editRecordAt;
         if (!Number.isFinite(timestamp)) {
           showToast("请选择正确的记录时间");
           return;
@@ -6973,6 +7255,13 @@
 
       function startSession(side) {
         if (!state.summary) state.draftRecordId = null;
+        if (state.timerEnded) {
+          state.durations = emptyDurations();
+          state.segments = [];
+          state.summary = null;
+          state.draftRecordId = null;
+          state.timerEnded = false;
+        }
         state.activeSide = side;
         state.currentStatus = "effective";
         state.paused = false;
@@ -7087,10 +7376,17 @@
         elements.heroCard.classList.toggle("is-paused", !isIdle && state.paused);
 
         if (isIdle) {
-          elements.sessionText.textContent = "准备开始";
-          elements.sideContext.textContent = "先选择一侧";
-          elements.timelineHint.textContent = "开始后自动记录";
-          elements.sideHint.textContent = "点一侧开始";
+          if (state.timerEnded && state.summary) {
+            elements.sessionText.textContent = "本次亲喂已结束";
+            elements.sideContext.textContent = "已结束";
+            elements.timelineHint.textContent = "本次记录已保存";
+            elements.sideHint.textContent = "点一侧开始新的一次";
+          } else {
+            elements.sessionText.textContent = "准备开始";
+            elements.sideContext.textContent = "先选择一侧";
+            elements.timelineHint.textContent = "开始后自动记录";
+            elements.sideHint.textContent = "点一侧开始";
+          }
         } else {
           const sideLabel = SIDE_LABELS[state.activeSide];
           if (state.paused) {
@@ -7159,8 +7455,13 @@
         });
 
         renderTimeline(elements.timelineBar, state.segments);
-        elements.endButton.disabled = state.mode === "timer" ? sums.total <= 0 : manualTotalMinutes() <= 0;
-        elements.endButton.textContent = state.mode === "timer" ? "结束并总结" : "生成总结";
+        const timerEnded = state.mode === "timer" && state.timerEnded && Boolean(state.summary);
+        elements.endButton.disabled = state.mode === "timer"
+          ? (!timerEnded && sums.total <= 0)
+          : manualTotalMinutes() <= 0;
+        elements.endButton.textContent = state.mode === "timer"
+          ? timerEnded ? "查看本次总结" : "结束并总结"
+          : "生成总结";
       }
 
       function manualTotalMinutes() {
@@ -7347,13 +7648,81 @@
         return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
       }
 
-      function manualStartTimestamp() {
-        const value = elements.manualStartTime.value;
-        if (!/^\d{2}:\d{2}$/.test(value)) return NaN;
-        const [hours, minutes] = value.split(":").map(Number);
-        const date = new Date();
-        date.setHours(hours, minutes, 0, 0);
+      function roundToMinute(timestamp = Date.now()) {
+        const date = new Date(timestamp);
+        date.setSeconds(0, 0);
         return date.getTime();
+      }
+
+      function formatPickerButtonTime(timestamp) {
+        const date = new Date(timestamp);
+        return `${date.getMonth() + 1}月${date.getDate()}日 ${formatTimeInputValue(timestamp)}`;
+      }
+
+      function clampPickerTimestamp(timestamp) {
+        const max = roundToMinute(Date.now());
+        const min = roundToMinute(max - 365 * 86400000);
+        return Math.max(min, Math.min(max, timestamp));
+      }
+
+      function shiftPickerTimestamp(timestamp, column, delta) {
+        const date = new Date(timestamp);
+        if (column === "date") date.setDate(date.getDate() + delta);
+        if (column === "hour") date.setHours(date.getHours() + delta);
+        if (column === "minute") date.setMinutes(date.getMinutes() + delta);
+        return clampPickerTimestamp(date.getTime());
+      }
+
+      function formatPickerColumnValue(timestamp, column) {
+        const date = new Date(timestamp);
+        if (column === "date") {
+          const today = localDateKey(Date.now());
+          const isToday = localDateKey(timestamp) === today;
+          return `${date.getMonth() + 1}月${date.getDate()}日${isToday ? "(今天)" : ""}`;
+        }
+        if (column === "hour") return String(date.getHours()).padStart(2, "0");
+        return String(date.getMinutes()).padStart(2, "0");
+      }
+
+      function renderTimePicker() {
+        const timestamp = state.timePickerTimestamp;
+        elements.timePickerColumns.forEach((column) => {
+          const key = column.dataset.pickerColumn;
+          const previous = shiftPickerTimestamp(timestamp, key, -1);
+          const next = shiftPickerTimestamp(timestamp, key, 1);
+          const previousButton = $(".picker-adjacent.previous", column);
+          const nextButton = $(".picker-adjacent.next", column);
+          const selected = $(".picker-selected", column);
+          previousButton.textContent = previous === timestamp ? "" : formatPickerColumnValue(previous, key);
+          previousButton.disabled = previous === timestamp;
+          selected.textContent = formatPickerColumnValue(timestamp, key);
+          nextButton.textContent = next === timestamp ? "" : formatPickerColumnValue(next, key);
+          nextButton.disabled = next === timestamp;
+        });
+      }
+
+      function openTimePicker(title, timestamp, callback) {
+        state.timePickerTimestamp = clampPickerTimestamp(roundToMinute(timestamp));
+        state.timePickerCallback = callback;
+        elements.timePickerTitle.textContent = title;
+        renderTimePicker();
+        elements.timePickerOverlay.hidden = false;
+      }
+
+      function closeTimePicker() {
+        state.timePickerCallback = null;
+        elements.timePickerOverlay.hidden = true;
+      }
+
+      function adjustTimePicker(columnKey, delta) {
+        const next = shiftPickerTimestamp(state.timePickerTimestamp, columnKey, delta);
+        if (next === state.timePickerTimestamp) return;
+        state.timePickerTimestamp = next;
+        renderTimePicker();
+      }
+
+      function manualStartTimestamp() {
+        return Number.isFinite(state.manualStartAt) ? state.manualStartAt : NaN;
       }
 
       function renderManualForm() {
@@ -7363,8 +7732,9 @@
         elements.manualRightValue.textContent = String(state.manualRightMin);
         elements.manualRightUp.textContent = String(state.manualRightMin + 1);
         elements.manualRightDown.textContent = String(Math.max(0, state.manualRightMin - 1));
-        const startValue = elements.manualStartTime.value;
-        elements.manualStartTimeText.textContent = startValue || "请选择";
+        elements.manualStartTimeText.textContent = Number.isFinite(state.manualStartAt)
+          ? formatPickerButtonTime(state.manualStartAt)
+          : "请选择";
         elements.manualStatusButtons.forEach((button) => {
           const selected = button.dataset.manualStatus === state.manualStatus;
           button.classList.toggle("is-selected", selected);
@@ -7385,9 +7755,7 @@
       }
 
       function initializeManualForm() {
-        if (!elements.manualStartTime.value) {
-          elements.manualStartTime.value = formatTimeInputValue(Date.now());
-        }
+        if (!Number.isFinite(state.manualStartAt)) state.manualStartAt = roundToMinute(Date.now());
         if (!state.manualLastSide || !getLastUsedSide()) {
           state.manualLastSide = getLastUsedSide() || "right";
         } else {
@@ -7431,6 +7799,11 @@
       }
 
       function openSummary() {
+        if (state.timerEnded && state.summary) {
+          renderSummary();
+          showView("summary");
+          return;
+        }
         if (state.mode === "timer") {
           accumulateCurrent();
           const sums = sumDurations();
@@ -7439,7 +7812,8 @@
             return;
           }
           const lastSide = state.activeSide;
-          state.paused = true;
+          state.timerEnded = true;
+          state.paused = false;
           state.activeSide = null;
           state.summary = {
             sourceMode: "timer",
@@ -7865,9 +8239,9 @@
         };
       }
 
-      function getLastDirectRecord() {
+      function getLastDirectRecord(beforeTimestamp = Date.now()) {
         return state.records
-          .filter((record) => record.type === "breast-direct" && record.at <= Date.now())
+          .filter((record) => record.type === "breast-direct" && record.at <= beforeTimestamp)
           .sort((a, b) => b.at - a.at)[0] || null;
       }
 
@@ -7899,9 +8273,9 @@
         };
       }
 
-      function estimateFormulaTopUp() {
+      function estimateFormulaTopUp(timestamp = state.formulaAt || Date.now()) {
         const plan = calculateReferencePlan();
-        const lastRecord = getLastDirectRecord();
+        const lastRecord = getLastDirectRecord(timestamp);
         if (!plan.valid) {
           return resultMessage("先完善宝宝信息", plan.warning, "完善资料后，才能结合月龄、体重、上次亲喂和历史记录估算。");
         }
@@ -7914,7 +8288,7 @@
           );
         }
 
-        const features = getFormulaFeedFeatures(lastRecord);
+        const features = getFormulaFeedFeatures(lastRecord, timestamp);
         const cue = state.formulaCue || lastRecord.cue || "unsure";
         const matches = getHistoryMatches(cue, features)
           .filter((item) => item.similarity >= 0.12)
@@ -8018,9 +8392,11 @@
       }
 
       function renderFormulaEstimate() {
-        const lastRecord = getLastDirectRecord();
+        const referenceTime = state.formulaAt || Date.now();
+        const lastRecord = getLastDirectRecord(referenceTime);
+        elements.formulaTimeText.textContent = formatPickerButtonTime(referenceTime);
         if (lastRecord) {
-          const features = getFormulaFeedFeatures(lastRecord);
+          const features = getFormulaFeedFeatures(lastRecord, referenceTime);
           elements.formulaLastFeedTitle.textContent = `${formatClock(lastRecord.at)} 母乳亲喂`;
           elements.formulaGapLabel.textContent = `已过 ${formatGapMinutes(features.sinceLastFeedMin)}`;
           elements.formulaLastFeedDetails.textContent =
@@ -8043,7 +8419,7 @@
           button.setAttribute("aria-pressed", String(selected));
         });
 
-        const result = estimateFormulaTopUp();
+        const result = estimateFormulaTopUp(referenceTime);
         state.formulaResult = result;
         elements.formulaResultValue.textContent = result.title;
         elements.formulaResultValue.classList.toggle("is-message", result.kind === "message");
@@ -8063,6 +8439,7 @@
       function openFormulaEstimate() {
         state.formulaCue = null;
         state.formulaOutcome = null;
+        state.formulaAt = roundToMinute(Date.now());
         elements.formulaActualAmount.value = "";
         elements.formulaActualSlider.value = "90";
         renderSliderWindow(elements.formulaActualSlider);
@@ -8080,8 +8457,8 @@
         }
 
         const consumed = Math.round(amount);
-        const lastRecord = getLastDirectRecord();
-        const nowTs = Date.now();
+        const nowTs = state.formulaAt || Date.now();
+        const lastRecord = getLastDirectRecord(nowTs);
         if (lastRecord) {
           const features = getFormulaFeedFeatures(lastRecord, nowTs);
           state.history.unshift({
@@ -8552,8 +8929,9 @@
         if (state.summary.sourceMode === "timer") {
           state.durations = structuredClone(state.summary.durations);
           state.segments = structuredClone(state.summary.segments);
-          state.paused = true;
-          state.activeSide = state.summary.lastSide || "left";
+          state.timerEnded = true;
+          state.paused = false;
+          state.activeSide = null;
           state.currentStatus = "effective";
           state.lastTick = now();
           state.mode = "timer";
@@ -8608,6 +8986,7 @@
         state.lastTick = now();
         state.summary = null;
         state.draftRecordId = null;
+        state.timerEnded = false;
         state.postFeedCue = null;
         state.topUp = null;
         resetCalculatorForm();
@@ -8615,7 +8994,7 @@
         state.manualRightMin = 0;
         state.manualStatus = "effective";
         state.manualLastSide = getLastUsedSide() || "right";
-        elements.manualStartTime.value = "";
+        state.manualStartAt = null;
         elements.manualNoteInput.value = "";
         renderManualForm();
       }
@@ -8686,9 +9065,30 @@
           }
         });
       });
-      elements.activeFeedFloat.addEventListener("click", () => {
-        renderTimer();
-        showView("timer");
+      elements.activeFeedFloatMain.addEventListener("click", () => {
+        if (state.timerEnded && state.summary) {
+          renderSummary();
+          showView("summary");
+        } else {
+          renderTimer();
+          showView("timer");
+        }
+      });
+      elements.activeFeedFloatActionButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const action = button.dataset.floatAction;
+          if (action === "switch" && state.activeSide) {
+            const wasPaused = state.paused;
+            switchSide(state.activeSide === "left" ? "right" : "left");
+            if (wasPaused) state.paused = true;
+            renderActiveFeedFloat();
+          } else if (action === "pause") {
+            togglePause();
+            renderActiveFeedFloat();
+          } else if (action === "stop") {
+            openSummary();
+          }
+        });
       });
       elements.homePrevDateButton.addEventListener("click", () => {
         state.selectedDate = shiftDateKey(state.selectedDate, -1);
@@ -8850,8 +9250,66 @@
           renderManualForm();
         });
       });
-      elements.manualStartTime.addEventListener("input", renderManualForm);
-      elements.manualStartTime.addEventListener("change", renderManualForm);
+      elements.manualStartTimeButton.addEventListener("click", () => {
+        openTimePicker("开始时间", manualStartTimestamp() || Date.now(), (timestamp) => {
+          state.manualStartAt = timestamp;
+          renderManualForm();
+        });
+      });
+      elements.bottleTimeButton.addEventListener("click", () => {
+        openTimePicker("喂养时间", state.bottleAt || Date.now(), (timestamp) => {
+          state.bottleAt = timestamp;
+          elements.bottleTimeText.textContent = formatPickerButtonTime(timestamp);
+        });
+      });
+      elements.formulaTimeButton.addEventListener("click", () => {
+        openTimePicker("喂养时间", state.formulaAt || Date.now(), (timestamp) => {
+          state.formulaAt = timestamp;
+          renderFormulaEstimate();
+        });
+      });
+      elements.editRecordTimeButton.addEventListener("click", () => {
+        openTimePicker("记录时间", state.editRecordAt || Date.now(), (timestamp) => {
+          state.editRecordAt = timestamp;
+          elements.editRecordTimeText.textContent = formatPickerButtonTime(timestamp);
+        });
+      });
+      elements.timePickerCancelButton.addEventListener("click", closeTimePicker);
+      elements.timePickerConfirmButton.addEventListener("click", () => {
+        const callback = state.timePickerCallback;
+        const timestamp = state.timePickerTimestamp;
+        closeTimePicker();
+        if (callback) callback(timestamp);
+      });
+      elements.timePickerOverlay.addEventListener("click", (event) => {
+        if (event.target === elements.timePickerOverlay) closeTimePicker();
+      });
+      elements.timePickerColumns.forEach((column) => {
+        const key = column.dataset.pickerColumn;
+        column.querySelectorAll("[data-picker-delta]").forEach((button) => {
+          button.addEventListener("click", () => {
+            adjustTimePicker(key, Number(button.dataset.pickerDelta));
+          });
+        });
+        let startY = null;
+        column.addEventListener("pointerdown", (event) => {
+          if (event.target.closest("button")) return;
+          startY = event.clientY;
+        });
+        column.addEventListener("pointerup", (event) => {
+          if (startY === null) return;
+          const delta = Math.round((startY - event.clientY) / 24);
+          startY = null;
+          if (delta !== 0) adjustTimePicker(key, delta);
+        });
+        column.addEventListener("pointercancel", () => {
+          startY = null;
+        });
+        column.addEventListener("wheel", (event) => {
+          event.preventDefault();
+          adjustTimePicker(key, event.deltaY < 0 ? 1 : -1);
+        }, { passive: false });
+      });
 
       elements.postFeedButtons.forEach((button) => {
         button.addEventListener("click", () => {
