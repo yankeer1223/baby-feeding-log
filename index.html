@@ -965,57 +965,81 @@
     }
 
     .duration-wheel {
-      padding: 8px 10px;
+      position: relative;
+      height: 190px;
+      overflow: hidden;
       border-radius: 20px;
       background: #faf4f7;
       text-align: center;
       user-select: none;
-      touch-action: manipulation;
     }
 
-    .duration-wheel:focus-visible {
-      outline: 2px solid rgba(233, 88, 134, 0.3);
-      outline-offset: 2px;
+    .duration-wheel-highlight {
+      position: absolute;
+      z-index: 0;
+      left: 8px;
+      right: 8px;
+      top: 62px;
+      height: 36px;
+      border-radius: 14px;
+      background: #f0e7ed;
+      pointer-events: none;
     }
 
-    .wheel-step {
-      width: 100%;
-      height: 32px;
-      padding: 0;
-      border: 0;
-      color: #b8a9b1;
-      background: transparent;
-      font-size: 17px;
+    .duration-scroll {
+      position: relative;
+      z-index: 1;
+      height: 160px;
+      padding: 62px 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
+    }
+
+    .duration-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wheel-number {
+      height: 36px;
+      color: #b9a9b2;
+      display: grid;
+      place-items: center;
+      scroll-snap-align: center;
+      font-size: 19px;
       font-weight: 650;
-      cursor: pointer;
+      line-height: 36px;
       font-variant-numeric: tabular-nums;
+      transition: color 100ms ease, font-size 100ms ease;
     }
 
-    .wheel-step:active {
-      color: var(--rose-deep);
-    }
-
-    .wheel-current {
-      min-height: 58px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .wheel-current strong {
+    .wheel-number.is-current {
       color: var(--ink);
-      font-size: 27px;
-      line-height: 1;
+      font-size: 28px;
       font-weight: 760;
-      font-variant-numeric: tabular-nums;
     }
 
-    .wheel-current span {
-      margin-top: 5px;
+    .wheel-caption {
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      bottom: 8px;
       color: var(--ink-soft);
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 650;
+      pointer-events: none;
+    }
+
+    .duration-scroll:focus-visible {
+      outline: 2px solid rgba(233, 88, 134, 0.3);
+      outline-offset: 2px;
+      border-radius: 14px;
     }
 
     .manual-status-title {
@@ -4918,34 +4942,20 @@
 
             <div class="manual-form-row manual-duration-heading">
               <span>喂奶时长</span>
-              <small>点击上下数字调整</small>
+              <small>上下滑动选择分钟</small>
             </div>
 
             <div class="manual-wheel-grid">
-              <div class="duration-wheel" data-duration-wheel="left" tabindex="0" aria-label="左侧喂奶时长">
-                <button class="wheel-step" type="button" data-wheel-side="left" data-wheel-delta="1" aria-label="左侧增加一分钟">
-                  <span id="manualLeftUp">1</span>
-                </button>
-                <div class="wheel-current">
-                  <strong id="manualLeftValue">0</strong>
-                  <span>左侧 · 分钟</span>
-                </div>
-                <button class="wheel-step" type="button" data-wheel-side="left" data-wheel-delta="-1" aria-label="左侧减少一分钟">
-                  <span id="manualLeftDown">0</span>
-                </button>
+              <div class="duration-wheel" data-duration-wheel="left">
+                <div class="duration-wheel-highlight" aria-hidden="true"></div>
+                <div class="duration-scroll" tabindex="0" aria-label="左侧喂奶时长，上下滑动选择分钟"></div>
+                <span class="wheel-caption">左侧 · 分钟</span>
               </div>
 
-              <div class="duration-wheel" data-duration-wheel="right" tabindex="0" aria-label="右侧喂奶时长">
-                <button class="wheel-step" type="button" data-wheel-side="right" data-wheel-delta="1" aria-label="右侧增加一分钟">
-                  <span id="manualRightUp">1</span>
-                </button>
-                <div class="wheel-current">
-                  <strong id="manualRightValue">0</strong>
-                  <span>右侧 · 分钟</span>
-                </div>
-                <button class="wheel-step" type="button" data-wheel-side="right" data-wheel-delta="-1" aria-label="右侧减少一分钟">
-                  <span id="manualRightDown">0</span>
-                </button>
+              <div class="duration-wheel" data-duration-wheel="right">
+                <div class="duration-wheel-highlight" aria-hidden="true"></div>
+                <div class="duration-scroll" tabindex="0" aria-label="右侧喂奶时长，上下滑动选择分钟"></div>
+                <span class="wheel-caption">右侧 · 分钟</span>
               </div>
             </div>
 
@@ -6042,13 +6052,6 @@
         endButton: $("#endButton"),
         manualStartTimeButton: $("#manualStartTimeButton"),
         manualStartTimeText: $("#manualStartTimeText"),
-        manualLeftValue: $("#manualLeftValue"),
-        manualLeftUp: $("#manualLeftUp"),
-        manualLeftDown: $("#manualLeftDown"),
-        manualRightValue: $("#manualRightValue"),
-        manualRightUp: $("#manualRightUp"),
-        manualRightDown: $("#manualRightDown"),
-        manualWheelSteps: $$("[data-wheel-side]"),
         manualWheels: $$("[data-duration-wheel]"),
         manualStatusButtons: $$("[data-manual-status]"),
         manualEndTime: $("#manualEndTime"),
@@ -6531,18 +6534,9 @@
 
       function renderActiveFeedFloat() {
         const active = Boolean(state.mode === "timer" && state.activeSide);
-        const ended = Boolean(state.mode === "timer" && state.timerEnded && state.summary);
-        elements.activeFeedFloat.hidden = !active && !ended;
-        if (!active && !ended) return;
-        elements.activeFeedFloatActions.hidden = !active;
-        if (ended) {
-          const lastSide = state.summary.lastSide || getLastUsedSide();
-          const sideLabel = lastSide ? SIDE_LABELS[lastSide] : "";
-          const sums = summarizeDurations(state.summary.durations);
-          elements.activeFeedFloatTitle.textContent = `${sideLabel}亲喂已结束`;
-          elements.activeFeedFloatTime.textContent = formatTime(sums.total);
-          return;
-        }
+        elements.activeFeedFloat.hidden = !active;
+        if (!active) return;
+        elements.activeFeedFloatActions.hidden = false;
         const sums = sumDurations();
         const sideLabel = SIDE_LABELS[state.activeSide];
         elements.activeFeedFloatTitle.textContent = state.paused
@@ -7725,13 +7719,72 @@
         return Number.isFinite(state.manualStartAt) ? state.manualStartAt : NaN;
       }
 
-      function renderManualForm() {
-        elements.manualLeftValue.textContent = String(state.manualLeftMin);
-        elements.manualLeftUp.textContent = String(state.manualLeftMin + 1);
-        elements.manualLeftDown.textContent = String(Math.max(0, state.manualLeftMin - 1));
-        elements.manualRightValue.textContent = String(state.manualRightMin);
-        elements.manualRightUp.textContent = String(state.manualRightMin + 1);
-        elements.manualRightDown.textContent = String(Math.max(0, state.manualRightMin - 1));
+      const DURATION_WHEEL_HEIGHT = 36;
+      const DURATION_WHEEL_MAX = 120;
+
+      function setupDurationWheels() {
+        elements.manualWheels.forEach((wheel) => {
+          if (wheel._wheelReady) return;
+          const side = wheel.dataset.durationWheel;
+          const scroller = $(".duration-scroll", wheel);
+          const numbers = [];
+          for (let value = 0; value <= DURATION_WHEEL_MAX; value += 1) {
+            const number = document.createElement("div");
+            number.className = `wheel-number${value === 0 ? " is-current" : ""}`;
+            number.textContent = String(value);
+            number.dataset.value = String(value);
+            numbers.push(number);
+            scroller.appendChild(number);
+          }
+          wheel._wheelReady = true;
+          wheel._scroller = scroller;
+          wheel._numbers = numbers;
+          let snapTimer = null;
+          const updateFromScroll = () => {
+            const value = Math.max(0, Math.min(
+              DURATION_WHEEL_MAX,
+              Math.round(scroller.scrollTop / DURATION_WHEEL_HEIGHT)
+            ));
+            if (side === "left") state.manualLeftMin = value;
+            else state.manualRightMin = value;
+            numbers.forEach((number, index) => number.classList.toggle("is-current", index === value));
+            renderManualForm(false);
+            renderTimer();
+            window.clearTimeout(snapTimer);
+            snapTimer = window.setTimeout(() => {
+              scroller.scrollTo({ top: value * DURATION_WHEEL_HEIGHT, behavior: "smooth" });
+            }, 90);
+          };
+          scroller.addEventListener("scroll", updateFromScroll, { passive: true });
+          scroller.addEventListener("keydown", (event) => {
+            if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const current = side === "left" ? state.manualLeftMin : state.manualRightMin;
+            let next = current;
+            if (event.key === "ArrowUp") next -= 1;
+            if (event.key === "ArrowDown") next += 1;
+            if (event.key === "PageUp") next -= 5;
+            if (event.key === "PageDown") next += 5;
+            if (event.key === "Home") next = 0;
+            if (event.key === "End") next = DURATION_WHEEL_MAX;
+            next = Math.max(0, Math.min(DURATION_WHEEL_MAX, next));
+            scroller.scrollTo({ top: next * DURATION_WHEEL_HEIGHT, behavior: "smooth" });
+          });
+        });
+      }
+
+      function syncDurationWheels() {
+        setupDurationWheels();
+        elements.manualWheels.forEach((wheel) => {
+          const side = wheel.dataset.durationWheel;
+          const value = side === "left" ? state.manualLeftMin : state.manualRightMin;
+          wheel._scroller.scrollTop = value * DURATION_WHEEL_HEIGHT;
+          wheel._numbers.forEach((number, index) => number.classList.toggle("is-current", index === value));
+        });
+      }
+
+      function renderManualForm(syncWheels = true) {
+        if (syncWheels) syncDurationWheels();
         elements.manualStartTimeText.textContent = Number.isFinite(state.manualStartAt)
           ? formatPickerButtonTime(state.manualStartAt)
           : "请选择";
@@ -9212,32 +9265,6 @@
       elements.timerTab.addEventListener("click", () => setMode("timer"));
       elements.manualTab.addEventListener("click", () => setMode("manual"));
 
-      elements.manualWheelSteps.forEach((button) => {
-        button.addEventListener("click", () => {
-          adjustManualDuration(button.dataset.wheelSide, Number(button.dataset.wheelDelta));
-        });
-      });
-      elements.manualWheels.forEach((wheel) => {
-        const side = wheel.dataset.durationWheel;
-        let startY = null;
-        wheel.addEventListener("wheel", (event) => {
-          event.preventDefault();
-          adjustManualDuration(side, event.deltaY < 0 ? 1 : -1);
-        }, { passive: false });
-        wheel.addEventListener("pointerdown", (event) => {
-          if (event.target.closest(".wheel-step")) return;
-          startY = event.clientY;
-        });
-        wheel.addEventListener("pointerup", (event) => {
-          if (startY === null) return;
-          const delta = startY - event.clientY;
-          startY = null;
-          if (Math.abs(delta) >= 12) adjustManualDuration(side, delta > 0 ? 1 : -1);
-        });
-        wheel.addEventListener("pointercancel", () => {
-          startY = null;
-        });
-      });
       elements.manualStatusButtons.forEach((button) => {
         button.addEventListener("click", () => {
           state.manualStatus = button.dataset.manualStatus;
