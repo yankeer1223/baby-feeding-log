@@ -242,6 +242,18 @@
       height: 16px;
     }
 
+    .edit-delete-top {
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    .edit-delete-top svg {
+      width: 18px;
+      height: 18px;
+      stroke: #c65368;
+    }
+
     .profile-entry:hover {
       background: rgba(255, 255, 255, 0.94);
     }
@@ -4346,19 +4358,6 @@
       margin-top: 14px;
     }
 
-    .edit-delete-button {
-      width: 100%;
-      min-height: 45px;
-      margin-top: 13px;
-      border: 1px solid rgba(190, 80, 95, 0.14);
-      border-radius: 15px;
-      color: #bd5d68;
-      background: #fff8f9;
-      font-size: 12.5px;
-      font-weight: 680;
-      cursor: pointer;
-    }
-
     .time-picker-overlay {
       position: absolute;
       z-index: 60;
@@ -4678,6 +4677,11 @@
             <path d="M5 19V9M12 19V5M19 19v-7"></path>
           </svg>
           <span>分析</span>
+        </button>
+        <button class="icon-button edit-delete-top" id="deleteRecordButton" type="button" aria-label="删除这条记录" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"></path>
+          </svg>
         </button>
       </div>
     </header>
@@ -5583,7 +5587,6 @@
             </label>
           </div>
         </section>
-        <button class="edit-delete-button" id="deleteRecordButton" type="button">删除这条记录</button>
       </div>
       <div class="cta-dock" id="editRecordDock">
         <button class="primary-button" id="saveEditRecordButton" type="button">保存修改</button>
@@ -8160,21 +8163,79 @@
         const cue = state.postFeedCue || "unsure";
         const cueText = state.postFeedCue ? CUE_LABELS[cue] : "未选择喂后状态";
         const profile = getBabyProfile();
+        const features = getCurrentFeedFeatures();
         const planText = plan.reference
           ? `宝宝${formatAgeFromDays(profile.ageDays)}、${profile.weight}kg、每天${profile.feeds}餐，每餐参考 ${formatMlRange(plan.low, plan.high)}`
           : `医生计划每餐 ${Math.round(plan.low)} ml`;
 
         const matches = getHistoryMatches(cue).filter((item) => item.similarity >= 0.12).slice(0, 5);
         if (matches.length < 2) {
+          const durationSignal = Math.min(1, Math.sqrt(Math.max(0, features.effectiveSec) / 600));
+          const continuitySignal = Math.min(1, features.longestEffectiveSec / 300);
+          const ratioSignal = Math.max(0, Math.min(1, features.ratio));
+          let intakeRatio =
+            durationSignal * 0.55 +
+            continuitySignal * 0.25 +
+            ratioSignal * 0.20;
+          if (features.sides === 2) intakeRatio += 0.05;
+          if (features.cryingSec > Math.max(20, features.effectiveSec * 0.35)) intakeRatio -= 0.08;
+          if (cue === "satisfied") intakeRatio += 0.15;
+          if (cue === "still-hungry") intakeRatio -= 0.08;
+          if (cue === "crying") intakeRatio -= 0.16;
+          if (cue === "unsure") intakeRatio -= 0.02;
+          intakeRatio = Math.max(0.05, Math.min(0.92, intakeRatio));
+
+          const targetMid = plan.reference ? (plan.low + plan.high) / 2 : plan.low;
+          const remaining = Math.max(0, targetMid * (1 - intakeRatio));
+          const cueFactor = {
+            satisfied: 0.25,
+            "still-hungry": 0.55,
+            crying: 0.30,
+            unsure: 0.45
+          }[cue];
+          const cap = Math.min(45, Math.max(15, roundTo5(plan.high * 0.4)));
+          const suggested = cue === "satisfied"
+            ? 0
+            : Math.max(15, Math.min(cap, roundTo5(remaining * cueFactor)));
+          const historyNote = matches.length
+            ? `目前只有 ${matches.length} 条相近历史，暂不足以直接套用`
+            : "相似历史不足 2 条";
+          const effectiveMinutes = features.effectiveSec / 60;
+          const feedingSignal = effectiveMinutes < 3
+            ? "本餐有效吃奶时间较短"
+            : effectiveMinutes < 8
+              ? "本餐有效吃奶时间一般"
+              : "本餐有效吃奶较充分";
+          const basis =
+            `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、` +
+            `${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。${historyNote}，先按宝宝基础和本餐表现给出保守试喂量，不要求喝完。`;
+
+          if (cue === "satisfied") {
+            return {
+              kind: "value",
+              title: "通常可以先不补",
+              explanation: "这次亲喂后宝宝已经满足，本餐通常可以先不补；如果稍后又出现明显找奶信号，可先试 15 ml。",
+              basis,
+              saveText: "通常可先不补（待历史校准）",
+              matches,
+              hideHistory: true
+            };
+          }
+
+          const explanation = cue === "crying"
+            ? "哭闹不一定都是饿，先安抚并排查尿布、胀气、困倦；如果仍表现找奶，再少量试喂，宝宝转开、闭嘴或推开就停。"
+            : cue === "unsure"
+              ? "喂后状态尚未选择，先按本次有效吃奶表现少量试喂；返回总结补充宝宝现在的状态，估算会更贴近实际。"
+              : `${feedingSignal}，同时宝宝还在找奶，先少量试喂；宝宝转开、闭嘴或推开就停。`;
           return {
-            ...resultMessage(
-              "历史记录较少，暂时不好预估",
-              "可以先少补一些，并保持记录，后续会越估越准。",
-              `${planText}。本次已记录：有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}，${cueText}。`
-            ),
-            allowFeedback: true,
+            kind: "value",
+            title: cue === "crying" ? `仍想找奶可先试 ${suggested} ml` : `可以先试 ${suggested} ml`,
+            explanation,
+            basis,
+            saveText: `先试 ${suggested} ml（待历史校准）`,
+            matches,
             hideHistory: true,
-            matches
+            suggested
           };
         }
 
@@ -8199,7 +8260,7 @@
             kind: "value",
             title: "通常可以先不补",
             explanation: `相似喂养里，常见实际补奶在 ${rangeText}。但宝宝已经满足时可以为 0，不必为了凑历史再喂；如果后面又出现觅食信号，可以先试 ${suggested} ml。`,
-            basis: `${planText}。本次有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}、占 ${Math.round(getCurrentFeedFeatures().ratio * 100)}%、喂后满足。最相似的 ${matches.length} 次历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。这是试喂量，不要求喝完。`,
+            basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、喂后满足。最相似的 ${matches.length} 次历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。这是试喂量，不要求喝完。`,
             saveText: `通常可先不补（相似历史参考 ${rangeText}）`,
             matches,
             suggested,
@@ -8214,7 +8275,7 @@
           kind: "value",
           title: `建议先冲 ${suggested} ml`,
           explanation: `最相似的 ${matches.length} 次补奶，实际喝入常见在 ${rangeText}。${cueNote}`,
-          basis: `${planText}。本次有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}、占 ${Math.round(getCurrentFeedFeatures().ratio * 100)}%、${getCurrentFeedFeatures().sides === 2 ? "双侧" : "单侧"}、${cueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
+          basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
           saveText: `建议先冲 ${suggested} ml（相似历史 ${rangeText}）`,
           matches,
           suggested,
@@ -8741,7 +8802,9 @@
         elements.profileView.hidden = view !== "profile";
         elements.backButton.hidden = view === "home";
         elements.profileEntryButton.hidden = view !== "home";
-        elements.topbarActions.hidden = view !== "home";
+        elements.topbarActions.hidden = view !== "home" && view !== "edit-record";
+        elements.analysisEntryButton.hidden = view !== "home";
+        elements.deleteRecordButton.hidden = view !== "edit-record";
         elements.lastFeedText.hidden = view === "home" || view === "diaper";
 
         if (view === "home") {
