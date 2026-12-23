@@ -2771,12 +2771,14 @@
     }
 
     .bottle-amount-input input {
+      display: none;
+    }
+
+    .bottle-amount-input output {
       min-width: 0;
       flex: 1 1 auto;
       height: 100%;
       padding: 0 22px 0 0;
-      border: 0;
-      outline: 0;
       color: var(--ink);
       background: transparent;
       font-size: 36px;
@@ -2784,13 +2786,9 @@
       font-weight: 760;
       text-align: center;
       font-variant-numeric: tabular-nums;
-      appearance: textfield;
-    }
-
-    .bottle-amount-input input::-webkit-inner-spin-button,
-    .bottle-amount-input input::-webkit-outer-spin-button {
-      appearance: none;
-      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .bottle-amount-input span {
@@ -2948,25 +2946,6 @@
       outline: 2px solid rgba(233, 88, 134, 0.25);
       outline-offset: 2px;
       border-radius: 12px;
-    }
-
-    .quick-amounts {
-      display: flex;
-      gap: 7px;
-      margin-top: 11px;
-      flex-wrap: wrap;
-    }
-
-    .quick-amounts button {
-      min-height: 36px;
-      padding: 0 12px;
-      border: 1px solid rgba(111, 75, 93, 0.09);
-      border-radius: 999px;
-      color: var(--ink-soft);
-      background: #fff;
-      font-size: 11.5px;
-      font-weight: 650;
-      cursor: pointer;
     }
 
     .bottle-note {
@@ -5177,19 +5156,14 @@
             </button>
           </div>
           <div class="bottle-amount-box">
-            <label for="bottleAmountInput" id="bottleAmountLabel">这一餐喝了多少母乳？</label>
+            <label id="bottleAmountLabel">这一餐喝了多少母乳？</label>
             <div class="bottle-amount-input">
-              <input id="bottleAmountInput" type="number" inputmode="decimal" min="0" max="500" step="5" placeholder="90" aria-label="本餐奶量">
+              <input id="bottleAmountInput" type="hidden" min="0" max="300" step="5" value="90">
+              <output id="bottleAmountValue" data-amount-output="bottleAmountInput" aria-live="polite">90</output>
               <span>ml</span>
             </div>
-            <input class="amount-slider" id="bottleAmountSlider" type="range" min="0" max="240" step="5" value="90" aria-label="滑动选择本餐奶量">
+            <input class="amount-slider" id="bottleAmountSlider" type="range" min="0" max="300" step="5" value="90" aria-label="滑动选择本餐奶量">
             <div class="slider-scale" data-slider-labels="bottleAmountInput"></div>
-            <div class="quick-amounts" aria-label="快速选择奶量">
-              <button type="button" data-quick-amount="30">30 ml</button>
-              <button type="button" data-quick-amount="60">60 ml</button>
-              <button type="button" data-quick-amount="90">90 ml</button>
-              <button type="button" data-quick-amount="120">120 ml</button>
-            </div>
           </div>
           <p class="bottle-note" id="bottleNote">记录的是这一瓶母乳实际喝了多少毫升。</p>
         </section>
@@ -5260,33 +5234,10 @@
           <div class="history-list" id="formulaHistoryPreview"></div>
         </section>
 
-        <section class="calc-card feedback-card" id="formulaFeedbackCard">
-          <div class="calc-card-head">
-            <div>
-              <h3><span class="step-number is-soft">＋</span>喂完后，实际喝了多少配方奶？</h3>
-              <p>记录实际量后，下一次估算会参考这一次</p>
-            </div>
-          </div>
-          <div class="feedback-amount">
-            <label for="formulaActualAmount">实际喝入的配方奶</label>
-            <span class="calc-input-wrap">
-              <input id="formulaActualAmount" type="number" inputmode="decimal" min="0" max="300" step="5" placeholder="例如 90" aria-label="本次实际喝入的配方奶量">
-              <span>ml</span>
-            </span>
-            <input class="amount-slider" id="formulaActualSlider" type="range" min="0" max="240" step="5" value="90" aria-label="滑动选择实际喝入的配方奶量">
-            <div class="slider-scale" data-slider-labels="formulaActualAmount"></div>
-          </div>
-          <span class="feedback-cue-label">喂养后宝宝的状态（可选）</span>
-          <div class="choice-row" aria-label="配方奶喂养后的宝宝状态">
-            <button class="choice-chip" type="button" data-formula-outcome="satisfied">喝完满足</button>
-            <button class="choice-chip" type="button" data-formula-outcome="still-hungry">还想吃</button>
-            <button class="choice-chip" type="button" data-formula-outcome="left-some">剩下了一些</button>
-          </div>
-        </section>
       </div>
 
       <div class="cta-dock" id="formulaEstimateDock">
-        <button class="primary-button" id="saveFormulaEstimateButton" type="button">记录实际喝入量</button>
+        <button class="primary-button" id="saveFormulaEstimateButton" type="button">去记录实际喝入量</button>
       </div>
     </section>
 
@@ -5835,10 +5786,10 @@
         openFormulaEstimateButton: $("#openFormulaEstimateButton"),
         bottleAmountLabel: $("#bottleAmountLabel"),
         bottleAmountInput: $("#bottleAmountInput"),
+        bottleAmountValue: $("#bottleAmountValue"),
         bottleAmountSlider: $("#bottleAmountSlider"),
         bottleTimeButton: $("#bottleTimeButton"),
         bottleTimeText: $("#bottleTimeText"),
-        quickAmountButtons: $$("[data-quick-amount]"),
         bottleNote: $("#bottleNote"),
         saveBottleButton: $("#saveBottleButton"),
         formulaLastFeedTitle: $("#formulaLastFeedTitle"),
@@ -5851,9 +5802,6 @@
         formulaHistoryCard: $("#formulaHistoryCard"),
         formulaHistoryTag: $("#formulaHistoryTag"),
         formulaHistoryPreview: $("#formulaHistoryPreview"),
-        formulaActualAmount: $("#formulaActualAmount"),
-        formulaActualSlider: $("#formulaActualSlider"),
-        formulaOutcomeButtons: $$("[data-formula-outcome]"),
         saveFormulaEstimateButton: $("#saveFormulaEstimateButton"),
         formulaTimeButton: $("#formulaTimeButton"),
         formulaTimeText: $("#formulaTimeText"),
@@ -6034,8 +5982,8 @@
         calcDoctorBasis: "daily",
         topUp: null,
         formulaCue: null,
-        formulaOutcome: null,
         formulaResult: null,
+        formulaSuggestedAmount: null,
         profile: loadBabyProfile() || { nickname: "", birthDate: "", weight: "", feeds: "" },
         profileReturnView: "home",
         bottleType: "breast-bottle",
@@ -6054,6 +6002,107 @@
         history: [...loadRealTopUpHistory(), ...structuredClone(DEMO_HISTORY)],
         toastTimer: null
       };
+
+      backfillTopUpHistoryFromRecords();
+
+      function topUpHistoryKey(item) {
+        return `${Math.floor((Number(item.createdAt) || 0) / 60000)}:${Math.round(Number(item.consumed) || 0)}`;
+      }
+
+      function backfillTopUpHistoryFromRecords() {
+        if (!state || !Array.isArray(state.records) || !state.records.length) return;
+        const profile = getBabyProfile();
+        const realHistory = state.history.filter((item) => !item.demo);
+        const seen = new Set(realHistory.map(topUpHistoryKey));
+        const additions = [];
+        const directRecords = state.records
+          .filter((record) => record.type === "breast-direct")
+          .sort((a, b) => a.at - b.at);
+        const directById = new Map(directRecords.map((record) => [record.id, record]));
+
+        const addHistory = (item) => {
+          const key = topUpHistoryKey(item);
+          if (seen.has(key)) return;
+          seen.add(key);
+          additions.push(item);
+        };
+
+        directRecords.forEach((record) => {
+          const consumed = Math.round(Number(record.formulaTopUpMl) || 0);
+          if (consumed <= 0) return;
+          const totalSec = Number(record.totalSec) || Math.round((Number(record.effectiveSec) || 0) / (Number(record.ratio) || 1));
+          const effectiveSec = Number(record.effectiveSec) || 0;
+          addHistory({
+            id: `backfill-direct-${record.id}`,
+            demo: false,
+            createdAt: Number.isFinite(record.endedAt) ? record.endedAt : record.at,
+            daysAgo: Math.max(0, Math.floor((Date.now() - record.at) / 86400000)),
+            effectiveSec,
+            totalSec,
+            ratio: Number.isFinite(record.ratio) ? record.ratio : totalSec > 0 ? effectiveSec / totalSec : 0,
+            longestEffectiveSec: Number(record.longestEffectiveSec) || effectiveSec,
+            sides: Number(record.sides) || (Number(record.leftSec) > 0 && Number(record.rightSec) > 0 ? 2 : 1),
+            cryingSec: Number(record.cryingSec) || 0,
+            cue: record.cue || "unsure",
+            gapMin: 0,
+            consumed,
+            outcome: null,
+            ageDays: Number.isFinite(profile.ageDays) ? profile.ageDays : 30,
+            weight: Number.isFinite(profile.weight) ? profile.weight : 4.5
+          });
+        });
+
+        state.records
+          .filter((record) => record.type === "formula" && Number(record.amountMl) > 0)
+          .sort((a, b) => a.at - b.at)
+          .forEach((record) => {
+            let direct = record.linkedDirectId ? directById.get(record.linkedDirectId) : null;
+            if (!direct) {
+              const targetMinute = Math.floor(record.at / 60000);
+              const candidates = directRecords
+                .filter((candidate) =>
+                  candidate.at <= record.at ||
+                  Math.floor(candidate.at / 60000) === targetMinute
+                );
+              direct = candidates[candidates.length - 1] || null;
+              if (direct && Math.abs(record.at - direct.at) > 6 * 3600000) direct = null;
+            }
+            if (!direct) return;
+            const totalSec = Number(direct.totalSec) || Number(direct.effectiveSec) || 0;
+            const effectiveSec = Number(direct.effectiveSec) || 0;
+            addHistory({
+              id: `backfill-formula-${record.id}`,
+              demo: false,
+              createdAt: record.at,
+              daysAgo: Math.max(0, Math.floor((Date.now() - record.at) / 86400000)),
+              effectiveSec,
+              totalSec,
+              ratio: Number.isFinite(direct.ratio) ? direct.ratio : totalSec > 0 ? effectiveSec / totalSec : 0,
+              longestEffectiveSec: Number(direct.longestEffectiveSec) || effectiveSec,
+              sides: Number(direct.sides) || (Number(direct.leftSec) > 0 && Number(direct.rightSec) > 0 ? 2 : 1),
+              cryingSec: Number(direct.cryingSec) || 0,
+              cue: record.cue || direct.cue || "unsure",
+              gapMin: Number.isFinite(record.gapMin)
+                ? Math.max(0, Number(record.gapMin))
+                : Math.max(0, Math.round((record.at - direct.at) / 60000)),
+              consumed: Math.round(Number(record.amountMl)),
+              outcome: record.outcome || null,
+              ageDays: Number.isFinite(record.ageDays)
+                ? Number(record.ageDays)
+                : Number.isFinite(profile.ageDays) ? profile.ageDays : 30,
+              weight: Number.isFinite(record.weight)
+                ? Number(record.weight)
+                : Number.isFinite(profile.weight) ? profile.weight : 4.5
+            });
+          });
+
+        if (!additions.length) return;
+        const demos = state.history.filter((item) => item.demo);
+        const mergedReal = [...additions, ...realHistory]
+          .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+        state.history = [...mergedReal, ...demos];
+        persistRealTopUpHistory();
+      }
 
       function sumDurations() {
         let total = 0;
@@ -6522,9 +6571,34 @@
         });
       }
 
+      function getLastFormulaRecord(beforeTimestamp = Date.now()) {
+        return state.records
+          .filter((record) =>
+            record.type === "formula" &&
+            Number(record.amountMl) > 0 &&
+            record.at <= beforeTimestamp
+          )
+          .sort((a, b) => b.at - a.at)[0] || null;
+      }
+
+      function setBottleAmount(value) {
+        const next = Math.max(0, Math.min(300, Math.round(Number(value) || 0)));
+        elements.bottleAmountInput.value = String(next);
+        elements.bottleAmountSlider.value = String(next);
+        renderSliderWindow(elements.bottleAmountSlider);
+      }
+
       function openBottleEntry(type) {
         state.bottleType = type;
         const isFormula = type === "formula";
+        const suggested = isFormula &&
+          Number.isFinite(state.formulaSuggestedAmount) &&
+          state.formulaSuggestedAmount > 0
+          ? state.formulaSuggestedAmount
+          : null;
+        const lastFormula = isFormula ? getLastFormulaRecord() : null;
+        const defaultAmount = suggested ??
+          (lastFormula ? Math.round(Number(lastFormula.amountMl)) : 90);
         elements.bottlePageHeading.textContent = "直接记录奶量";
         elements.bottlePageSubtitle.textContent = isFormula
           ? "已经知道实际喝了多少，直接记在这里。"
@@ -6536,9 +6610,8 @@
           ? "这里记录的是冲好后实际喝掉的配方奶量，不是奶粉克数。"
           : "记录的是这一瓶母乳实际喝了多少毫升。";
         elements.formulaEstimateEntry.hidden = !isFormula;
-        elements.bottleAmountInput.value = "";
-        elements.bottleAmountSlider.value = "90";
-        renderSliderWindow(elements.bottleAmountSlider);
+        setBottleAmount(defaultAmount);
+        state.formulaSuggestedAmount = null;
         state.bottleAt = roundToMinute(Date.now());
         elements.bottleTimeText.textContent = formatPickerButtonTime(state.bottleAt);
         showView("bottle");
@@ -6546,9 +6619,8 @@
 
       function saveBottleRecord() {
         const amount = Number(elements.bottleAmountInput.value.trim());
-        if (!Number.isFinite(amount) || amount <= 0 || amount > 500) {
-          showToast("请填写 1–500 ml 的奶量");
-          elements.bottleAmountInput.focus();
+        if (!Number.isFinite(amount) || amount <= 0 || amount > 300) {
+          showToast("请滑动选择 1–300 ml 的奶量");
           return;
         }
         const rounded = Math.round(amount);
@@ -7406,7 +7478,6 @@
 
       const SLIDER_LABEL_TARGETS = {
         bottleAmountSlider: "bottleAmountInput",
-        formulaActualSlider: "formulaActualAmount",
         editAmountSlider: "editAmountInput",
         editTopUpSlider: "editTopUpInput"
       };
@@ -7417,6 +7488,8 @@
         const min = Number(slider.min) || 0;
         const max = Number(slider.max) || 240;
         const current = Number(slider.value) || 0;
+        const output = target ? document.querySelector(`[data-amount-output="${target}"]`) : null;
+        if (output) output.textContent = String(current);
         if (scale) {
           scale.replaceChildren();
           for (let offset = -20; offset <= 20; offset += 5) {
@@ -8394,17 +8467,69 @@
           `${lastRecord.cue && CUE_LABELS[lastRecord.cue] ? `，当时${CUE_LABELS[lastRecord.cue]}` : ""}。`;
 
         if (matches.length < 2) {
+          const currentCue = state.formulaCue || "unsure";
+          const currentCueText = state.formulaCue ? `现在${CUE_LABELS[state.formulaCue]}` : "现在状态未记录";
+          const durationSignal = Math.min(1, Math.sqrt(Math.max(0, features.effectiveSec) / 600));
+          const continuitySignal = Math.min(1, features.longestEffectiveSec / 300);
+          const ratioSignal = Math.max(0, Math.min(1, features.ratio));
+          let intakeRatio =
+            durationSignal * 0.55 +
+            continuitySignal * 0.25 +
+            ratioSignal * 0.20;
+          if (features.sides === 2) intakeRatio += 0.05;
+          if (features.cryingSec > Math.max(20, features.effectiveSec * 0.35)) intakeRatio -= 0.08;
+          if (currentCue === "satisfied") intakeRatio += 0.15;
+          if (currentCue === "still-hungry") intakeRatio -= 0.08;
+          if (currentCue === "crying") intakeRatio -= 0.16;
+          if (currentCue === "unsure") intakeRatio -= 0.02;
+          intakeRatio -= Math.min(0.18, Math.max(0, features.sinceLastFeedMin) / 180 * 0.18);
+          intakeRatio = Math.max(0.05, Math.min(0.92, intakeRatio));
+
+          const targetMid = (plan.low + plan.high) / 2;
+          const remaining = Math.max(0, targetMid * (1 - intakeRatio));
+          const cueFactor = {
+            satisfied: 0.25,
+            "still-hungry": 0.55,
+            crying: 0.30,
+            unsure: 0.45
+          }[currentCue];
+          const cap = Math.min(45, Math.max(15, floorTo15(plan.high * 0.4)));
+          const suggested = currentCue === "satisfied"
+            ? 0
+            : Math.max(15, Math.min(cap, roundTo15(remaining * cueFactor)));
+          const basis =
+            `${lastFeedSummary} 宝宝每餐参考 ${perFeedText}，${currentCueText}。` +
+            "相似历史不足 2 条，先按上次亲喂、间隔和当前状态给出保守试喂量，不要求喝完。";
+
+          if (currentCue === "satisfied") {
+            return {
+              kind: "value",
+              title: "通常可以先不喝",
+              explanation: "宝宝现在满足放松，这一顿通常可以先不冲；如果之后又出现明显找奶信号，可以先试 15 ml。",
+              basis,
+              saveText: "通常可以先不喝（待历史校准）",
+              matches,
+              lastRecord,
+              features,
+              hideHistory: true,
+              suggested: 0
+            };
+          }
+
+          const cueNote = currentCue === "crying"
+            ? "哭闹不一定都是饿，先安抚并排查尿布、胀气、困倦；仍表现找奶时再少量试喂。"
+            : "先冲这个量，不要求喝完；宝宝转开、闭嘴或推开就停。";
           return {
-            ...resultMessage(
-              "历史记录较少，暂时不好预估",
-              "可以先少补一些，并保持记录，后续会越估越准。",
-              `${lastFeedSummary} 当前没有足够相似的历史补奶记录。`
-            ),
-            allowFeedback: true,
-            hideHistory: true,
+            kind: "value",
+            title: `建议先冲 ${suggested} ml`,
+            explanation: `按上次亲喂 ${formatTime(features.effectiveSec)}、间隔 ${gapText} 和当前状态估算。${cueNote}`,
+            basis,
+            saveText: `建议先冲 ${suggested} ml（待历史校准）`,
             matches,
             lastRecord,
-            features
+            features,
+            hideHistory: true,
+            suggested
           };
         }
 
@@ -8436,7 +8561,8 @@
             saveText: `通常可以先不喝（相似历史参考 ${rangeText}）`,
             matches,
             lastRecord,
-            features
+            features,
+            suggested
           };
         }
 
@@ -8451,7 +8577,8 @@
           saveText: `建议先冲 ${suggested} ml（相似历史 ${rangeText}）`,
           matches,
           lastRecord,
-          features
+          features,
+          suggested
         };
       }
 
@@ -8508,12 +8635,6 @@
           button.classList.toggle("is-selected", selected);
           button.setAttribute("aria-pressed", String(selected));
         });
-        elements.formulaOutcomeButtons.forEach((button) => {
-          const selected = state.formulaOutcome === button.dataset.formulaOutcome;
-          button.classList.toggle("is-selected", selected);
-          button.setAttribute("aria-pressed", String(selected));
-        });
-
         const result = estimateFormulaTopUp(referenceTime);
         state.formulaResult = result;
         elements.formulaResultValue.textContent = result.title;
@@ -8533,61 +8654,26 @@
 
       function openFormulaEstimate() {
         state.formulaCue = null;
-        state.formulaOutcome = null;
         state.formulaAt = roundToMinute(Date.now());
-        elements.formulaActualAmount.value = "";
-        elements.formulaActualSlider.value = "90";
-        renderSliderWindow(elements.formulaActualSlider);
         renderFormulaEstimate();
         showView("formula-estimate");
       }
 
-      function saveFormulaEstimate() {
-        const raw = elements.formulaActualAmount.value.trim();
-        const amount = Number(raw);
-        if (!Number.isFinite(amount) || amount <= 0 || amount > 300) {
-          showToast("请填写实际喝了多少 ml 配方奶");
-          elements.formulaActualAmount.focus();
-          return;
-        }
-
-        const consumed = Math.round(amount);
-        const nowTs = state.formulaAt || Date.now();
-        const lastRecord = getLastDirectRecord(nowTs);
-        if (lastRecord) {
-          const features = getFormulaFeedFeatures(lastRecord, nowTs);
-          state.history.unshift({
-            id: `real-${nowTs}`,
-            demo: false,
-            createdAt: nowTs,
-            daysAgo: 0,
-            effectiveSec: features.effectiveSec,
-            totalSec: features.totalSec,
-            ratio: features.ratio,
-            longestEffectiveSec: features.longestEffectiveSec,
-            sides: features.sides,
-            cryingSec: features.cryingSec,
-            cue: state.formulaCue || lastRecord.cue || "unsure",
-            gapMin: Math.round(features.sinceLastFeedMin),
-            consumed,
-            outcome: state.formulaOutcome || null,
-            ageDays: features.ageDays,
-            weight: features.weight
-          });
-          persistRealTopUpHistory();
-        }
-
-        addDailyRecord({
-          type: "formula",
-          amountMl: consumed,
-          at: nowTs,
-          linkedDirectId: lastRecord ? lastRecord.id : null,
-          gapMin: lastRecord ? Math.round((nowTs - lastRecord.at) / 60000) : null,
-          cue: state.formulaCue,
-          outcome: state.formulaOutcome
-        });
-        showView("home");
-        showToast(`已记录奶粉喂养 ${consumed} ml`);
+      function acceptFormulaSuggestion() {
+        const result = state.formulaResult;
+        const suggested = result &&
+          Number.isFinite(result.suggested) &&
+          result.suggested > 0
+          ? result.suggested
+          : null;
+        const feedingAt = state.formulaAt || Date.now();
+        state.formulaSuggestedAmount = suggested;
+        openBottleEntry("formula");
+        state.bottleAt = roundToMinute(feedingAt);
+        elements.bottleTimeText.textContent = formatPickerButtonTime(state.bottleAt);
+        showToast(suggested
+          ? `已带入建议量 ${suggested} ml，可按实际喝入调整`
+          : "已返回奶粉记录，可沿滑动轨道调整");
       }
 
       function calculateTopUp(plan) {
@@ -9046,28 +9132,13 @@
           : today;
         renderHome();
       });
-      elements.quickAmountButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          elements.bottleAmountInput.value = button.dataset.quickAmount;
-          elements.bottleAmountSlider.value = button.dataset.quickAmount;
-          renderSliderWindow(elements.bottleAmountSlider);
-          elements.bottleAmountInput.focus();
-        });
-      });
       elements.saveBottleButton.addEventListener("click", saveBottleRecord);
       elements.openFormulaEstimateButton.addEventListener("click", openFormulaEstimate);
-      elements.saveFormulaEstimateButton.addEventListener("click", saveFormulaEstimate);
+      elements.saveFormulaEstimateButton.addEventListener("click", acceptFormulaSuggestion);
       elements.formulaCueButtons.forEach((button) => {
         button.addEventListener("click", () => {
           const value = button.dataset.formulaCue;
           state.formulaCue = state.formulaCue === value ? null : value;
-          renderFormulaEstimate();
-        });
-      });
-      elements.formulaOutcomeButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const value = button.dataset.formulaOutcome;
-          state.formulaOutcome = state.formulaOutcome === value ? null : value;
           renderFormulaEstimate();
         });
       });
@@ -9264,7 +9335,6 @@
       });
 
       bindAmountSlider(elements.bottleAmountInput, elements.bottleAmountSlider);
-      bindAmountSlider(elements.formulaActualAmount, elements.formulaActualSlider);
 
       [
         elements.calcDoctorValue
