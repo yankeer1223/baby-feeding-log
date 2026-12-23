@@ -1780,84 +1780,6 @@
       box-shadow: 0 3px 10px rgba(97, 59, 79, 0.09);
     }
 
-    .method-choices {
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .method-choice {
-      width: 100%;
-      min-height: 57px;
-      padding: 10px 12px;
-      border: 1.5px solid rgba(111, 75, 93, 0.085);
-      border-radius: 16px;
-      color: var(--ink);
-      background: #fff;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-align: left;
-      cursor: pointer;
-      transition: transform 140ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
-    }
-
-    .method-choice:active {
-      transform: scale(0.987);
-    }
-
-    .method-choice.is-selected {
-      border-color: rgba(233, 88, 134, 0.48);
-      background: #fff4f8;
-      box-shadow: 0 8px 20px rgba(233, 88, 134, 0.09);
-    }
-
-    .method-radio {
-      width: 19px;
-      height: 19px;
-      flex: 0 0 19px;
-      border: 1.5px solid #c9bcc3;
-      border-radius: 50%;
-      background: #fff;
-      display: grid;
-      place-items: center;
-      transition: border-color 160ms ease, box-shadow 160ms ease;
-    }
-
-    .method-choice.is-selected .method-radio {
-      border-color: var(--rose);
-      box-shadow: 0 0 0 4px rgba(233, 88, 134, 0.1);
-    }
-
-    .method-choice.is-selected .method-radio::after {
-      content: "";
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--rose);
-    }
-
-    .method-copy {
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-
-    .method-copy strong {
-      display: block;
-      font-size: 13px;
-      line-height: 1.3;
-      font-weight: 700;
-    }
-
-    .method-copy small {
-      display: block;
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.35;
-    }
-
     .plan-box {
       margin-top: 13px;
       padding: 13px;
@@ -1917,32 +1839,6 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-
-    .bm-amount-wrap {
-      margin-top: 12px;
-      padding: 13px;
-      border-radius: 16px;
-      background: #fff7fa;
-      border: 1px solid rgba(233, 88, 134, 0.075);
-    }
-
-    .bm-amount-wrap label {
-      display: block;
-      margin-bottom: 7px;
-      color: var(--ink-soft);
-      font-size: 11px;
-      font-weight: 620;
-    }
-
-    .bm-unknown-note {
-      margin-top: 12px;
-      padding: 11px 12px;
-      border-radius: 14px;
-      color: #7d673f;
-      background: #fff8ec;
-      font-size: 11px;
-      line-height: 1.58;
     }
 
     .history-card {
@@ -5120,7 +5016,7 @@
             </div>
             <div>
               <h3>还需要补配方奶吗？</h3>
-              <p>按体重、月龄和本餐母乳量，估算这一餐的补奶范围。</p>
+              <p>结合宝宝月龄、体重、本餐亲喂表现和喂后状态估算。</p>
             </div>
           </div>
           <button class="outline-button" id="openCalculatorButton" type="button">
@@ -5211,64 +5107,16 @@
           </div>
         </section>
 
-        <section class="calc-card">
-          <div class="calc-card-head">
-            <div>
-              <h3><span class="step-number">3</span>本餐已经吃了多少母乳？</h3>
-              <p>只看实际量，不用“有效吃奶几分钟”折算</p>
-            </div>
-          </div>
-
-          <div class="method-choices" role="radiogroup" aria-label="本餐母乳量记录方式">
-            <button class="method-choice" type="button" role="radio" data-bm-method="bottle" aria-checked="false">
-              <span class="method-radio" aria-hidden="true"></span>
-              <span class="method-copy">
-                <strong>瓶喂母乳</strong>
-                <small>知道这瓶母乳喝了多少 ml</small>
-              </span>
-            </button>
-            <button class="method-choice" type="button" role="radio" data-bm-method="weighed" aria-checked="false">
-              <span class="method-radio" aria-hidden="true"></span>
-              <span class="method-copy">
-                <strong>亲喂称重</strong>
-                <small>用喂前、喂后体重差估算母乳量</small>
-              </span>
-            </button>
-            <button class="method-choice" type="button" role="radio" data-bm-method="unknown" aria-checked="false">
-              <span class="method-radio" aria-hidden="true"></span>
-              <span class="method-copy">
-                <strong>没法测量</strong>
-                <small>按亲喂质量、喂后状态和相似历史估算</small>
-              </span>
-            </button>
-          </div>
-
-          <div class="bm-amount-wrap" id="bmAmountWrap" hidden>
-            <label for="calcBmAmount" id="bmAmountLabel">本餐母乳量</label>
-            <span class="calc-input-wrap">
-              <input id="calcBmAmount" type="number" inputmode="decimal" min="0" max="500" step="5" placeholder="例如 40" aria-label="本餐母乳量">
-              <span>ml</span>
-            </span>
-            <input class="amount-slider" id="calcBmAmountSlider" type="range" min="0" max="240" step="5" value="40" aria-label="滑动选择本餐母乳量">
-            <div class="slider-scale" data-slider-labels="calcBmAmount"></div>
-          </div>
-
-          <div class="bm-unknown-note" id="bmUnknownNote" hidden>
-            亲喂时长不会直接换算成毫升。工具会结合本次亲喂质量、喂后状态，以及历史上相似喂养实际补了多少，给出一个先冲量。
-          </div>
-
-        </section>
-
         <div class="result-section-head">
           <span>计算结果</span>
           <h3>这一餐还需要补多少？</h3>
-          <p>结果由上面的每餐总奶量和本餐母乳共同决定。</p>
+          <p>亲喂无法直接量出毫升，结果会结合宝宝基础情况、本餐亲喂表现和相似历史估算。</p>
         </div>
 
         <section class="result-card" id="calcResultCard" aria-live="polite">
           <div class="result-label">本餐补配方奶量</div>
-          <div class="result-value is-message" id="calcResultValue">先记录本餐母乳量</div>
-          <p class="result-explanation" id="calcResultExplanation">补齐宝宝信息，再选择本餐母乳量怎么记录。</p>
+          <div class="result-value is-message" id="calcResultValue">正在估算本餐补奶量</div>
+          <p class="result-explanation" id="calcResultExplanation">宝宝资料和本次亲喂信息会自动参与估算。</p>
           <div class="result-basis" id="calcResultBasis">结果为冲好后的配方奶量，不是奶粉克数；先看宝宝饥饿和满足信号，不强迫喝完。</div>
         </section>
 
@@ -6125,12 +5973,6 @@
         calcPerFeedTarget: $("#calcPerFeedTarget"),
         calcPlanNote: $("#calcPlanNote"),
         referencePlanWarning: $("#referencePlanWarning"),
-        bmMethodButtons: $$("[data-bm-method]"),
-        bmAmountWrap: $("#bmAmountWrap"),
-        bmAmountLabel: $("#bmAmountLabel"),
-        calcBmAmount: $("#calcBmAmount"),
-        calcBmAmountSlider: $("#calcBmAmountSlider"),
-        bmUnknownNote: $("#bmUnknownNote"),
         historyCard: $("#historyCard"),
         historyTag: $("#historyTag"),
         historyPreview: $("#historyPreview"),
@@ -6187,7 +6029,6 @@
         postFeedCue: null,
         calcPlanMode: "reference",
         calcDoctorBasis: "daily",
-        calcBmMethod: null,
         topUp: null,
         formulaCue: null,
         formulaOutcome: null,
@@ -7562,7 +7403,6 @@
 
       const SLIDER_LABEL_TARGETS = {
         bottleAmountSlider: "bottleAmountInput",
-        calcBmAmountSlider: "calcBmAmount",
         formulaActualSlider: "formulaActualAmount",
         editAmountSlider: "editAmountInput",
         editTopUpSlider: "editTopUpInput"
@@ -8319,6 +8159,10 @@
       function estimateDirectTopUp(plan) {
         const cue = state.postFeedCue || "unsure";
         const cueText = state.postFeedCue ? CUE_LABELS[cue] : "未选择喂后状态";
+        const profile = getBabyProfile();
+        const planText = plan.reference
+          ? `宝宝${formatAgeFromDays(profile.ageDays)}、${profile.weight}kg、每天${profile.feeds}餐，每餐参考 ${formatMlRange(plan.low, plan.high)}`
+          : `医生计划每餐 ${Math.round(plan.low)} ml`;
 
         const matches = getHistoryMatches(cue).filter((item) => item.similarity >= 0.12).slice(0, 5);
         if (matches.length < 2) {
@@ -8326,7 +8170,7 @@
             ...resultMessage(
               "历史记录较少，暂时不好预估",
               "可以先少补一些，并保持记录，后续会越估越准。",
-              `本次已记录：有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}，${cueText}。`
+              `${planText}。本次已记录：有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}，${cueText}。`
             ),
             allowFeedback: true,
             hideHistory: true,
@@ -8355,7 +8199,7 @@
             kind: "value",
             title: "通常可以先不补",
             explanation: `相似喂养里，常见实际补奶在 ${rangeText}。但宝宝已经满足时可以为 0，不必为了凑历史再喂；如果后面又出现觅食信号，可以先试 ${suggested} ml。`,
-            basis: `本次有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}、占 ${Math.round(getCurrentFeedFeatures().ratio * 100)}%、喂后满足。最相似的 ${matches.length} 次历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。这是试喂量，不要求喝完。`,
+            basis: `${planText}。本次有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}、占 ${Math.round(getCurrentFeedFeatures().ratio * 100)}%、喂后满足。最相似的 ${matches.length} 次历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。这是试喂量，不要求喝完。`,
             saveText: `通常可先不补（相似历史参考 ${rangeText}）`,
             matches,
             suggested,
@@ -8370,7 +8214,7 @@
           kind: "value",
           title: `建议先冲 ${suggested} ml`,
           explanation: `最相似的 ${matches.length} 次补奶，实际喝入常见在 ${rangeText}。${cueNote}`,
-          basis: `本次有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}、占 ${Math.round(getCurrentFeedFeatures().ratio * 100)}%、${getCurrentFeedFeatures().sides === 2 ? "双侧" : "单侧"}、${cueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
+          basis: `${planText}。本次有效吃奶 ${formatTime(getCurrentFeedFeatures().effectiveSec)}、占 ${Math.round(getCurrentFeedFeatures().ratio * 100)}%、${getCurrentFeedFeatures().sides === 2 ? "双侧" : "单侧"}、${cueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
           saveText: `建议先冲 ${suggested} ml（相似历史 ${rangeText}）`,
           matches,
           suggested,
@@ -8676,81 +8520,14 @@
       }
 
       function calculateTopUp(plan) {
-        const method = state.calcBmMethod;
-        const perFeedText = plan.valid
-          ? plan.reference
-            ? formatMlRange(plan.low, plan.high)
-            : `${Math.round(plan.low)} ml`
-          : "";
-
         if (!plan.valid) {
           return resultMessage("先完善宝宝信息", plan.warning, "结果会显示为冲好后的配方奶量，不是奶粉克数。");
         }
-
-        if (!method) {
-          return resultMessage(
-            "先记录本餐母乳量",
-            "选择瓶喂、亲喂称重，或者选择“无法测量”。亲喂时长不会被当作毫升数。",
-            `这一餐每餐参考：${perFeedText}。`
-          );
-        }
-
-        if (method === "unknown") {
-          return estimateDirectTopUp(plan);
-        }
-
-        const raw = elements.calcBmAmount.value.trim();
-        const amount = Number(raw);
-        if (raw === "" || !Number.isFinite(amount) || amount < 0 || amount > 500) {
-          const basis = plan.reference
-            ? `每餐参考 ${perFeedText}。`
-            : `医生计划每餐 ${Math.round(plan.low)} ml。`;
-          return resultMessage(
-            "填一下母乳量",
-            "输入本餐已经吃到的母乳毫升数，才能从每餐目标里扣掉。",
-            `${basis} 亲喂称重法用“喂后体重 − 喂前体重”，差值约为毫升数。`
-          );
-        }
-
-        const breastMilk = Math.max(0, Math.round(amount));
-        const lowNeed = Math.max(0, plan.low - breastMilk);
-        const highNeed = Math.max(0, plan.high - breastMilk);
-        let displayNeed;
-        let saveText;
-
-        if (plan.exact) {
-          const amountNeeded = Math.round(lowNeed);
-          displayNeed = amountNeeded > 0 ? `约 ${amountNeeded} ml` : "0 ml";
-          saveText = displayNeed;
-        } else {
-          displayNeed = formatMlRange(lowNeed, highNeed);
-          displayNeed = displayNeed === "0 ml" ? displayNeed : `约 ${displayNeed}`;
-          saveText = displayNeed;
-        }
-
-        let explanation;
-        if (highNeed <= 0) {
-          explanation = "已知母乳量已经达到这一餐的参考范围，通常不需要再补配方奶；如果宝宝已经满足，不用为了凑数字再喂。";
-        } else if (lowNeed <= 0) {
-          explanation = "如果宝宝已经满足，本餐可以为 0；只有仍然明显找奶时，才在这个范围内少量补，不强迫喝完。";
-        } else {
-          explanation = "这是冲好后需要补的配方奶范围；先看宝宝的饥饿和满足信号，不强迫喝完。";
-        }
-
-        const basisPrefix = plan.reference
-          ? `每餐参考 ${perFeedText} − 已知母乳 ${breastMilk} ml`
-          : `医生计划每餐 ${Math.round(plan.low)} ml − 已知母乳 ${breastMilk} ml`;
-        return {
-          kind: "value",
-          title: displayNeed,
-          explanation,
-          basis: `${basisPrefix} → 本餐缺口 ${saveText}。这是冲好后的配方奶量，不是奶粉克数。`,
-          saveText
-        };
+        return estimateDirectTopUp(plan);
       }
 
       function renderHistoryPreview(matches = [], hide = false) {
-        const visible = state.calcBmMethod === "unknown" && !hide;
+        const visible = !hide;
         elements.historyCard.hidden = !visible;
         if (!visible) return;
 
@@ -8894,9 +8671,7 @@
         const sums = summarizeDurations(state.summary.durations);
         renderBabyProfileCard();
         elements.calcContextEffective.textContent = formatTime(sums.effective);
-        elements.calcContextExtra.textContent = state.calcBmMethod === "unknown"
-          ? "用亲喂质量 + 历史补奶估算"
-          : "亲喂时长不等于毫升";
+        elements.calcContextExtra.textContent = "用亲喂质量 + 基础情况 + 历史补奶估算";
 
         elements.planModeButtons.forEach((button) => {
           const selected = state.calcPlanMode === button.dataset.planMode;
@@ -8930,20 +8705,6 @@
             elements.referencePlanWarning.hidden = false;
             elements.referencePlanWarning.textContent = plan.warning;
           }
-        }
-
-        elements.bmMethodButtons.forEach((button) => {
-          const selected = state.calcBmMethod === button.dataset.bmMethod;
-          button.classList.toggle("is-selected", selected);
-          button.setAttribute("aria-checked", String(selected));
-        });
-        const needsAmount = state.calcBmMethod === "bottle" || state.calcBmMethod === "weighed";
-        elements.bmAmountWrap.hidden = !needsAmount;
-        elements.bmUnknownNote.hidden = state.calcBmMethod !== "unknown";
-        if (state.calcBmMethod === "bottle") {
-          elements.bmAmountLabel.textContent = "本餐瓶喂母乳量";
-        } else if (state.calcBmMethod === "weighed") {
-          elements.bmAmountLabel.textContent = "称重估算的母乳量（喂后 − 喂前）";
         }
 
         const result = calculateTopUp(plan);
@@ -9115,11 +8876,7 @@
       function resetCalculatorForm() {
         state.calcPlanMode = "reference";
         state.calcDoctorBasis = "daily";
-        state.calcBmMethod = null;
         elements.calcDoctorValue.value = "";
-        elements.calcBmAmount.value = "";
-        elements.calcBmAmountSlider.value = "40";
-        renderSliderWindow(elements.calcBmAmountSlider);
       }
 
       let currentLastFeedText = "上次：右侧 · 2小时48分前";
@@ -9434,7 +9191,6 @@
       });
 
       bindAmountSlider(elements.bottleAmountInput, elements.bottleAmountSlider);
-      bindAmountSlider(elements.calcBmAmount, elements.calcBmAmountSlider, renderCalculator);
       bindAmountSlider(elements.formulaActualAmount, elements.formulaActualSlider);
 
       [
@@ -9454,13 +9210,6 @@
       elements.doctorBasisButtons.forEach((button) => {
         button.addEventListener("click", () => {
           state.calcDoctorBasis = button.dataset.doctorBasis;
-          renderCalculator();
-        });
-      });
-
-      elements.bmMethodButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          state.calcBmMethod = button.dataset.bmMethod;
           renderCalculator();
         });
       });
