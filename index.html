@@ -7914,6 +7914,14 @@
         return Math.max(0, Math.round(value / 5) * 5);
       }
 
+      function roundTo15(value) {
+        return Math.max(0, Math.round(value / 15) * 15);
+      }
+
+      function floorTo15(value) {
+        return Math.max(0, Math.floor(value / 15) * 15);
+      }
+
       function formatMlRange(low, high) {
         const a = roundTo5(low);
         const b = roundTo5(high);
@@ -8193,10 +8201,10 @@
             crying: 0.30,
             unsure: 0.45
           }[cue];
-          const cap = Math.min(45, Math.max(15, roundTo5(plan.high * 0.4)));
+          const cap = Math.min(45, Math.max(15, floorTo15(plan.high * 0.4)));
           const suggested = cue === "satisfied"
             ? 0
-            : Math.max(15, Math.min(cap, roundTo5(remaining * cueFactor)));
+            : Math.max(15, Math.min(cap, roundTo15(remaining * cueFactor)));
           const historyNote = matches.length
             ? `目前只有 ${matches.length} 条相近历史，暂不足以直接套用`
             : "相似历史不足 2 条";
@@ -8245,10 +8253,12 @@
           crying: 0.82,
           unsure: 0.5
         };
-        const capHigh = plan.reference ? roundTo5(plan.high) : Math.round(plan.high);
-        let low = Math.min(roundTo5(weightedQuantile(matches, 0.25)), capHigh);
-        let high = Math.min(roundTo5(weightedQuantile(matches, 0.75)), capHigh);
-        let suggested = Math.min(roundTo5(weightedQuantile(matches, quantileByCue[cue])), capHigh);
+        const capHigh = plan.reference
+          ? Math.max(15, floorTo15(plan.high))
+          : Math.max(15, roundTo15(plan.high));
+        let low = Math.max(15, Math.min(roundTo15(weightedQuantile(matches, 0.25)), capHigh));
+        let high = Math.max(15, Math.min(roundTo15(weightedQuantile(matches, 0.75)), capHigh));
+        let suggested = Math.max(15, Math.min(roundTo15(weightedQuantile(matches, quantileByCue[cue])), capHigh));
         if (high < low) high = low;
         suggested = Math.max(low, Math.min(high, suggested));
         const rangeText = low === high ? `${low} ml` : `${low}–${high} ml`;
@@ -8406,10 +8416,10 @@
         };
         const gapShift = Math.min(0.22, features.sinceLastFeedMin / 180 * 0.22);
         const targetQuantile = Math.min(0.92, quantileByCue[cue] + gapShift);
-        const capHigh = roundTo5(plan.high);
-        let low = Math.min(roundTo5(weightedQuantile(matches, 0.25)), capHigh);
-        let high = Math.min(roundTo5(weightedQuantile(matches, 0.75)), capHigh);
-        let suggested = Math.min(roundTo5(weightedQuantile(matches, targetQuantile)), capHigh);
+        const capHigh = Math.max(15, floorTo15(plan.high));
+        let low = Math.max(15, Math.min(roundTo15(weightedQuantile(matches, 0.25)), capHigh));
+        let high = Math.max(15, Math.min(roundTo15(weightedQuantile(matches, 0.75)), capHigh));
+        let suggested = Math.max(15, Math.min(roundTo15(weightedQuantile(matches, targetQuantile)), capHigh));
         if (high < low) high = low;
         suggested = Math.max(low, Math.min(high, suggested));
         const rangeText = low === high ? `${low} ml` : `${low}–${high} ml`;
