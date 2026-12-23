@@ -4402,6 +4402,7 @@
     }
 
     .time-picker-wheels {
+      position: relative;
       margin-top: 13px;
       padding: 10px 8px 8px;
       border-radius: 22px;
@@ -4411,50 +4412,94 @@
       gap: 8px;
     }
 
+    .time-picker-wheels::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      left: 14px;
+      right: 14px;
+      top: 98px;
+      height: 44px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #f4edf2, #f8f1f5);
+      box-shadow: inset 0 0 0 1px rgba(114, 76, 96, 0.05);
+      pointer-events: none;
+    }
+
     .time-picker-column {
+      position: relative;
+      z-index: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      touch-action: none;
       user-select: none;
     }
 
-    .picker-adjacent {
+    .picker-scroll {
       width: 100%;
-      height: 42px;
-      padding: 0;
-      border: 0;
-      color: #bcadb5;
-      background: transparent;
+      height: 220px;
+      padding: 88px 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+      mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+    }
+
+    .picker-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .picker-option {
+      width: 100%;
+      height: 44px;
+      color: #b7a7b0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: center;
       font-size: 18px;
-      font-weight: 600;
+      line-height: 1;
+      font-weight: 620;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.58;
+      transform: translateZ(0);
       cursor: pointer;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
     }
 
-    .picker-selected {
-      width: 100%;
-      height: 52px;
-      border-radius: 18px;
+    .picker-option.is-selected {
       color: var(--ink);
-      background: #f0ecf2;
-      display: grid;
-      place-items: center;
-      font-size: 27px;
-      font-weight: 750;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
+      font-size: 26px;
+      font-weight: 780;
+      opacity: 1;
     }
 
-    .time-picker-column[data-picker-column="date"] .picker-selected {
+    .time-picker-column[data-picker-column="date"] .picker-option {
+      font-size: 15px;
+    }
+
+    .time-picker-column[data-picker-column="date"] .picker-option.is-selected {
       font-size: 19px;
       letter-spacing: -0.02em;
     }
 
+    .picker-option.is-ticking {
+      animation: picker-tick 110ms ease-out;
+    }
+
+    @keyframes picker-tick {
+      45% {
+        transform: scale(1.08);
+      }
+    }
+
     .time-picker-column > span {
-      margin-top: 7px;
+      margin-top: 4px;
       color: var(--muted);
       font-size: 9.5px;
       font-weight: 600;
@@ -5599,21 +5644,15 @@
         </div>
         <div class="time-picker-wheels">
           <div class="time-picker-column" data-picker-column="date">
-            <button class="picker-adjacent previous" type="button" data-picker-delta="-1"></button>
-            <div class="picker-selected"></div>
-            <button class="picker-adjacent next" type="button" data-picker-delta="1"></button>
+            <div class="picker-scroll" role="listbox" tabindex="0" aria-label="日期"></div>
             <span>日期</span>
           </div>
           <div class="time-picker-column" data-picker-column="hour">
-            <button class="picker-adjacent previous" type="button" data-picker-delta="-1"></button>
-            <div class="picker-selected"></div>
-            <button class="picker-adjacent next" type="button" data-picker-delta="1"></button>
+            <div class="picker-scroll" role="listbox" tabindex="0" aria-label="小时"></div>
             <span>时</span>
           </div>
           <div class="time-picker-column" data-picker-column="minute">
-            <button class="picker-adjacent previous" type="button" data-picker-delta="-1"></button>
-            <div class="picker-selected"></div>
-            <button class="picker-adjacent next" type="button" data-picker-delta="1"></button>
+            <div class="picker-scroll" role="listbox" tabindex="0" aria-label="分钟"></div>
             <span>分</span>
           </div>
         </div>
@@ -7690,25 +7729,262 @@
         return String(date.getMinutes()).padStart(2, "0");
       }
 
-      function renderTimePicker() {
+      const TIME_PICKER_ROW_HEIGHT = 44;
+      let lastTimePickerFeedbackAt = 0;
+
+      function buildDatePickerOptions() {
+        const options = [];
+        const cursor = new Date(state.timePickerMin);
+        cursor.setHours(0, 0, 0, 0);
+        const end = new Date(state.timePickerMax);
+        end.setHours(0, 0, 0, 0);
+        while (cursor <= end && options.length <= 366) {
+          const value = cursor.getTime();
+          options.push({ value, label: formatPickerColumnValue(value, "date") });
+          cursor.setDate(cursor.getDate() + 1);
+        }
+        return options;
+      }
+
+      function buildHourPickerOptions() {
+        const selected = new Date(state.timePickerTimestamp);
+        const minDate = new Date(state.timePickerMin);
+        const maxDate = new Date(state.timePickerMax);
+        const selectedDay = localDateKey(state.timePickerTimestamp);
+        const minHour = selectedDay === localDateKey(state.timePickerMin) ? minDate.getHours() : 0;
+        const maxHour = selectedDay === localDateKey(state.timePickerMax) ? maxDate.getHours() : 23;
+        const options = [];
+        for (let hour = minHour; hour <= maxHour; hour += 1) {
+          options.push({ value: hour, label: String(hour).padStart(2, "0") });
+        }
+        return options;
+      }
+
+      function buildMinutePickerOptions() {
+        const selected = new Date(state.timePickerTimestamp);
+        const minDate = new Date(state.timePickerMin);
+        const maxDate = new Date(state.timePickerMax);
+        const selectedDay = localDateKey(state.timePickerTimestamp);
+        const sameMinHour =
+          selectedDay === localDateKey(state.timePickerMin) &&
+          selected.getHours() === minDate.getHours();
+        const sameMaxHour =
+          selectedDay === localDateKey(state.timePickerMax) &&
+          selected.getHours() === maxDate.getHours();
+        const minMinute = sameMinHour ? minDate.getMinutes() : 0;
+        const maxMinute = sameMaxHour ? maxDate.getMinutes() : 59;
+        const options = [];
+        for (let minute = minMinute; minute <= maxMinute; minute += 1) {
+          options.push({ value: minute, label: String(minute).padStart(2, "0") });
+        }
+        return options;
+      }
+
+      function buildTimePickerOptions(columnKey) {
+        if (columnKey === "date") return buildDatePickerOptions();
+        if (columnKey === "hour") return buildHourPickerOptions();
+        return buildMinutePickerOptions();
+      }
+
+      function selectedTimePickerValue(columnKey) {
         const timestamp = state.timePickerTimestamp;
-        elements.timePickerColumns.forEach((column) => {
-          const key = column.dataset.pickerColumn;
-          const previousRaw = rawShiftPickerTimestamp(timestamp, key, -1);
-          const nextRaw = rawShiftPickerTimestamp(timestamp, key, 1);
-          const previousValid = previousRaw >= state.timePickerMin && previousRaw <= state.timePickerMax;
-          const nextValid = nextRaw >= state.timePickerMin && nextRaw <= state.timePickerMax;
-          const previous = clampPickerTimestamp(previousRaw, state.timePickerMin, state.timePickerMax);
-          const next = clampPickerTimestamp(nextRaw, state.timePickerMin, state.timePickerMax);
-          const previousButton = $(".picker-adjacent.previous", column);
-          const nextButton = $(".picker-adjacent.next", column);
-          const selected = $(".picker-selected", column);
-          previousButton.textContent = previousValid ? formatPickerColumnValue(previous, key) : "";
-          previousButton.disabled = !previousValid;
-          selected.textContent = formatPickerColumnValue(timestamp, key);
-          nextButton.textContent = nextValid ? formatPickerColumnValue(next, key) : "";
-          nextButton.disabled = !nextValid;
+        const date = new Date(timestamp);
+        if (columnKey === "date") {
+          date.setHours(0, 0, 0, 0);
+          return date.getTime();
+        }
+        return columnKey === "hour" ? date.getHours() : date.getMinutes();
+      }
+
+      function setTimePickerColumn(column) {
+        const key = column.dataset.pickerColumn;
+        const scroll = column._scroll || $(".picker-scroll", column);
+        const options = buildTimePickerOptions(key);
+        const selectedValue = selectedTimePickerValue(key);
+        let selectedIndex = options.findIndex((option) => option.value === selectedValue);
+        if (selectedIndex < 0) selectedIndex = 0;
+
+        const fragment = document.createDocumentFragment();
+        options.forEach((option, index) => {
+          const node = document.createElement("div");
+          node.className = `picker-option${index === selectedIndex ? " is-selected" : ""}`;
+          node.dataset.index = String(index);
+          node.textContent = option.label;
+          node.setAttribute("role", "option");
+          node.setAttribute("aria-selected", String(index === selectedIndex));
+          fragment.appendChild(node);
         });
+        scroll.replaceChildren(fragment);
+        column._scroll = scroll;
+        column._options = options;
+        column._selectedIndex = selectedIndex;
+        column._userActive = false;
+        scroll.scrollTop = selectedIndex * TIME_PICKER_ROW_HEIGHT;
+      }
+
+      function triggerTimePickerFeedback(column) {
+        const now = performance.now();
+        if (now - lastTimePickerFeedbackAt < 38) return;
+        lastTimePickerFeedbackAt = now;
+        try {
+          if (typeof navigator.vibrate === "function") navigator.vibrate(6);
+        } catch (error) {
+          // 不支持或系统禁用震动时，继续使用中心刻度轻弹反馈。
+        }
+        const selected = column._scroll && column._scroll.querySelector(".picker-option.is-selected");
+        if (!selected) return;
+        selected.classList.remove("is-ticking");
+        void selected.offsetWidth;
+        selected.classList.add("is-ticking");
+        window.setTimeout(() => selected.classList.remove("is-ticking"), 120);
+      }
+
+      function commitTimePickerColumn(column, { haptic = false, snap = false, rebuildDependents = false } = {}) {
+        if (!column._scroll || !Array.isArray(column._options) || !column._options.length) return;
+        const key = column.dataset.pickerColumn;
+        const scroll = column._scroll;
+        const nextIndex = Math.max(
+          0,
+          Math.min(column._options.length - 1, Math.round(scroll.scrollTop / TIME_PICKER_ROW_HEIGHT))
+        );
+        const changed = nextIndex !== column._selectedIndex;
+        if (changed) {
+          const previousNode = column._options[column._selectedIndex] &&
+            scroll.children[column._selectedIndex];
+          const nextNode = scroll.children[nextIndex];
+          if (previousNode) {
+            previousNode.classList.remove("is-selected");
+            previousNode.setAttribute("aria-selected", "false");
+          }
+          if (nextNode) {
+            nextNode.classList.add("is-selected");
+            nextNode.setAttribute("aria-selected", "true");
+          }
+          column._selectedIndex = nextIndex;
+          const value = column._options[nextIndex].value;
+          const nextDate = new Date(state.timePickerTimestamp);
+          if (key === "date") {
+            const picked = new Date(value);
+            nextDate.setFullYear(picked.getFullYear(), picked.getMonth(), picked.getDate());
+          } else if (key === "hour") {
+            nextDate.setHours(value);
+          } else {
+            nextDate.setMinutes(value);
+          }
+          state.timePickerTimestamp = clampPickerTimestamp(
+            nextDate.getTime(),
+            state.timePickerMin,
+            state.timePickerMax
+          );
+          if (haptic && column._userActive) triggerTimePickerFeedback(column);
+        }
+
+        if (snap) {
+          const target = nextIndex * TIME_PICKER_ROW_HEIGHT;
+          if (Math.abs(scroll.scrollTop - target) > 0.5) scroll.scrollTop = target;
+        }
+
+        if (rebuildDependents) {
+          if (key === "date") {
+            const hourColumn = elements.timePickerColumns.find((item) => item.dataset.pickerColumn === "hour");
+            const minuteColumn = elements.timePickerColumns.find((item) => item.dataset.pickerColumn === "minute");
+            if (hourColumn) setTimePickerColumn(hourColumn);
+            if (minuteColumn) setTimePickerColumn(minuteColumn);
+          } else if (key === "hour") {
+            const minuteColumn = elements.timePickerColumns.find((item) => item.dataset.pickerColumn === "minute");
+            if (minuteColumn) setTimePickerColumn(minuteColumn);
+          }
+        }
+      }
+
+      function scheduleTimePickerSettlement(column) {
+        window.clearTimeout(column._settleTimer);
+        column._settleTimer = window.setTimeout(() => {
+          if (!column._userActive) return;
+          commitTimePickerColumn(column, {
+            haptic: false,
+            snap: true,
+            rebuildDependents: true
+          });
+          column._userActive = false;
+        }, 110);
+      }
+
+      function finalizeAllTimePickerColumns() {
+        ["date", "hour", "minute"].forEach((key) => {
+          const column = elements.timePickerColumns.find((item) => item.dataset.pickerColumn === key);
+          if (!column) return;
+          window.clearTimeout(column._settleTimer);
+          commitTimePickerColumn(column, {
+            haptic: false,
+            snap: true,
+            rebuildDependents: true
+          });
+          column._userActive = false;
+        });
+      }
+
+      function setupTimePickerWheels() {
+        elements.timePickerColumns.forEach((column) => {
+          if (column._wheelReady) return;
+          const scroll = $(".picker-scroll", column);
+          column._scroll = scroll;
+          column._options = [];
+          column._selectedIndex = 0;
+          column._userActive = false;
+          column._wheelReady = true;
+
+          let frameId = null;
+          scroll.addEventListener("pointerdown", () => {
+            column._userActive = true;
+          }, { passive: true });
+          scroll.addEventListener("wheel", () => {
+            column._userActive = true;
+          }, { passive: true });
+          scroll.addEventListener("scroll", () => {
+            if (frameId !== null) return;
+            frameId = requestAnimationFrame(() => {
+              frameId = null;
+              commitTimePickerColumn(column, { haptic: true });
+              scheduleTimePickerSettlement(column);
+            });
+          }, { passive: true });
+          scroll.addEventListener("click", (event) => {
+            const option = event.target.closest(".picker-option");
+            if (!option) return;
+            const index = Number(option.dataset.index);
+            if (!Number.isInteger(index) || index === column._selectedIndex) return;
+            column._userActive = true;
+            scroll.scrollTo({
+              top: index * TIME_PICKER_ROW_HEIGHT,
+              behavior: "smooth"
+            });
+          });
+          scroll.addEventListener("keydown", (event) => {
+            const key = column.dataset.pickerColumn;
+            let delta = 0;
+            if (event.key === "ArrowUp") delta = -1;
+            if (event.key === "ArrowDown") delta = 1;
+            if (event.key === "PageUp") delta = -5;
+            if (event.key === "PageDown") delta = 5;
+            if (event.key === "Home") {
+              delta = -column._selectedIndex;
+            }
+            if (event.key === "End") {
+              delta = column._options.length - 1 - column._selectedIndex;
+            }
+            if (!delta) return;
+            event.preventDefault();
+            column._userActive = true;
+            adjustTimePicker(key, delta);
+            column._userActive = false;
+          });
+        });
+      }
+
+      function renderTimePicker() {
+        setupTimePickerWheels();
+        elements.timePickerColumns.forEach(setTimePickerColumn);
       }
 
       function openTimePicker(title, timestamp, callback, options = {}) {
@@ -7724,11 +8000,15 @@
         );
         state.timePickerCallback = callback;
         elements.timePickerTitle.textContent = title;
-        renderTimePicker();
         elements.timePickerOverlay.hidden = false;
+        renderTimePicker();
       }
 
       function closeTimePicker() {
+        elements.timePickerColumns.forEach((column) => {
+          window.clearTimeout(column._settleTimer);
+          column._userActive = false;
+        });
         state.timePickerCallback = null;
         state.timePickerMin = null;
         state.timePickerMax = null;
@@ -7740,6 +8020,8 @@
         if (next === state.timePickerTimestamp) return;
         state.timePickerTimestamp = next;
         renderTimePicker();
+        const column = elements.timePickerColumns.find((item) => item.dataset.pickerColumn === columnKey);
+        if (column) triggerTimePickerFeedback(column);
       }
 
       function manualStartTimestamp() {
@@ -9290,6 +9572,7 @@
       });
       elements.timePickerCancelButton.addEventListener("click", closeTimePicker);
       elements.timePickerConfirmButton.addEventListener("click", () => {
+        finalizeAllTimePickerColumns();
         const callback = state.timePickerCallback;
         const timestamp = state.timePickerTimestamp;
         closeTimePicker();
@@ -9298,32 +9581,7 @@
       elements.timePickerOverlay.addEventListener("click", (event) => {
         if (event.target === elements.timePickerOverlay) closeTimePicker();
       });
-      elements.timePickerColumns.forEach((column) => {
-        const key = column.dataset.pickerColumn;
-        column.querySelectorAll("[data-picker-delta]").forEach((button) => {
-          button.addEventListener("click", () => {
-            adjustTimePicker(key, Number(button.dataset.pickerDelta));
-          });
-        });
-        let startY = null;
-        column.addEventListener("pointerdown", (event) => {
-          if (event.target.closest("button")) return;
-          startY = event.clientY;
-        });
-        column.addEventListener("pointerup", (event) => {
-          if (startY === null) return;
-          const delta = Math.round((startY - event.clientY) / 24);
-          startY = null;
-          if (delta !== 0) adjustTimePicker(key, delta);
-        });
-        column.addEventListener("pointercancel", () => {
-          startY = null;
-        });
-        column.addEventListener("wheel", (event) => {
-          event.preventDefault();
-          adjustTimePicker(key, event.deltaY < 0 ? 1 : -1);
-        }, { passive: false });
-      });
+      setupTimePickerWheels();
 
       elements.postFeedButtons.forEach((button) => {
         button.addEventListener("click", () => {
