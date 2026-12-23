@@ -3324,6 +3324,68 @@
       background: rgba(255, 255, 255, 0.7);
     }
 
+    .active-feed-float {
+      position: absolute;
+      z-index: 14;
+      left: 18px;
+      right: 18px;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      min-height: 58px;
+      padding: 9px 11px 9px 13px;
+      border: 1px solid rgba(233, 88, 134, 0.2);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255, 248, 251, 0.96);
+      box-shadow: 0 14px 32px rgba(153, 68, 103, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      backdrop-filter: blur(18px);
+    }
+
+    .active-feed-pulse {
+      width: 12px;
+      height: 12px;
+      flex: 0 0 12px;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 0 6px rgba(233, 88, 134, 0.12);
+      animation: pulse-dot 1.8s ease-in-out infinite;
+    }
+
+    .active-feed-copy {
+      min-width: 0;
+      flex: 1 1 auto;
+      text-align: left;
+    }
+
+    .active-feed-copy strong {
+      display: block;
+      font-size: 12.5px;
+      line-height: 1.25;
+      font-weight: 720;
+    }
+
+    .active-feed-copy small {
+      display: block;
+      margin-top: 2px;
+      color: var(--rose-deep);
+      font-size: 12px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .active-feed-open {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--rose);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
     .home-dock {
       position: absolute;
       z-index: 12;
@@ -4510,6 +4572,15 @@
         <div class="day-timeline" id="homeTimeline"></div>
       </div>
 
+      <button class="active-feed-float" id="activeFeedFloat" type="button" hidden>
+        <span class="active-feed-pulse" aria-hidden="true"></span>
+        <span class="active-feed-copy">
+          <strong id="activeFeedFloatTitle">正在左侧亲喂</strong>
+          <small id="activeFeedFloatTime">00:00</small>
+        </span>
+        <span class="active-feed-open">继续 ›</span>
+      </button>
+
       <nav class="home-dock" aria-label="快速记录与功能入口">
         <button type="button" data-home-action="direct">
           <span class="dock-icon direct" aria-hidden="true">
@@ -5608,6 +5679,9 @@
         homeFormulaSummary: $("#homeFormulaSummary"),
         homeDiaperSummary: $("#homeDiaperSummary"),
         homeTimeline: $("#homeTimeline"),
+        activeFeedFloat: $("#activeFeedFloat"),
+        activeFeedFloatTitle: $("#activeFeedFloatTitle"),
+        activeFeedFloatTime: $("#activeFeedFloatTime"),
         homeActionButtons: $$("[data-home-action]"),
         bottlePageHeading: $("#bottlePageHeading"),
         bottlePageSubtitle: $("#bottlePageSubtitle"),
@@ -5801,6 +5875,7 @@
         segments: [],
         lastTick: 0,
         summary: null,
+        draftRecordId: null,
         postFeedCue: null,
         calcPlanMode: "reference",
         calcDoctorBasis: "daily",
@@ -6098,6 +6173,58 @@
         if (state.view === "today") renderToday();
       }
 
+      function saveSummaryDraft(overrides = {}) {
+        if (!state.summary) return null;
+        const sums = summarizeDurations(state.summary.durations);
+        const features = getCurrentFeedFeatures();
+        const existing = state.draftRecordId
+          ? state.records.find((record) => record.id === state.draftRecordId)
+          : null;
+        const recordAt = existing
+          ? existing.at
+          : state.summary.sourceMode === "manual" && Number.isFinite(state.summary.startedAt)
+            ? state.summary.startedAt
+            : Date.now();
+        const recordId = existing ? existing.id : `summary-${Date.now()}-${Math.random().toString(16).slice(2, 7)}`;
+        const baseRecord = {
+          id: recordId,
+          type: "breast-direct",
+          at: recordAt,
+          endedAt: existing ? existing.endedAt : state.summary.endedAt,
+          effectiveSec: sums.effective,
+          totalSec: sums.total,
+          leftSec: sums.bySide.left,
+          rightSec: sums.bySide.right,
+          lastSide: state.summary.lastSide || (sums.bySide.right > 0 ? "right" : "left"),
+          ratio: features.ratio,
+          longestEffectiveSec: features.longestEffectiveSec,
+          sides: features.sides,
+          cryingSec: features.cryingSec,
+          cue: overrides.cue !== undefined ? overrides.cue : (state.postFeedCue || (existing && existing.cue) || null),
+          formulaTopUpMl: overrides.formulaTopUpMl !== undefined
+            ? overrides.formulaTopUpMl
+            : existing && Number.isFinite(existing.formulaTopUpMl) ? existing.formulaTopUpMl : undefined,
+          note: state.summary.note || ""
+        };
+        if (existing) Object.assign(existing, baseRecord);
+        else state.records.unshift(baseRecord);
+        state.summary.recordId = recordId;
+        state.draftRecordId = recordId;
+        state.selectedDate = localDateKey(recordAt);
+        persistDailyRecords();
+        renderHome();
+        return recordId;
+      }
+
+      function updateDraftRecord(fields) {
+        if (!state.draftRecordId) return;
+        const record = state.records.find((item) => item.id === state.draftRecordId);
+        if (!record) return;
+        Object.assign(record, fields);
+        persistDailyRecords();
+        renderHome();
+      }
+
       function deleteDailyRecord(id) {
         state.records = state.records.filter((item) => item.id !== id);
         persistDailyRecords();
@@ -6134,6 +6261,18 @@
         };
       }
 
+      function renderActiveFeedFloat() {
+        const active = Boolean(state.mode === "timer" && state.activeSide);
+        elements.activeFeedFloat.hidden = !active;
+        if (!active) return;
+        const sums = sumDurations();
+        const sideLabel = SIDE_LABELS[state.activeSide];
+        elements.activeFeedFloatTitle.textContent = state.paused
+          ? `${sideLabel}亲喂已暂停`
+          : `正在${sideLabel}亲喂`;
+        elements.activeFeedFloatTime.textContent = formatTime(sums.total);
+      }
+
       function renderHome() {
         const todayKey = localDateKey(Date.now());
         if (state.selectedDate > todayKey) state.selectedDate = todayKey;
@@ -6144,6 +6283,7 @@
         elements.homeDateInput.max = todayKey;
         elements.homeDateLabel.textContent = dateLabel;
         elements.homeNextDateButton.disabled = state.selectedDate >= todayKey;
+        renderActiveFeedFloat();
 
         let directText = `母乳亲喂 ${summary.direct.length}次`;
         if (summary.direct.length) {
@@ -6832,6 +6972,7 @@
       }
 
       function startSession(side) {
+        if (!state.summary) state.draftRecordId = null;
         state.activeSide = side;
         state.currentStatus = "effective";
         state.paused = false;
@@ -7136,9 +7277,9 @@
         const updateDrag = () => {
           frameId = null;
           if (!drag || pendingX === null) return;
-          const units = Math.round((pendingX - drag.startX) / (drag.width / 40));
+          const steps = Math.round((pendingX - drag.startX) / (drag.width / 8));
           pendingX = null;
-          applyValue(drag.startValue + units);
+          applyValue(drag.startValue - steps * 5);
         };
         shell.addEventListener("pointerdown", (event) => {
           drag = {
@@ -7168,15 +7309,15 @@
         shell.addEventListener("pointercancel", finishDrag);
         shell.addEventListener("wheel", (event) => {
           event.preventDefault();
-          applyValue((Number(slider.value) || 0) + (event.deltaY < 0 ? 1 : -1));
+          applyValue((Number(slider.value) || 0) + (event.deltaY < 0 ? 5 : -5));
         }, { passive: false });
         shell.addEventListener("keydown", (event) => {
           if (event.key === "ArrowRight" || event.key === "ArrowUp") {
             event.preventDefault();
-            applyValue((Number(slider.value) || 0) + 1);
+            applyValue((Number(slider.value) || 0) + 5);
           } else if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
             event.preventDefault();
-            applyValue((Number(slider.value) || 0) - 1);
+            applyValue((Number(slider.value) || 0) - 5);
           } else if (event.key === "Home") {
             event.preventDefault();
             applyValue(Number(slider.min) || 0);
@@ -7330,6 +7471,7 @@
         }
         state.postFeedCue = null;
         state.topUp = null;
+        saveSummaryDraft();
         renderSummary();
         showView("summary");
       }
@@ -8435,33 +8577,13 @@
           : sums.bySide.left > 0
             ? "左侧"
             : "右侧";
-        if (!state.summary.saved) {
-          const formulaTopUpMl = state.topUp && Number.isFinite(state.topUp.actualConsumed)
-            ? state.topUp.actualConsumed
-            : undefined;
-          const feedFeatures = getCurrentFeedFeatures();
-          const recordAt = state.summary.sourceMode === "manual" && Number.isFinite(state.summary.startedAt)
-            ? state.summary.startedAt
-            : Date.now();
-          addDailyRecord({
-            type: "breast-direct",
-            at: recordAt,
-            endedAt: state.summary.endedAt,
-            effectiveSec: sums.effective,
-            totalSec: sums.total,
-            leftSec: sums.bySide.left,
-            rightSec: sums.bySide.right,
-            lastSide: state.summary.lastSide || (sums.bySide.right > 0 ? "right" : "left"),
-            ratio: feedFeatures.ratio,
-            longestEffectiveSec: feedFeatures.longestEffectiveSec,
-            sides: feedFeatures.sides,
-            cryingSec: feedFeatures.cryingSec,
-            formulaTopUpMl,
-            cue: state.postFeedCue,
-            note: state.summary.note || ""
-          });
-          state.summary.saved = true;
-        }
+        const formulaTopUpMl = state.topUp && Number.isFinite(state.topUp.actualConsumed)
+          ? state.topUp.actualConsumed
+          : undefined;
+        saveSummaryDraft({
+          formulaTopUpMl,
+          cue: state.postFeedCue
+        });
 
         const saveMessage = state.topUp && Number.isFinite(state.topUp.actualConsumed)
           ? "实际补喂已记入历史，下一次相似亲喂会自动参考。"
@@ -8485,6 +8607,7 @@
         state.segments = [];
         state.lastTick = now();
         state.summary = null;
+        state.draftRecordId = null;
         state.postFeedCue = null;
         state.topUp = null;
         resetCalculatorForm();
@@ -8562,6 +8685,10 @@
             openAnalysis();
           }
         });
+      });
+      elements.activeFeedFloat.addEventListener("click", () => {
+        renderTimer();
+        showView("timer");
       });
       elements.homePrevDateButton.addEventListener("click", () => {
         state.selectedDate = shiftDateKey(state.selectedDate, -1);
@@ -8730,6 +8857,7 @@
         button.addEventListener("click", () => {
           const value = button.dataset.postFeedCue;
           state.postFeedCue = state.postFeedCue === value ? null : value;
+          updateDraftRecord({ cue: state.postFeedCue });
           renderSummary();
         });
       });
@@ -8779,6 +8907,7 @@
         if (state.mode === "timer" && state.activeSide && !state.paused) {
           accumulateCurrent();
           if (state.view === "timer") renderTimer();
+          if (state.view === "home") renderActiveFeedFloat();
         }
       }, 250);
 
