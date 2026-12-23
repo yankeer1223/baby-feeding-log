@@ -3443,17 +3443,36 @@
     }
 
     .active-feed-actions button {
-      min-width: 43px;
+      min-width: 48px;
       height: 34px;
-      padding: 0 8px;
+      padding: 0 7px;
       border: 0;
       border-radius: 999px;
       color: var(--ink-soft);
       background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
       font-size: 10.5px;
       font-weight: 680;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(105, 64, 84, 0.07);
+    }
+
+    .active-feed-actions button svg {
+      width: 13px;
+      height: 13px;
+      flex: 0 0 13px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .active-feed-actions button .play-icon {
+      fill: currentColor;
     }
 
     .active-feed-actions button[data-float-action="pause"] {
@@ -4797,9 +4816,19 @@
           </span>
         </button>
         <div class="active-feed-actions" id="activeFeedFloatActions">
-          <button type="button" data-float-action="switch">换边</button>
-          <button id="activeFeedPauseButton" type="button" data-float-action="pause">暂停</button>
-          <button type="button" data-float-action="stop">终止</button>
+          <button type="button" data-float-action="switch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11M15 3l4 4-4 4M17 17H6M9 13l-4 4 4 4"></path></svg>
+            <span>换边</span>
+          </button>
+          <button id="activeFeedPauseButton" type="button" data-float-action="pause">
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg>
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 5l11 7-11 7Z"></path></svg>
+            <span id="activeFeedPauseLabel">暂停</span>
+          </button>
+          <button type="button" data-float-action="stop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"></rect></svg>
+            <span>终止</span>
+          </button>
         </div>
       </div>
 
@@ -4980,7 +5009,10 @@
 
             <div class="manual-form-row manual-end-row">
               <span>结束时间</span>
-              <strong id="manualEndTime">—</strong>
+              <button class="manual-time-picker" id="manualEndTimeButton" type="button">
+                <strong id="manualEndTime">—</strong>
+                <em aria-hidden="true">›</em>
+              </button>
             </div>
 
             <div class="manual-last-used">
@@ -5940,6 +5972,9 @@
         activeFeedFloatMain: $("#activeFeedFloatMain"),
         activeFeedFloatActions: $("#activeFeedFloatActions"),
         activeFeedPauseButton: $("#activeFeedPauseButton"),
+        activeFeedPauseLabel: $("#activeFeedPauseLabel"),
+        activeFeedPauseIcon: $(".pause-icon", $("#activeFeedPauseButton")),
+        activeFeedPlayIcon: $(".play-icon", $("#activeFeedPauseButton")),
         activeFeedFloatActionButtons: $$("[data-float-action]"),
         activeFeedFloatTitle: $("#activeFeedFloatTitle"),
         activeFeedFloatTime: $("#activeFeedFloatTime"),
@@ -6055,6 +6090,7 @@
         manualWheels: $$("[data-duration-wheel]"),
         manualStatusButtons: $$("[data-manual-status]"),
         manualEndTime: $("#manualEndTime"),
+        manualEndTimeButton: $("#manualEndTimeButton"),
         manualLastSideButtons: $$("[data-manual-last-side]"),
         manualNoteInput: $("#manualNoteInput"),
         summaryTotal: $("#summaryTotal"),
@@ -6133,6 +6169,8 @@
         manualStatus: "effective",
         manualLastSide: "right",
         manualStartAt: null,
+        manualEndAt: null,
+        manualEndManual: false,
         timerEnded: false,
         bottleAt: Date.now(),
         formulaAt: Date.now(),
@@ -6543,7 +6581,9 @@
           ? `${sideLabel}亲喂已暂停`
           : `正在${sideLabel}亲喂`;
         elements.activeFeedFloatTime.textContent = formatTime(sums.total);
-        elements.activeFeedPauseButton.textContent = state.paused ? "继续" : "暂停";
+        elements.activeFeedPauseLabel.textContent = state.paused ? "继续" : "暂停";
+        elements.activeFeedPauseIcon.hidden = state.paused;
+        elements.activeFeedPlayIcon.hidden = !state.paused;
       }
 
       function renderHome() {
@@ -7800,11 +7840,14 @@
         });
         const start = manualStartTimestamp();
         const total = manualTotalMinutes();
-        if (Number.isFinite(start) && total > 0) {
-          elements.manualEndTime.textContent = formatTimeInputValue(start + total * 60000);
-        } else {
-          elements.manualEndTime.textContent = "—";
+        if (!state.manualEndManual) {
+          state.manualEndAt = Number.isFinite(start) && total > 0
+            ? start + total * 60000
+            : null;
         }
+        elements.manualEndTime.textContent = Number.isFinite(state.manualEndAt)
+          ? formatPickerButtonTime(state.manualEndAt)
+          : "—";
       }
 
       function initializeManualForm() {
@@ -7886,13 +7929,22 @@
             showToast("请选择开始时间");
             return;
           }
+          const end = state.manualEndAt;
+          if (!Number.isFinite(end) || end <= start) {
+            showToast("结束时间需要晚于开始时间");
+            return;
+          }
+          if (end - start < total * 60000) {
+            showToast("结束时间不能早于开始时间加本次喂奶时长");
+            return;
+          }
           state.summary = {
             sourceMode: "manual",
             lastSide: state.manualLastSide,
             durations: manual.durations,
             segments: [],
             startedAt: start,
-            endedAt: start + total * 60000,
+            endedAt: end,
             note: elements.manualNoteInput.value.trim()
           };
         }
@@ -9023,7 +9075,6 @@
             : "记录已放进今天的喂养日志。";
         currentLastFeedText = `上次：${sideText} · 刚刚`;
         resetSession();
-        state.mode = "timer";
         setMode("timer");
         renderHome();
         showView("home");
@@ -9048,6 +9099,8 @@
         state.manualStatus = "effective";
         state.manualLastSide = getLastUsedSide() || "right";
         state.manualStartAt = null;
+        state.manualEndAt = null;
+        state.manualEndManual = false;
         elements.manualNoteInput.value = "";
         renderManualForm();
       }
@@ -9280,6 +9333,16 @@
       elements.manualStartTimeButton.addEventListener("click", () => {
         openTimePicker("开始时间", manualStartTimestamp() || Date.now(), (timestamp) => {
           state.manualStartAt = timestamp;
+          renderManualForm();
+        });
+      });
+      elements.manualEndTimeButton.addEventListener("click", () => {
+        const fallback = Number.isFinite(state.manualStartAt)
+          ? state.manualStartAt + manualTotalMinutes() * 60000
+          : Date.now();
+        openTimePicker("结束时间", state.manualEndAt || fallback, (timestamp) => {
+          state.manualEndAt = timestamp;
+          state.manualEndManual = true;
           renderManualForm();
         });
       });
