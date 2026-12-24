@@ -8407,11 +8407,21 @@
 
       function buildTimePickerOptions(columnKey) {
         if (columnKey === "date") return buildDatePickerOptions();
-        const count = columnKey === "hour" ? 24 : 60;
-        return Array.from({ length: count }, (_, value) => ({
-          value,
-          label: String(value).padStart(2, "0")
-        }));
+        if (columnKey === "minute") {
+          return Array.from({ length: 60 }, (_, value) => ({
+            value,
+            label: String(value).padStart(2, "0")
+          }));
+        }
+        const selectedDay = localDateKey(state.timePickerTimestamp);
+        const minDate = new Date(state.timePickerMin);
+        const maxDate = new Date(state.timePickerMax);
+        const minHour = selectedDay === localDateKey(state.timePickerMin) ? minDate.getHours() : 0;
+        const maxHour = selectedDay === localDateKey(state.timePickerMax) ? maxDate.getHours() : 23;
+        return Array.from({ length: maxHour - minHour + 1 }, (_, offset) => {
+          const value = minHour + offset;
+          return { value, label: String(value).padStart(2, "0") };
+        });
       }
 
       function selectedTimePickerValue(columnKey) {
@@ -8487,21 +8497,34 @@
         const option = column._options[index];
         if (!option) return false;
         const nextDate = new Date(state.timePickerTimestamp);
-        let candidate;
+        let rawCandidate;
         if (key === "date") {
           const picked = new Date(option.value);
           nextDate.setFullYear(picked.getFullYear(), picked.getMonth(), picked.getDate());
-          candidate = nextDate.getTime();
+          const pickedDay = localDateKey(nextDate.getTime());
+          const minDate = new Date(state.timePickerMin);
+          const maxDate = new Date(state.timePickerMax);
+          if (pickedDay === localDateKey(state.timePickerMin) && nextDate.getHours() < minDate.getHours()) {
+            nextDate.setHours(minDate.getHours());
+          }
+          if (pickedDay === localDateKey(state.timePickerMax) && nextDate.getHours() > maxDate.getHours()) {
+            nextDate.setHours(maxDate.getHours());
+          }
+          rawCandidate = nextDate.getTime();
         } else if (key === "hour") {
           nextDate.setHours(option.value);
-          candidate = nextDate.getTime();
+          rawCandidate = nextDate.getTime();
         } else {
           nextDate.setMinutes(option.value);
-          candidate = nextDate.getTime();
+          rawCandidate = nextDate.getTime();
         }
-        const clamped = clampPickerTimestamp(candidate, state.timePickerMin, state.timePickerMax);
-        state.timePickerTimestamp = clamped;
-        if (clamped === candidate) return false;
+        const candidate = Math.max(state.timePickerMin, rawCandidate);
+        state.timePickerTimestamp = candidate;
+        if (key === "date") {
+          const hourColumn = elements.timePickerColumns.find((item) => item.dataset.pickerColumn === "hour");
+          if (hourColumn) setTimePickerColumn(hourColumn);
+        }
+        if (candidate === rawCandidate) return false;
         const actualValue = selectedTimePickerValue(key);
         const actualIndex = column._options.findIndex((item) => item.value === actualValue);
         if (actualIndex >= 0) {
