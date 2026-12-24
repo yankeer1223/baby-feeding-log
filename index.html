@@ -577,12 +577,13 @@
     }
 
     .side-button.is-active {
-      border: 2px solid rgba(233, 88, 134, 0.7);
+      border: 0;
       background:
-        radial-gradient(circle at 38% 25%, #ffffff 0%, #fff2f7 53%, #ffe3ee 100%);
+        radial-gradient(circle at 30% 24%, #f486ac 0%, #e95888 48%, #d94073 100%);
+      color: #fff;
       box-shadow:
-        0 17px 38px rgba(220, 74, 123, 0.19),
-        0 0 0 7px rgba(233, 88, 134, 0.075);
+        0 14px 32px rgba(216, 64, 112, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .side-button.is-active::after {
@@ -673,6 +674,11 @@
       box-shadow: 0 0 0 5px rgba(233, 88, 134, 0.11);
     }
 
+    .side-button.is-active .side-icon {
+      background: #fff;
+      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.18);
+    }
+
     .side-button.is-paused .side-icon {
       width: 18px;
       height: 18px;
@@ -707,8 +713,83 @@
       color: var(--rose-deep);
     }
 
+    .side-button.is-active .side-label,
+    .side-button.is-active .side-time,
+    .side-button.is-active .side-sub {
+      color: #fff;
+    }
+
+    .side-button.is-active .side-sub {
+      opacity: 0.86;
+    }
+
     .side-button.is-paused .side-sub {
       color: #b47a25;
+    }
+
+    #timerView > .scroll {
+      padding: 1px 16px 94px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #timerView > .scroll > .segmented {
+      flex: 0 0 auto;
+      height: 39px;
+      margin: 1px auto 5px;
+    }
+
+    #timerPanel {
+      min-height: 0;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #heroCard {
+      padding: 11px 15px 10px;
+    }
+
+    #heroCard .hero-topline {
+      min-height: 25px;
+    }
+
+    #heroCard .timer-label {
+      margin-top: 1px;
+      font-size: 11px;
+    }
+
+    #heroCard .total-timer {
+      font-size: 48px;
+    }
+
+    #heroCard .timer-meta {
+      min-height: 19px;
+      font-size: 12px;
+    }
+
+    #heroCard .timeline-block {
+      margin-top: 8px;
+      padding-top: 7px;
+    }
+
+    #heroCard .timeline-bar {
+      height: 8px;
+    }
+
+    #timerPanel .section-heading {
+      margin: 0 2px 4px;
+    }
+
+    #timerPanel .side-picker {
+      padding: 0 0 2px;
+    }
+
+    #timerPanel .status-button {
+      min-height: 68px;
+      padding: 10px 11px;
+      border-radius: 18px;
     }
 
     .status-grid {
@@ -828,6 +909,99 @@
       color: var(--muted);
       font-size: 12px;
       line-height: 1.55;
+    }
+
+    .active-timer-edit-card {
+      min-height: 470px;
+    }
+
+    .active-timer-live {
+      margin: 0 0 14px;
+      padding: 10px 13px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fff0f5, #f5f0ff);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    .active-timer-live strong {
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .active-timer-time-row {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(233, 88, 134, 0.1);
+      background: #fff7fa;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .active-timer-time-row small {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 10.5px;
+    }
+
+    .active-timer-time-row strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 760;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .active-timer-time-row em {
+      color: var(--rose);
+      font-size: 25px;
+      font-style: normal;
+    }
+
+    .active-timer-tip {
+      margin-top: 14px;
+      padding: 12px 13px;
+      border-radius: 15px;
+      color: #7d673f;
+      background: #fff8ec;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .active-timer-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .active-timer-summary div {
+      padding: 12px 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .active-timer-summary small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .active-timer-summary strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 760;
+      font-variant-numeric: tabular-nums;
     }
 
     .manual-side-card {
@@ -3268,7 +3442,7 @@
       right: 14px;
       bottom: calc(102px + env(safe-area-inset-bottom));
       min-height: 60px;
-      padding: 8px 9px 8px 11px;
+      padding: 8px 9px 8px 0;
       border: 1px solid rgba(233, 88, 134, 0.2);
       border-radius: 999px;
       color: var(--ink);
@@ -3276,8 +3450,44 @@
       box-shadow: 0 14px 32px rgba(153, 68, 103, 0.2);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      overflow: hidden;
       backdrop-filter: blur(18px);
+    }
+
+    .active-feed-float.is-right {
+      border-color: rgba(119, 103, 200, 0.24);
+    }
+
+    .active-feed-side-badge {
+      width: 48px;
+      height: 42px;
+      flex: 0 0 48px;
+      border-radius: 0 18px 18px 0;
+      color: #fff;
+      background: linear-gradient(150deg, #f47ba8, #df4c7d);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 4px 0 12px rgba(214, 67, 113, 0.14);
+    }
+
+    .active-feed-float.is-right .active-feed-side-badge {
+      background: linear-gradient(150deg, #9c8de5, #6e61c4);
+      box-shadow: 4px 0 12px rgba(110, 97, 196, 0.14);
+    }
+
+    .active-feed-side-badge b {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .active-feed-side-badge strong {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 780;
     }
 
     .active-feed-main {
@@ -3326,6 +3536,10 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .active-feed-float.is-right .active-feed-copy small {
+      color: #7464c8;
+    }
+
     .active-feed-actions {
       flex: 0 0 auto;
       display: flex;
@@ -3334,9 +3548,9 @@
     }
 
     .active-feed-actions button {
-      min-width: 48px;
+      min-width: 46px;
       height: 34px;
-      padding: 0 7px;
+      padding: 0 6px;
       border: 0;
       border-radius: 999px;
       color: var(--ink-soft);
@@ -4437,38 +4651,47 @@
     }
 
     .picker-scroll {
+      position: relative;
       width: 100%;
       height: 220px;
-      padding: 88px 0;
-      overflow-y: auto;
+      padding: 0;
+      overflow: hidden;
       overscroll-behavior: contain;
-      scroll-snap-type: y mandatory;
-      scrollbar-width: none;
-      touch-action: pan-y;
-      -webkit-overflow-scrolling: touch;
+      touch-action: none;
+      cursor: grab;
+      outline: none;
       mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
       -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
     }
 
-    .picker-scroll::-webkit-scrollbar {
-      display: none;
+    .picker-scroll:focus-visible {
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 2px rgba(233, 88, 134, 0.2);
+    }
+
+    .picker-scroll.is-dragging {
+      cursor: grabbing;
     }
 
     .picker-option {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
       width: 100%;
       height: 44px;
+      margin-top: -22px;
       color: #b7a7b0;
       display: flex;
       align-items: center;
       justify-content: center;
-      scroll-snap-align: center;
       font-size: 18px;
       line-height: 1;
       font-weight: 620;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
       opacity: 0.58;
-      transform: translateZ(0);
+      will-change: transform, opacity;
       cursor: pointer;
     }
 
@@ -4480,11 +4703,11 @@
     }
 
     .time-picker-column[data-picker-column="date"] .picker-option {
-      font-size: 15px;
+      font-size: 14px;
     }
 
     .time-picker-column[data-picker-column="date"] .picker-option.is-selected {
-      font-size: 19px;
+      font-size: 17px;
       letter-spacing: -0.02em;
     }
 
@@ -4750,7 +4973,10 @@
 
       <div class="active-feed-float" id="activeFeedFloat" hidden>
         <button class="active-feed-main" id="activeFeedFloatMain" type="button" aria-label="返回亲喂计时">
-          <span class="active-feed-pulse" aria-hidden="true"></span>
+          <span class="active-feed-side-badge" aria-hidden="true">
+            <b id="activeFeedSideArrow">←</b>
+            <strong id="activeFeedSideText">左</strong>
+          </span>
           <span class="active-feed-copy">
             <strong id="activeFeedFloatTitle">正在左侧亲喂</strong>
             <small id="activeFeedFloatTime">00:00</small>
@@ -4898,7 +5124,35 @@
         </div>
 
         <div id="manualPanel" hidden>
-          <section class="manual-card">
+          <section class="manual-card active-timer-edit-card" id="activeTimerStartCard" hidden>
+            <div class="active-timer-live">
+              <strong id="activeTimerLiveSide">正在左侧亲喂</strong>
+              <span id="activeTimerLiveTotal">已计时 00:00</span>
+            </div>
+            <div class="edit-record-kicker">本次计时</div>
+            <h2>开始时间是几点？</h2>
+            <p>计时进行中也可以修改。返回“计时”后，总时长会按新的开始时间重新计算。</p>
+            <button class="active-timer-time-row" id="timerStartTimeButton" type="button">
+              <span>
+                <small>本次亲喂开始于</small>
+                <strong id="timerStartTimeText">—</strong>
+              </span>
+              <em aria-hidden="true">›</em>
+            </button>
+            <div class="active-timer-tip">把开始时间改早，计时会自动补上经过的时间；改晚会相应缩短。修改不会改变中途已经记录的状态轨迹。</div>
+            <div class="active-timer-summary">
+              <div>
+                <small>有效吃奶</small>
+                <strong id="activeTimerEffectiveTotal">00:00</strong>
+              </div>
+              <div>
+                <small>当前所在侧</small>
+                <strong id="activeTimerCurrentSide">左侧</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="manual-card" id="manualBackfillCard">
             <h2>手动补记一次</h2>
             <p>选择开始时间，再上下调整左右时长和本次吃奶情况。</p>
 
@@ -5844,6 +6098,8 @@
         activeFeedFloatActionButtons: $$("[data-float-action]"),
         activeFeedFloatTitle: $("#activeFeedFloatTitle"),
         activeFeedFloatTime: $("#activeFeedFloatTime"),
+        activeFeedSideArrow: $("#activeFeedSideArrow"),
+        activeFeedSideText: $("#activeFeedSideText"),
         homeActionButtons: $$("[data-home-action]"),
         bottlePageHeading: $("#bottlePageHeading"),
         bottlePageSubtitle: $("#bottlePageSubtitle"),
@@ -5934,6 +6190,14 @@
         manualTab: $("#manualTab"),
         timerPanel: $("#timerPanel"),
         manualPanel: $("#manualPanel"),
+        activeTimerStartCard: $("#activeTimerStartCard"),
+        manualBackfillCard: $("#manualBackfillCard"),
+        timerStartTimeButton: $("#timerStartTimeButton"),
+        timerStartTimeText: $("#timerStartTimeText"),
+        activeTimerLiveSide: $("#activeTimerLiveSide"),
+        activeTimerLiveTotal: $("#activeTimerLiveTotal"),
+        activeTimerEffectiveTotal: $("#activeTimerEffectiveTotal"),
+        activeTimerCurrentSide: $("#activeTimerCurrentSide"),
         heroCard: $("#heroCard"),
         sessionText: $("#sessionText"),
         totalTimer: $("#totalTimer"),
@@ -6037,6 +6301,7 @@
         activeSide: null,
         currentStatus: "effective",
         paused: false,
+        sessionStartedAt: null,
         durations: emptyDurations(),
         segments: [],
         lastTick: 0,
@@ -6532,12 +6797,17 @@
       }
 
       function renderActiveFeedFloat() {
-        const active = Boolean(state.mode === "timer" && state.activeSide);
+        const active = Boolean(state.activeSide);
         elements.activeFeedFloat.hidden = !active;
         if (!active) return;
         elements.activeFeedFloatActions.hidden = false;
         const sums = sumDurations();
         const sideLabel = SIDE_LABELS[state.activeSide];
+        const isRight = state.activeSide === "right";
+        elements.activeFeedFloat.classList.toggle("is-left", !isRight);
+        elements.activeFeedFloat.classList.toggle("is-right", isRight);
+        elements.activeFeedSideArrow.textContent = isRight ? "→" : "←";
+        elements.activeFeedSideText.textContent = isRight ? "右" : "左";
         elements.activeFeedFloatTitle.textContent = state.paused
           ? `${sideLabel}亲喂已暂停`
           : `正在${sideLabel}亲喂`;
@@ -7333,7 +7603,9 @@
           state.summary = null;
           state.draftRecordId = null;
           state.timerEnded = false;
+          state.sessionStartedAt = null;
         }
+        if (!Number.isFinite(state.sessionStartedAt)) state.sessionStartedAt = Date.now();
         state.activeSide = side;
         state.currentStatus = "effective";
         state.paused = false;
@@ -7436,6 +7708,80 @@
         });
       }
 
+      function renderActiveTimerStartEditor() {
+        const active = Boolean(state.activeSide && !state.timerEnded);
+        elements.activeTimerStartCard.hidden = !active;
+        elements.manualBackfillCard.hidden = active;
+        if (!active) return;
+        const sums = sumDurations();
+        const side = SIDE_LABELS[state.activeSide];
+        elements.activeTimerLiveSide.textContent = state.paused
+          ? `${side}亲喂已暂停`
+          : `正在${side}亲喂`;
+        elements.activeTimerLiveTotal.textContent = `已计时 ${formatTime(sums.total)}`;
+        elements.timerStartTimeText.textContent = Number.isFinite(state.sessionStartedAt)
+          ? formatPickerButtonTime(state.sessionStartedAt)
+          : "—";
+        elements.activeTimerEffectiveTotal.textContent = formatTime(sums.effective);
+        elements.activeTimerCurrentSide.textContent = side;
+      }
+
+      function applyActiveTimerStartTime(timestamp) {
+        if (!state.activeSide || !Number.isFinite(timestamp)) return;
+        accumulateCurrent();
+        const nextStart = roundToMinute(timestamp);
+        const previousStart = Number.isFinite(state.sessionStartedAt)
+          ? state.sessionStartedAt
+          : Date.now();
+        let segments = state.segments
+          .map((segment) => ({ ...segment }))
+          .filter((segment) => segment.seconds > 0);
+        if (!segments.length) {
+          const sums = sumDurations();
+          if (sums.total > 0) {
+            segments.push({
+              side: state.activeSide,
+              status: state.currentStatus,
+              seconds: sums.total
+            });
+          }
+        }
+
+        let delta = (previousStart - nextStart) / 1000;
+        if (delta > 0) {
+          if (!segments.length) {
+            segments.push({
+              side: state.activeSide,
+              status: state.currentStatus,
+              seconds: delta
+            });
+          } else {
+            segments[0].seconds += delta;
+          }
+        } else if (delta < 0) {
+          let remaining = -delta;
+          while (remaining > 0.001 && segments.length) {
+            const cut = Math.min(segments[0].seconds, remaining);
+            segments[0].seconds -= cut;
+            remaining -= cut;
+            if (segments[0].seconds <= 0.001) segments.shift();
+          }
+        }
+
+        state.segments = segments.filter((segment) => segment.seconds > 0.001);
+        state.durations = emptyDurations();
+        state.segments.forEach((segment) => {
+          if (state.durations[segment.side] && STATUS.includes(segment.status)) {
+            state.durations[segment.side][segment.status] += segment.seconds;
+          }
+        });
+        state.sessionStartedAt = nextStart;
+        state.lastTick = now();
+        renderTimer();
+        renderActiveTimerStartEditor();
+        renderActiveFeedFloat();
+      }
+
       function renderTimer() {
         const sums = sumDurations();
         const isIdle = !state.activeSide;
@@ -7528,12 +7874,18 @@
 
         renderTimeline(elements.timelineBar, state.segments);
         const timerEnded = state.mode === "timer" && state.timerEnded && Boolean(state.summary);
-        elements.endButton.disabled = state.mode === "timer"
-          ? (!timerEnded && sums.total <= 0)
-          : manualTotalMinutes() <= 0;
-        elements.endButton.textContent = state.mode === "timer"
-          ? timerEnded ? "查看本次总结" : "结束并总结"
-          : "生成总结";
+        const activeTimerEdit = state.mode === "manual" && Boolean(state.activeSide && !state.timerEnded);
+        if (activeTimerEdit) {
+          elements.endButton.disabled = false;
+          elements.endButton.textContent = "返回计时";
+        } else {
+          elements.endButton.disabled = state.mode === "timer"
+            ? (!timerEnded && sums.total <= 0)
+            : manualTotalMinutes() <= 0;
+          elements.endButton.textContent = state.mode === "timer"
+            ? timerEnded ? "查看本次总结" : "结束并总结"
+            : "生成总结";
+        }
       }
 
       function manualTotalMinutes() {
@@ -7758,13 +8110,17 @@
         if (column === "date") {
           const today = localDateKey(Date.now());
           const isToday = localDateKey(timestamp) === today;
-          return `${date.getMonth() + 1}月${date.getDate()}日${isToday ? "(今天)" : ""}`;
+          const yearPrefix = date.getFullYear() === new Date().getFullYear()
+            ? ""
+            : `${date.getFullYear()}年`;
+          return `${yearPrefix}${date.getMonth() + 1}月${date.getDate()}日${isToday ? "(今天)" : ""}`;
         }
         if (column === "hour") return String(date.getHours()).padStart(2, "0");
         return String(date.getMinutes()).padStart(2, "0");
       }
 
       const TIME_PICKER_ROW_HEIGHT = 44;
+      const TIME_PICKER_SLOTS = [-3, -2, -1, 0, 1, 2, 3];
       let lastTimePickerFeedbackAt = 0;
 
       function buildDatePickerOptions() {
@@ -7781,49 +8137,17 @@
         return options;
       }
 
-      function buildHourPickerOptions() {
-        const selected = new Date(state.timePickerTimestamp);
-        const minDate = new Date(state.timePickerMin);
-        const maxDate = new Date(state.timePickerMax);
-        const selectedDay = localDateKey(state.timePickerTimestamp);
-        const minHour = selectedDay === localDateKey(state.timePickerMin) ? minDate.getHours() : 0;
-        const maxHour = selectedDay === localDateKey(state.timePickerMax) ? maxDate.getHours() : 23;
-        const options = [];
-        for (let hour = minHour; hour <= maxHour; hour += 1) {
-          options.push({ value: hour, label: String(hour).padStart(2, "0") });
-        }
-        return options;
-      }
-
-      function buildMinutePickerOptions() {
-        const selected = new Date(state.timePickerTimestamp);
-        const minDate = new Date(state.timePickerMin);
-        const maxDate = new Date(state.timePickerMax);
-        const selectedDay = localDateKey(state.timePickerTimestamp);
-        const sameMinHour =
-          selectedDay === localDateKey(state.timePickerMin) &&
-          selected.getHours() === minDate.getHours();
-        const sameMaxHour =
-          selectedDay === localDateKey(state.timePickerMax) &&
-          selected.getHours() === maxDate.getHours();
-        const minMinute = sameMinHour ? minDate.getMinutes() : 0;
-        const maxMinute = sameMaxHour ? maxDate.getMinutes() : 59;
-        const options = [];
-        for (let minute = minMinute; minute <= maxMinute; minute += 1) {
-          options.push({ value: minute, label: String(minute).padStart(2, "0") });
-        }
-        return options;
-      }
-
       function buildTimePickerOptions(columnKey) {
         if (columnKey === "date") return buildDatePickerOptions();
-        if (columnKey === "hour") return buildHourPickerOptions();
-        return buildMinutePickerOptions();
+        const count = columnKey === "hour" ? 24 : 60;
+        return Array.from({ length: count }, (_, value) => ({
+          value,
+          label: String(value).padStart(2, "0")
+        }));
       }
 
       function selectedTimePickerValue(columnKey) {
-        const timestamp = state.timePickerTimestamp;
-        const date = new Date(timestamp);
+        const date = new Date(state.timePickerTimestamp);
         if (columnKey === "date") {
           date.setHours(0, 0, 0, 0);
           return date.getTime();
@@ -7831,30 +8155,46 @@
         return columnKey === "hour" ? date.getHours() : date.getMinutes();
       }
 
+      function wrapTimePickerIndex(index, length) {
+        return ((index % length) + length) % length;
+      }
+
+      function shortestTimePickerDelta(from, to, length) {
+        let delta = to - from;
+        if (delta > length / 2) delta -= length;
+        if (delta < -length / 2) delta += length;
+        return delta;
+      }
+
+      function ensureTimePickerNodes(column) {
+        if (column._nodes && column._nodes.every((node) => node.isConnected)) return;
+        column._scroll.replaceChildren();
+        column._nodes = TIME_PICKER_SLOTS.map((offset) => {
+          const node = document.createElement("div");
+          node.className = "picker-option";
+          node.dataset.slot = String(offset);
+          node.setAttribute("role", "option");
+          column._scroll.appendChild(node);
+          return node;
+        });
+      }
+
       function setTimePickerColumn(column) {
         const key = column.dataset.pickerColumn;
         const scroll = column._scroll || $(".picker-scroll", column);
+        column._scroll = scroll;
+        ensureTimePickerNodes(column);
         const options = buildTimePickerOptions(key);
         const selectedValue = selectedTimePickerValue(key);
         let selectedIndex = options.findIndex((option) => option.value === selectedValue);
         if (selectedIndex < 0) selectedIndex = 0;
-
-        const fragment = document.createDocumentFragment();
-        options.forEach((option, index) => {
-          const node = document.createElement("div");
-          node.className = `picker-option${index === selectedIndex ? " is-selected" : ""}`;
-          node.dataset.index = String(index);
-          node.textContent = option.label;
-          node.setAttribute("role", "option");
-          node.setAttribute("aria-selected", String(index === selectedIndex));
-          fragment.appendChild(node);
-        });
-        scroll.replaceChildren(fragment);
-        column._scroll = scroll;
         column._options = options;
         column._selectedIndex = selectedIndex;
+        column._position = selectedIndex;
+        column._velocity = 0;
         column._userActive = false;
-        scroll.scrollTop = selectedIndex * TIME_PICKER_ROW_HEIGHT;
+        column._boundaryHit = false;
+        renderVirtualTimePickerColumn(column, { haptic: false, applyState: false });
       }
 
       function triggerTimePickerFeedback(column) {
@@ -7874,88 +8214,157 @@
         window.setTimeout(() => selected.classList.remove("is-ticking"), 120);
       }
 
-      function commitTimePickerColumn(column, { haptic = false, snap = false, rebuildDependents = false } = {}) {
-        if (!column._scroll || !Array.isArray(column._options) || !column._options.length) return;
+      function applyVirtualTimePickerIndex(column, index) {
         const key = column.dataset.pickerColumn;
-        const scroll = column._scroll;
-        const nextIndex = Math.max(
-          0,
-          Math.min(column._options.length - 1, Math.round(scroll.scrollTop / TIME_PICKER_ROW_HEIGHT))
-        );
-        const changed = nextIndex !== column._selectedIndex;
-        if (changed) {
-          const previousNode = column._options[column._selectedIndex] &&
-            scroll.children[column._selectedIndex];
-          const nextNode = scroll.children[nextIndex];
-          if (previousNode) {
-            previousNode.classList.remove("is-selected");
-            previousNode.setAttribute("aria-selected", "false");
-          }
-          if (nextNode) {
-            nextNode.classList.add("is-selected");
-            nextNode.setAttribute("aria-selected", "true");
-          }
-          column._selectedIndex = nextIndex;
-          const value = column._options[nextIndex].value;
-          const nextDate = new Date(state.timePickerTimestamp);
-          if (key === "date") {
-            const picked = new Date(value);
-            nextDate.setFullYear(picked.getFullYear(), picked.getMonth(), picked.getDate());
-          } else if (key === "hour") {
-            nextDate.setHours(value);
-          } else {
-            nextDate.setMinutes(value);
-          }
-          state.timePickerTimestamp = clampPickerTimestamp(
-            nextDate.getTime(),
-            state.timePickerMin,
-            state.timePickerMax
-          );
-          if (haptic && column._userActive) triggerTimePickerFeedback(column);
+        const option = column._options[index];
+        if (!option) return false;
+        const nextDate = new Date(state.timePickerTimestamp);
+        let candidate;
+        if (key === "date") {
+          const picked = new Date(option.value);
+          nextDate.setFullYear(picked.getFullYear(), picked.getMonth(), picked.getDate());
+          candidate = nextDate.getTime();
+        } else if (key === "hour") {
+          nextDate.setHours(option.value);
+          candidate = nextDate.getTime();
+        } else {
+          nextDate.setMinutes(option.value);
+          candidate = nextDate.getTime();
         }
-
-        if (snap) {
-          const target = nextIndex * TIME_PICKER_ROW_HEIGHT;
-          if (Math.abs(scroll.scrollTop - target) > 0.5) scroll.scrollTop = target;
+        const clamped = clampPickerTimestamp(candidate, state.timePickerMin, state.timePickerMax);
+        state.timePickerTimestamp = clamped;
+        if (clamped === candidate) return false;
+        const actualValue = selectedTimePickerValue(key);
+        const actualIndex = column._options.findIndex((item) => item.value === actualValue);
+        if (actualIndex >= 0) {
+          column._position = actualIndex;
+          column._selectedIndex = actualIndex;
+          column._velocity = 0;
+          column._boundaryHit = true;
         }
-
-        if (rebuildDependents) {
-          if (key === "date") {
-            const hourColumn = elements.timePickerColumns.find((item) => item.dataset.pickerColumn === "hour");
-            const minuteColumn = elements.timePickerColumns.find((item) => item.dataset.pickerColumn === "minute");
-            if (hourColumn) setTimePickerColumn(hourColumn);
-            if (minuteColumn) setTimePickerColumn(minuteColumn);
-          } else if (key === "hour") {
-            const minuteColumn = elements.timePickerColumns.find((item) => item.dataset.pickerColumn === "minute");
-            if (minuteColumn) setTimePickerColumn(minuteColumn);
-          }
-        }
+        return true;
       }
 
-      function scheduleTimePickerSettlement(column) {
-        window.clearTimeout(column._settleTimer);
-        column._settleTimer = window.setTimeout(() => {
-          if (!column._userActive) return;
-          commitTimePickerColumn(column, {
-            haptic: false,
-            snap: true,
-            rebuildDependents: true
-          });
+      function renderVirtualTimePickerColumn(column, { haptic = false, applyState = true } = {}) {
+        const options = column._options;
+        if (!options || !options.length || !column._nodes) return;
+        const length = options.length;
+        let selectedIndex = wrapTimePickerIndex(Math.round(column._position), length);
+        const changed = selectedIndex !== column._selectedIndex;
+        if (changed) {
+          column._selectedIndex = selectedIndex;
+          if (applyState) {
+            const corrected = applyVirtualTimePickerIndex(column, selectedIndex);
+            selectedIndex = wrapTimePickerIndex(Math.round(column._position), length);
+            column._selectedIndex = selectedIndex;
+            if (corrected) column._boundaryHit = true;
+          }
+          if (haptic && column._userActive && !column._boundaryHit) {
+            triggerTimePickerFeedback(column);
+          }
+        }
+
+        const base = Math.floor(column._position);
+        const activeIndex = wrapTimePickerIndex(Math.round(column._position), length);
+        column._nodes.forEach((node, slotIndex) => {
+          const offset = TIME_PICKER_SLOTS[slotIndex];
+          const logicalIndex = wrapTimePickerIndex(base + offset, length);
+          const option = options[logicalIndex];
+          const logicalKey = String(logicalIndex);
+          if (node.dataset.logical !== logicalKey) {
+            node.dataset.logical = logicalKey;
+            node.textContent = option.label;
+          }
+          const y = (base + offset - column._position) * TIME_PICKER_ROW_HEIGHT;
+          const distance = Math.abs(y) / TIME_PICKER_ROW_HEIGHT;
+          const isSelected = logicalIndex === activeIndex;
+          const scale = isSelected ? 1 : Math.max(0.82, 1 - distance * 0.055);
+          node.classList.toggle("is-selected", isSelected);
+          node.setAttribute("aria-selected", String(isSelected));
+          node.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
+          node.style.opacity = String(isSelected ? 1 : Math.max(0.16, 0.62 - distance * 0.13));
+          node.style.zIndex = String(20 - Math.abs(offset));
+        });
+      }
+
+      function cancelVirtualTimePickerAnimation(column) {
+        if (column._animationFrame) cancelAnimationFrame(column._animationFrame);
+        column._animationFrame = null;
+        column._velocity = 0;
+        column._boundaryHit = false;
+      }
+
+      function animateVirtualTimePickerColumn(column, targetPosition, duration = 220) {
+        cancelVirtualTimePickerAnimation(column);
+        const startPosition = column._position;
+        const delta = targetPosition - startPosition;
+        if (Math.abs(delta) < 0.001) {
+          column._position = Math.round(targetPosition);
+          renderVirtualTimePickerColumn(column, { haptic: false, applyState: true });
           column._userActive = false;
-        }, 110);
+          return;
+        }
+        column._userActive = true;
+        const startTime = performance.now();
+        const step = (timestamp) => {
+          const progress = Math.min(1, (timestamp - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          column._position = startPosition + delta * eased;
+          renderVirtualTimePickerColumn(column, { haptic: true, applyState: true });
+          if (column._boundaryHit) {
+            column._userActive = false;
+            column._animationFrame = null;
+            return;
+          }
+          if (progress < 1) {
+            column._animationFrame = requestAnimationFrame(step);
+          } else {
+            column._position = Math.round(targetPosition);
+            renderVirtualTimePickerColumn(column, { haptic: false, applyState: true });
+            column._userActive = false;
+            column._animationFrame = null;
+          }
+        };
+        column._animationFrame = requestAnimationFrame(step);
+      }
+
+      function launchVirtualTimePickerInertia(column, initialVelocity) {
+        cancelVirtualTimePickerAnimation(column);
+        if (Math.abs(initialVelocity) < 0.004) {
+          animateVirtualTimePickerColumn(column, Math.round(column._position), 150);
+          return;
+        }
+        column._userActive = true;
+        column._velocity = initialVelocity;
+        let previousTime = performance.now();
+        const step = (timestamp) => {
+          const deltaMs = Math.max(1, Math.min(32, timestamp - previousTime));
+          previousTime = timestamp;
+          column._velocity *= Math.exp(-0.0085 * deltaMs);
+          column._position += column._velocity * deltaMs;
+          renderVirtualTimePickerColumn(column, { haptic: true, applyState: true });
+          if (column._boundaryHit) {
+            column._userActive = false;
+            column._animationFrame = null;
+            return;
+          }
+          if (Math.abs(column._velocity) > 0.003) {
+            column._animationFrame = requestAnimationFrame(step);
+          } else {
+            column._animationFrame = null;
+            animateVirtualTimePickerColumn(column, Math.round(column._position), 180);
+          }
+        };
+        column._animationFrame = requestAnimationFrame(step);
       }
 
       function finalizeAllTimePickerColumns() {
-        ["date", "hour", "minute"].forEach((key) => {
-          const column = elements.timePickerColumns.find((item) => item.dataset.pickerColumn === key);
-          if (!column) return;
-          window.clearTimeout(column._settleTimer);
-          commitTimePickerColumn(column, {
-            haptic: false,
-            snap: true,
-            rebuildDependents: true
-          });
+        elements.timePickerColumns.forEach((column) => {
+          if (!Number.isFinite(column._position)) return;
+          cancelVirtualTimePickerAnimation(column);
+          column._position = Math.round(column._position);
           column._userActive = false;
+          renderVirtualTimePickerColumn(column, { haptic: false, applyState: true });
         });
       }
 
@@ -7966,53 +8375,102 @@
           column._scroll = scroll;
           column._options = [];
           column._selectedIndex = 0;
+          column._position = 0;
+          column._velocity = 0;
           column._userActive = false;
           column._wheelReady = true;
+          ensureTimePickerNodes(column);
 
-          let frameId = null;
-          scroll.addEventListener("pointerdown", () => {
+          let drag = null;
+          scroll.addEventListener("pointerdown", (event) => {
+            if (event.button !== undefined && event.button !== 0) return;
+            cancelVirtualTimePickerAnimation(column);
+            drag = {
+              pointerId: event.pointerId,
+              startY: event.clientY,
+              startPosition: column._position,
+              startOption: event.target.closest(".picker-option"),
+              lastY: event.clientY,
+              lastTime: performance.now(),
+              velocity: 0,
+              moved: false
+            };
             column._userActive = true;
-          }, { passive: true });
-          scroll.addEventListener("wheel", () => {
-            column._userActive = true;
-          }, { passive: true });
-          scroll.addEventListener("scroll", () => {
-            if (frameId !== null) return;
-            frameId = requestAnimationFrame(() => {
-              frameId = null;
-              commitTimePickerColumn(column, { haptic: true });
-              scheduleTimePickerSettlement(column);
-            });
-          }, { passive: true });
-          scroll.addEventListener("click", (event) => {
-            const option = event.target.closest(".picker-option");
-            if (!option) return;
-            const index = Number(option.dataset.index);
-            if (!Number.isInteger(index) || index === column._selectedIndex) return;
-            column._userActive = true;
-            scroll.scrollTo({
-              top: index * TIME_PICKER_ROW_HEIGHT,
-              behavior: "smooth"
-            });
-          });
-          scroll.addEventListener("keydown", (event) => {
-            const key = column.dataset.pickerColumn;
-            let delta = 0;
-            if (event.key === "ArrowUp") delta = -1;
-            if (event.key === "ArrowDown") delta = 1;
-            if (event.key === "PageUp") delta = -5;
-            if (event.key === "PageDown") delta = 5;
-            if (event.key === "Home") {
-              delta = -column._selectedIndex;
-            }
-            if (event.key === "End") {
-              delta = column._options.length - 1 - column._selectedIndex;
-            }
-            if (!delta) return;
+            scroll.classList.add("is-dragging");
+            scroll.setPointerCapture(event.pointerId);
             event.preventDefault();
-            column._userActive = true;
-            adjustTimePicker(key, delta);
-            column._userActive = false;
+          });
+          scroll.addEventListener("pointermove", (event) => {
+            if (!drag || event.pointerId !== drag.pointerId) return;
+            const deltaY = event.clientY - drag.startY;
+            if (Math.abs(deltaY) > 3) drag.moved = true;
+            column._position = drag.startPosition - deltaY / TIME_PICKER_ROW_HEIGHT;
+            const nowTime = performance.now();
+            const deltaTime = Math.max(1, nowTime - drag.lastTime);
+            drag.velocity = -(event.clientY - drag.lastY) / deltaTime / TIME_PICKER_ROW_HEIGHT;
+            drag.lastY = event.clientY;
+            drag.lastTime = nowTime;
+            renderVirtualTimePickerColumn(column, { haptic: true, applyState: true });
+            event.preventDefault();
+          });
+          const finishDrag = (event) => {
+            if (!drag || event.pointerId !== drag.pointerId) return;
+            const finished = drag;
+            drag = null;
+            scroll.classList.remove("is-dragging");
+            if (scroll.hasPointerCapture(event.pointerId)) scroll.releasePointerCapture(event.pointerId);
+            if (finished.moved) {
+              launchVirtualTimePickerInertia(column, finished.velocity);
+              return;
+            }
+            const option = finished.startOption;
+            if (!option) {
+              animateVirtualTimePickerColumn(column, Math.round(column._position), 150);
+              return;
+            }
+            const logicalIndex = Number(option.dataset.logical);
+            const current = wrapTimePickerIndex(Math.round(column._position), column._options.length);
+            const delta = shortestTimePickerDelta(current, logicalIndex, column._options.length);
+            animateVirtualTimePickerColumn(
+              column,
+              Math.round(column._position) + delta,
+              Math.min(300, Math.max(120, Math.abs(delta) * 42))
+            );
+          };
+          scroll.addEventListener("pointerup", finishDrag);
+          scroll.addEventListener("pointercancel", finishDrag);
+          scroll.addEventListener("wheel", (event) => {
+            event.preventDefault();
+            const nowTime = performance.now();
+            if (column._wheelAt && nowTime - column._wheelAt < 45) return;
+            column._wheelAt = nowTime;
+            const direction = event.deltaY < 0 ? 1 : -1;
+            animateVirtualTimePickerColumn(
+              column,
+              Math.round(column._position) + direction,
+              140
+            );
+          }, { passive: false });
+          scroll.addEventListener("keydown", (event) => {
+            const length = column._options.length;
+            if (!length) return;
+            const current = wrapTimePickerIndex(Math.round(column._position), length);
+            let target = null;
+            if (event.key === "ArrowUp") target = current - 1;
+            if (event.key === "ArrowDown") target = current + 1;
+            if (event.key === "PageUp") target = current - 5;
+            if (event.key === "PageDown") target = current + 5;
+            if (event.key === "Home") target = 0;
+            if (event.key === "End") target = length - 1;
+            if (target === null) return;
+            event.preventDefault();
+            const wrapped = wrapTimePickerIndex(target, length);
+            const delta = shortestTimePickerDelta(current, wrapped, length);
+            animateVirtualTimePickerColumn(
+              column,
+              Math.round(column._position) + delta,
+              Math.min(280, Math.max(120, Math.abs(delta) * 38))
+            );
           });
         });
       }
@@ -8041,7 +8499,7 @@
 
       function closeTimePicker() {
         elements.timePickerColumns.forEach((column) => {
-          window.clearTimeout(column._settleTimer);
+          cancelVirtualTimePickerAnimation(column);
           column._userActive = false;
         });
         state.timePickerCallback = null;
@@ -8181,20 +8639,21 @@
 
       function setMode(mode) {
         if (mode === state.mode) return;
-        if (mode === "manual" && state.activeSide && sumDurations().total > 0) {
-          showToast("喂奶计时中，结束后再手动补记");
-          return;
-        }
-
         state.mode = mode;
         const isTimer = mode === "timer";
+        const activeTimerEdit = !isTimer && Boolean(state.activeSide && !state.timerEnded);
         elements.timerTab.classList.toggle("is-active", isTimer);
         elements.manualTab.classList.toggle("is-active", !isTimer);
         elements.timerTab.setAttribute("aria-selected", String(isTimer));
         elements.manualTab.setAttribute("aria-selected", String(!isTimer));
         elements.timerPanel.hidden = !isTimer;
         elements.manualPanel.hidden = isTimer;
-        if (!isTimer) initializeManualForm();
+        elements.activeTimerStartCard.hidden = !activeTimerEdit;
+        elements.manualBackfillCard.hidden = activeTimerEdit;
+        if (!isTimer) {
+          if (activeTimerEdit) renderActiveTimerStartEditor();
+          else initializeManualForm();
+        }
         renderTimer();
       }
 
@@ -9349,6 +9808,7 @@
         state.timerEnded = false;
         state.postFeedCue = null;
         state.topUp = null;
+        state.sessionStartedAt = null;
         resetCalculatorForm();
         state.manualLeftMin = 0;
         state.manualRightMin = 0;
@@ -9400,7 +9860,13 @@
         button.addEventListener("click", () => setStatus(button.dataset.status));
       });
 
-      elements.endButton.addEventListener("click", openSummary);
+      elements.endButton.addEventListener("click", () => {
+        if (state.mode === "manual" && state.activeSide && !state.timerEnded) {
+          setMode("timer");
+          return;
+        }
+        openSummary();
+      });
       elements.saveButton.addEventListener("click", saveSummary);
       elements.openCalculatorButton.addEventListener("click", openCalculator);
       elements.calculatorSaveButton.addEventListener("click", saveSummary);
@@ -9408,6 +9874,7 @@
         button.addEventListener("click", () => {
           const action = button.dataset.homeAction;
           if (action === "direct") {
+            if (state.mode !== "timer") setMode("timer");
             renderTimer();
             showView("timer");
           } else if (action === "formula" || action === "breast-bottle") {
@@ -9424,6 +9891,7 @@
           renderSummary();
           showView("summary");
         } else {
+          if (state.mode !== "timer") setMode("timer");
           renderTimer();
           showView("timer");
         }
@@ -9563,6 +10031,17 @@
           renderManualForm();
         });
       });
+      elements.timerStartTimeButton.addEventListener("click", () => {
+        openTimePicker(
+          "本次亲喂开始时间",
+          state.sessionStartedAt || Date.now(),
+          (timestamp) => {
+            applyActiveTimerStartTime(timestamp);
+            showToast("开始时间已更新，计时已重新计算");
+          },
+          { maxTimestamp: roundToMinute(Date.now()) }
+        );
+      });
       elements.manualStartTimeButton.addEventListener("click", () => {
         openTimePicker("开始时间", manualStartTimestamp() || Date.now(), (timestamp) => {
           state.manualStartAt = timestamp;
@@ -9663,9 +10142,12 @@
       });
 
       window.setInterval(() => {
-        if (state.mode === "timer" && state.activeSide && !state.paused) {
+        if (state.activeSide && !state.paused) {
           accumulateCurrent();
-          if (state.view === "timer") renderTimer();
+          if (state.view === "timer") {
+            if (state.mode === "timer") renderTimer();
+            else renderActiveTimerStartEditor();
+          }
           if (state.view === "home") renderActiveFeedFloat();
         }
       }, 250);
