@@ -9314,6 +9314,37 @@
         return a === b ? `${a} ml` : `${a}–${b} ml`;
       }
 
+      function applyRecentDiaperAdjustment(suggested, cue, referenceTimestamp, cap) {
+        const referenceTime = Number.isFinite(referenceTimestamp) ? referenceTimestamp : Date.now();
+        const windowStart = referenceTime - 30 * 60000;
+        const recentDirty = state.records
+          .filter((record) => {
+            if (!record || !Number.isFinite(record.at)) return false;
+            if (record.at < windowStart || record.at > referenceTime) return false;
+            return record.type === "poop" || (record.type === "diaper" && Boolean(record.dirty));
+          })
+          .sort((a, b) => b.at - a.at)[0];
+        if (!recentDirty) return { suggested, note: "" };
+
+        const minutesAgo = Math.max(0, Math.round((referenceTime - recentDirty.at) / 60000));
+        const timingText = minutesAgo <= 0 ? "刚刚" : `约 ${minutesAgo} 分钟前`;
+        if (cue !== "still-hungry") {
+          return {
+            suggested,
+            note: `最近一次便便在${timingText}，但宝宝当前没有明确“还在找奶”，因此没有因为排便增加补奶量。`
+          };
+        }
+
+        const adjusted = Math.min(cap, roundTo10(suggested + 10));
+        const delta = adjusted - suggested;
+        return {
+          suggested: adjusted,
+          note: delta > 0
+            ? `最近一次便便在${timingText}，宝宝当前明确还在找奶，已在原建议上增加 ${delta} ml。`
+            : `最近一次便便在${timingText}，宝宝当前还在找奶，但建议量已达到本餐上限，没有继续增加。`
+        };
+      }
+
       function estimateDirectTopUp(plan) {
         const cue = state.postFeedCue || "unsure";
         const cueText = state.postFeedCue ? CUE_LABELS[cue] : "未选择喂后状态";
@@ -9349,9 +9380,16 @@
             unsure: 0.45
           }[cue];
           const cap = Math.min(50, Math.max(10, floorTo10(plan.high * 0.4)));
-          const suggested = cue === "satisfied"
+          const baseSuggested = cue === "satisfied"
             ? 0
             : Math.max(10, Math.min(cap, roundTo10(remaining * cueFactor)));
+          const diaperAdjustment = applyRecentDiaperAdjustment(
+            baseSuggested,
+            cue,
+            Date.now(),
+            Math.min(60, cap + 10)
+          );
+          const suggested = diaperAdjustment.suggested;
           const historyNote = matches.length
             ? `目前只有 ${matches.length} 条相近历史，暂不足以直接套用`
             : "相似历史不足 2 条";
@@ -9363,7 +9401,8 @@
               : "本餐有效吃奶较充分";
           const basis =
             `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、` +
-            `${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。${historyNote}，先按宝宝基础和本餐表现给出保守试喂量，不要求喝完。`;
+            `${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。${historyNote}，先按宝宝基础和本餐表现给出保守试喂量，不要求喝完。` +
+            (diaperAdjustment.note ? `${diaperAdjustment.note}` : "");
 
           if (cue === "satisfied") {
             return {
@@ -9411,6 +9450,8 @@
         let suggested = Math.max(10, Math.min(roundTo10(historySuggested), capHigh));
         if (high < low) high = low;
         suggested = Math.max(low, Math.min(high, suggested));
+        const diaperAdjustment = applyRecentDiaperAdjustment(suggested, cue, Date.now(), capHigh);
+        suggested = diaperAdjustment.suggested;
         const rangeText = formatActualMlRange(historyLow, historyHigh);
         const amounts = [...new Set(matches.map((item) => `${item.consumed}`))].join("、");
         const hasDemo = matches.some((item) => item.demo);
@@ -9420,7 +9461,7 @@
             kind: "value",
             title: "通常可以先不补",
             explanation: `相似喂养里，历史实际补奶常见在 ${rangeText}。但宝宝已经满足时可以先不补，不必为了凑历史再喂；如果后面又出现觅食信号，按便于冲调的 10 ml 倍数，可以先试 ${suggested} ml。`,
-            basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、喂后满足。最相似的 ${matches.length} 次历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。这是试喂量，不要求喝完。`,
+            basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、喂后满足。最相似的 ${matches.length} 次历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。这是试喂量，不要求喝完。${diaperAdjustment.note}`,
             saveText: `通常可先不补（历史实际 ${rangeText}）`,
             matches,
             suggested,
@@ -9435,7 +9476,7 @@
           kind: "value",
           title: `建议先冲 ${suggested} ml`,
           explanation: `最相似的 ${matches.length} 次补奶，历史实际喝入常见在 ${rangeText}；结合当前状态，按 10 ml 倍数建议先冲 ${suggested} ml。${cueNote}`,
-          basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
+          basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。${diaperAdjustment.note}`,
           saveText: `建议先冲 ${suggested} ml（历史实际 ${rangeText}）`,
           matches,
           suggested,
@@ -9571,12 +9612,20 @@
             unsure: 0.45
           }[currentCue];
           const cap = Math.min(50, Math.max(10, floorTo10(plan.high * 0.4)));
-          const suggested = currentCue === "satisfied"
+          const baseSuggested = currentCue === "satisfied"
             ? 0
             : Math.max(10, Math.min(cap, roundTo10(remaining * cueFactor)));
+          const diaperAdjustment = applyRecentDiaperAdjustment(
+            baseSuggested,
+            currentCue,
+            timestamp,
+            Math.min(60, cap + 10)
+          );
+          const suggested = diaperAdjustment.suggested;
           const basis =
             `${lastFeedSummary} 宝宝每餐参考 ${perFeedText}，${currentCueText}。` +
-            "相似历史不足 2 条，先按上次亲喂、间隔和当前状态给出保守试喂量，不要求喝完。";
+            "相似历史不足 2 条，先按上次亲喂、间隔和当前状态给出保守试喂量，不要求喝完。" +
+            diaperAdjustment.note;
 
           if (currentCue === "satisfied") {
             return {
@@ -9627,6 +9676,8 @@
         let suggested = Math.max(10, Math.min(roundTo10(historySuggested), capHigh));
         if (high < low) high = low;
         suggested = Math.max(low, Math.min(high, suggested));
+        const diaperAdjustment = applyRecentDiaperAdjustment(suggested, state.formulaCue || "unsure", timestamp, capHigh);
+        suggested = diaperAdjustment.suggested;
         const rangeText = formatActualMlRange(historyLow, historyHigh);
         const amounts = [...new Set(matches.map((item) => `${item.consumed}`))].join("、");
         const hasDemo = matches.some((item) => item.demo);
@@ -9637,7 +9688,7 @@
             kind: "value",
             title: "通常可以先不喝",
             explanation: `相似历史里，历史实际喝入常见在 ${rangeText}。但宝宝现在已经满足时可以先不喝；如果之后又出现觅食信号，按便于冲调的 10 ml 倍数，可以先试 ${suggested} ml。`,
-            basis: `${lastFeedSummary} ${currentCueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
+            basis: `${lastFeedSummary} ${currentCueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。${diaperAdjustment.note}`,
             saveText: `通常可以先不喝（历史实际 ${rangeText}）`,
             matches,
             lastRecord,
@@ -9653,7 +9704,7 @@
           kind: "value",
           title: `建议先冲 ${suggested} ml`,
           explanation: `最相似的 ${matches.length} 次喂养，历史实际喝入常见在 ${rangeText}；结合间隔和当前状态，按 10 ml 倍数建议先冲 ${suggested} ml。${cueNote}`,
-          basis: `${lastFeedSummary} ${currentCueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
+          basis: `${lastFeedSummary} ${currentCueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。${diaperAdjustment.note}`,
           saveText: `建议先冲 ${suggested} ml（历史实际 ${rangeText}）`,
           matches,
           lastRecord,
