@@ -8557,6 +8557,12 @@
         return sorted[sorted.length - 1].consumed;
       }
 
+      function formatActualMlRange(low, high) {
+        const a = Math.round(Number(low) || 0);
+        const b = Math.round(Number(high) || 0);
+        return a === b ? `${a} ml` : `${a}–${b} ml`;
+      }
+
       function estimateDirectTopUp(plan) {
         const cue = state.postFeedCue || "unsure";
         const cueText = state.postFeedCue ? CUE_LABELS[cue] : "未选择喂后状态";
@@ -8646,12 +8652,15 @@
         const capHigh = plan.reference
           ? Math.max(15, floorTo15(plan.high))
           : Math.max(15, roundTo15(plan.high));
-        let low = Math.max(15, Math.min(roundTo15(weightedQuantile(matches, 0.25)), capHigh));
-        let high = Math.max(15, Math.min(roundTo15(weightedQuantile(matches, 0.75)), capHigh));
-        let suggested = Math.max(15, Math.min(roundTo15(weightedQuantile(matches, quantileByCue[cue])), capHigh));
+        const historyLow = weightedQuantile(matches, 0.25);
+        const historyHigh = weightedQuantile(matches, 0.75);
+        const historySuggested = weightedQuantile(matches, quantileByCue[cue]);
+        let low = Math.max(15, Math.min(roundTo15(historyLow), capHigh));
+        let high = Math.max(15, Math.min(roundTo15(historyHigh), capHigh));
+        let suggested = Math.max(15, Math.min(roundTo15(historySuggested), capHigh));
         if (high < low) high = low;
         suggested = Math.max(low, Math.min(high, suggested));
-        const rangeText = low === high ? `${low} ml` : `${low}–${high} ml`;
+        const rangeText = formatActualMlRange(historyLow, historyHigh);
         const amounts = [...new Set(matches.map((item) => `${item.consumed}`))].join("、");
         const hasDemo = matches.some((item) => item.demo);
 
@@ -8659,9 +8668,9 @@
           return {
             kind: "value",
             title: "通常可以先不补",
-            explanation: `相似喂养里，常见实际补奶在 ${rangeText}。但宝宝已经满足时可以为 0，不必为了凑历史再喂；如果后面又出现觅食信号，可以先试 ${suggested} ml。`,
+            explanation: `相似喂养里，历史实际补奶常见在 ${rangeText}。但宝宝已经满足时可以先不补，不必为了凑历史再喂；如果后面又出现觅食信号，按便于冲调的 15 ml 倍数，可以先试 ${suggested} ml。`,
             basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、喂后满足。最相似的 ${matches.length} 次历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。这是试喂量，不要求喝完。`,
-            saveText: `通常可先不补（相似历史参考 ${rangeText}）`,
+            saveText: `通常可先不补（历史实际 ${rangeText}）`,
             matches,
             suggested,
             rangeText
@@ -8674,9 +8683,9 @@
         return {
           kind: "value",
           title: `建议先冲 ${suggested} ml`,
-          explanation: `最相似的 ${matches.length} 次补奶，实际喝入常见在 ${rangeText}。${cueNote}`,
+          explanation: `最相似的 ${matches.length} 次补奶，历史实际喝入常见在 ${rangeText}；结合当前状态，按 15 ml 倍数建议先冲 ${suggested} ml。${cueNote}`,
           basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
-          saveText: `建议先冲 ${suggested} ml（相似历史 ${rangeText}）`,
+          saveText: `建议先冲 ${suggested} ml（历史实际 ${rangeText}）`,
           matches,
           suggested,
           rangeText
@@ -8859,12 +8868,15 @@
         const gapShift = Math.min(0.22, features.sinceLastFeedMin / 180 * 0.22);
         const targetQuantile = Math.min(0.92, quantileByCue[cue] + gapShift);
         const capHigh = Math.max(15, floorTo15(plan.high));
-        let low = Math.max(15, Math.min(roundTo15(weightedQuantile(matches, 0.25)), capHigh));
-        let high = Math.max(15, Math.min(roundTo15(weightedQuantile(matches, 0.75)), capHigh));
-        let suggested = Math.max(15, Math.min(roundTo15(weightedQuantile(matches, targetQuantile)), capHigh));
+        const historyLow = weightedQuantile(matches, 0.25);
+        const historyHigh = weightedQuantile(matches, 0.75);
+        const historySuggested = weightedQuantile(matches, targetQuantile);
+        let low = Math.max(15, Math.min(roundTo15(historyLow), capHigh));
+        let high = Math.max(15, Math.min(roundTo15(historyHigh), capHigh));
+        let suggested = Math.max(15, Math.min(roundTo15(historySuggested), capHigh));
         if (high < low) high = low;
         suggested = Math.max(low, Math.min(high, suggested));
-        const rangeText = low === high ? `${low} ml` : `${low}–${high} ml`;
+        const rangeText = formatActualMlRange(historyLow, historyHigh);
         const amounts = [...new Set(matches.map((item) => `${item.consumed}`))].join("、");
         const hasDemo = matches.some((item) => item.demo);
         const currentCueText = state.formulaCue ? `现在${CUE_LABELS[state.formulaCue]}` : "现在状态未记录";
@@ -8873,9 +8885,9 @@
           return {
             kind: "value",
             title: "通常可以先不喝",
-            explanation: `相似历史里，常见实际喝入在 ${rangeText}。但宝宝现在已经满足时可以为 0；如果之后又出现觅食信号，可以先试 ${suggested} ml。`,
+            explanation: `相似历史里，历史实际喝入常见在 ${rangeText}。但宝宝现在已经满足时可以先不喝；如果之后又出现觅食信号，按便于冲调的 15 ml 倍数，可以先试 ${suggested} ml。`,
             basis: `${lastFeedSummary} ${currentCueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
-            saveText: `通常可以先不喝（相似历史参考 ${rangeText}）`,
+            saveText: `通常可以先不喝（历史实际 ${rangeText}）`,
             matches,
             lastRecord,
             features,
@@ -8889,9 +8901,9 @@
         return {
           kind: "value",
           title: `建议先冲 ${suggested} ml`,
-          explanation: `最相似的 ${matches.length} 次喂养，实际喝入常见在 ${rangeText}。${cueNote}`,
+          explanation: `最相似的 ${matches.length} 次喂养，历史实际喝入常见在 ${rangeText}；结合间隔和当前状态，按 15 ml 倍数建议先冲 ${suggested} ml。${cueNote}`,
           basis: `${lastFeedSummary} ${currentCueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。`,
-          saveText: `建议先冲 ${suggested} ml（相似历史 ${rangeText}）`,
+          saveText: `建议先冲 ${suggested} ml（历史实际 ${rangeText}）`,
           matches,
           lastRecord,
           features,
