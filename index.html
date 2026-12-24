@@ -5762,13 +5762,39 @@
         }
       }
 
-      function persistDailyRecords() {
+      function mergeDailyRecords(storedRecords, currentRecords) {
+        const merged = new Map();
+        storedRecords.forEach((record) => merged.set(record.id, record));
+        currentRecords.forEach((record) => merged.set(record.id, record));
+        return [...merged.values()];
+      }
+
+      function syncDailyRecordsFromStorage({ render = true } = {}) {
+        const latest = loadDailyRecords();
+        if (JSON.stringify(latest) === JSON.stringify(state.records)) return false;
+        state.records = latest;
+        if (!render) return true;
+        renderHome();
+        if (state.view === "today") renderToday();
+        if (state.view === "analysis") renderAnalysis();
+        return true;
+      }
+
+      function persistDailyRecords({ allowRemoval = false } = {}) {
         try {
           const cutoff = Date.now() - 30 * 86400000;
-          state.records = state.records.filter((item) => item.at >= cutoff);
+          const currentRecords = state.records.filter((item) => item.at >= cutoff);
+          if (allowRemoval) {
+            state.records = currentRecords;
+          } else {
+            const storedRecords = loadDailyRecords().filter((item) => item.at >= cutoff);
+            state.records = mergeDailyRecords(storedRecords, currentRecords);
+          }
           window.localStorage.setItem(DAILY_RECORDS_STORAGE_KEY, JSON.stringify(state.records));
+          return true;
         } catch (error) {
           // 本地存储不可用时，本次会话内仍会保留记录。
+          return false;
         }
       }
 
@@ -6403,6 +6429,7 @@
       }
 
       function addDailyRecord(record) {
+        syncDailyRecordsFromStorage({ render: false });
         state.records.unshift({
           id: `record-${Date.now()}-${Math.random().toString(16).slice(2, 7)}`,
           ...record
@@ -6415,6 +6442,7 @@
 
       function saveSummaryDraft(overrides = {}) {
         if (!state.summary) return null;
+        syncDailyRecordsFromStorage({ render: false });
         const sums = summarizeDurations(state.summary.durations);
         const features = getCurrentFeedFeatures();
         const existing = state.draftRecordId
@@ -6458,6 +6486,7 @@
 
       function updateDraftRecord(fields) {
         if (!state.draftRecordId) return;
+        syncDailyRecordsFromStorage({ render: false });
         const record = state.records.find((item) => item.id === state.draftRecordId);
         if (!record) return;
         Object.assign(record, fields);
@@ -6466,8 +6495,9 @@
       }
 
       function deleteDailyRecord(id) {
+        syncDailyRecordsFromStorage({ render: false });
         state.records = state.records.filter((item) => item.id !== id);
-        persistDailyRecords();
+        persistDailyRecords({ allowRemoval: true });
         renderHome();
         renderToday();
         showToast("已删除这条记录");
@@ -6812,8 +6842,12 @@
       }
 
       function saveEditedRecord() {
+        syncDailyRecordsFromStorage({ render: false });
         const record = state.records.find((item) => item.id === state.editingRecordId);
-        if (!record) return;
+        if (!record) {
+          showToast("这条记录已不存在");
+          return;
+        }
         const timestamp = state.editRecordAt;
         if (!Number.isFinite(timestamp)) {
           showToast("请选择正确的记录时间");
@@ -6864,8 +6898,9 @@
 
       function deleteEditedRecord() {
         if (!state.editingRecordId) return;
+        syncDailyRecordsFromStorage({ render: false });
         state.records = state.records.filter((item) => item.id !== state.editingRecordId);
-        persistDailyRecords();
+        persistDailyRecords({ allowRemoval: true });
         state.editingRecordId = null;
         renderHome();
         showView("home");
@@ -9628,6 +9663,15 @@
       renderToday();
       showView("home");
 
+      window.addEventListener("storage", (event) => {
+        if (event.key === DAILY_RECORDS_STORAGE_KEY) {
+          syncDailyRecordsFromStorage();
+        }
+      });
+      window.addEventListener("pageshow", () => {
+        syncDailyRecordsFromStorage();
+      });
+
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         const hadController = Boolean(navigator.serviceWorker.controller);
         let refreshingForUpdate = false;
@@ -9665,6 +9709,7 @@
 
         document.addEventListener("visibilitychange", async () => {
           if (document.visibilityState !== "visible") return;
+          syncDailyRecordsFromStorage();
           try {
             const registration = await navigator.serviceWorker.getRegistration();
             if (!registration) return;
