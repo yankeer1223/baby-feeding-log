@@ -4550,6 +4550,32 @@
       margin-top: 13px;
     }
 
+    .edit-feed-state {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(233, 88, 134, 0.09);
+      background: #fff7fa;
+    }
+
+    .edit-feed-state h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .edit-feed-state p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .edit-feed-state .choice-row {
+      margin-top: 11px;
+    }
+
     .edit-diaper-types {
       margin-top: 14px;
     }
@@ -5912,14 +5938,15 @@
                 <input id="editDirectEffective" type="number" inputmode="decimal" min="0" max="240" step="1">
               </label>
             </div>
-            <div class="feedback-amount">
-              <label for="editTopUpInput">补配方奶量（可选）</label>
-              <span class="calc-input-wrap">
-                <input id="editTopUpInput" type="number" inputmode="decimal" min="0" max="300" step="5">
-                <span>ml</span>
-              </span>
-              <input class="amount-slider" id="editTopUpSlider" type="range" min="0" max="240" step="5" value="0">
-              <div class="slider-scale" data-slider-labels="editTopUpInput"></div>
+            <div class="edit-feed-state" id="editFeedStateSection">
+              <h3>亲喂后宝宝状态（可选）</h3>
+              <p id="editFeedStateHint">当时没有记录，可以选择补录，也可以不选。</p>
+              <div class="choice-row" aria-label="亲喂后宝宝状态">
+                <button class="choice-chip" type="button" data-edit-feed-state="satisfied" aria-pressed="false">满足放松</button>
+                <button class="choice-chip" type="button" data-edit-feed-state="still-hungry" aria-pressed="false">还在找奶</button>
+                <button class="choice-chip" type="button" data-edit-feed-state="crying" aria-pressed="false">哭闹难安抚</button>
+                <button class="choice-chip" type="button" data-edit-feed-state="unsure" aria-pressed="false">说不准</button>
+              </div>
             </div>
           </div>
 
@@ -6391,8 +6418,9 @@
         editDirectSection: $("#editDirectSection"),
         editDirectTotal: $("#editDirectTotal"),
         editDirectEffective: $("#editDirectEffective"),
-        editTopUpInput: $("#editTopUpInput"),
-        editTopUpSlider: $("#editTopUpSlider"),
+        editFeedStateSection: $("#editFeedStateSection"),
+        editFeedStateHint: $("#editFeedStateHint"),
+        editFeedStateButtons: $$("[data-edit-feed-state]"),
         editDiaperSection: $("#editDiaperSection"),
         editDiaperButtons: $$("[data-edit-diaper]"),
         editPoopTagSection: $("#editPoopTagSection"),
@@ -6550,6 +6578,7 @@
         poopTags: [],
         diaperAt: Date.now(),
         editingRecordId: null,
+        editFeedCue: null,
         editDiaperWet: false,
         editDiaperDirty: false,
         editPoopTags: [],
@@ -7279,6 +7308,18 @@
         return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
       }
 
+      function renderEditFeedStateForm() {
+        elements.editFeedStateButtons.forEach((button) => {
+          const selected = state.editFeedCue === button.dataset.editFeedState;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        const cueLabel = state.editFeedCue ? CUE_LABELS[state.editFeedCue] : "";
+        elements.editFeedStateHint.textContent = cueLabel
+          ? `已记录为“${cueLabel}”，可以修改或取消。`
+          : "当时没有记录，可以选择补录，也可以不选。";
+      }
+
       function renderEditDiaperForm() {
         elements.editDiaperButtons.forEach((button) => {
           const type = button.dataset.editDiaper;
@@ -7323,9 +7364,8 @@
         if (isDirect) {
           elements.editDirectTotal.value = String(Math.round(((Number(record.totalSec) || 0) / 60) * 10) / 10);
           elements.editDirectEffective.value = String(Math.round(((Number(record.effectiveSec) || 0) / 60) * 10) / 10);
-          elements.editTopUpInput.value = Number.isFinite(record.formulaTopUpMl) ? String(record.formulaTopUpMl) : "";
-          elements.editTopUpSlider.value = String(Math.min(240, Math.round(Number(record.formulaTopUpMl) || 0)));
-          renderSliderWindow(elements.editTopUpSlider);
+          state.editFeedCue = CUE_LABELS[record.cue] ? record.cue : null;
+          renderEditFeedStateForm();
         }
         if (isDiaper) {
           state.editDiaperWet = Boolean(record.wet) || record.type === "pee";
@@ -7368,11 +7408,7 @@
           record.totalSec = Math.round(totalMin * 60);
           record.effectiveSec = Math.round(effectiveMin * 60);
           record.ratio = record.totalSec > 0 ? record.effectiveSec / record.totalSec : 0;
-          const topUpRaw = elements.editTopUpInput.value.trim();
-          const topUp = Number(topUpRaw);
-          record.formulaTopUpMl = topUpRaw !== "" && Number.isFinite(topUp) && topUp >= 0
-            ? Math.round(topUp)
-            : undefined;
+          record.cue = state.editFeedCue || null;
         } else if (record.type === "diaper" || record.type === "pee" || record.type === "poop") {
           if (!state.editDiaperWet && !state.editDiaperDirty) {
             showToast("至少选择尿尿或便便");
@@ -8137,8 +8173,7 @@
 
       const SLIDER_LABEL_TARGETS = {
         bottleAmountSlider: "bottleAmountInput",
-        editAmountSlider: "editAmountInput",
-        editTopUpSlider: "editTopUpInput"
+        editAmountSlider: "editAmountInput"
       };
 
       function renderSliderWindow(slider) {
@@ -10193,7 +10228,13 @@
       });
       elements.saveDiaperButton.addEventListener("click", saveDiaperRecord);
       bindAmountSlider(elements.editAmountInput, elements.editAmountSlider);
-      bindAmountSlider(elements.editTopUpInput, elements.editTopUpSlider);
+      elements.editFeedStateButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const value = button.dataset.editFeedState;
+          state.editFeedCue = state.editFeedCue === value ? null : value;
+          renderEditFeedStateForm();
+        });
+      });
       elements.editDiaperButtons.forEach((button) => {
         button.addEventListener("click", () => {
           if (button.dataset.editDiaper === "wet") state.editDiaperWet = !state.editDiaperWet;
