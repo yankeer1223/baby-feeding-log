@@ -14,11 +14,11 @@
   <title>喂奶记录</title>
   <style>
     :root {
-      --ink: #2f2530;
-      --ink-soft: #6f616a;
-      --muted: #9b8d95;
-      --line: rgba(105, 70, 88, 0.1);
-      --surface: rgba(255, 255, 255, 0.88);
+      --ink: #1f1a1f;
+      --ink-soft: #4e464b;
+      --muted: #71666c;
+      --line: rgba(83, 58, 70, 0.13);
+      --surface: rgba(255, 255, 255, 0.95);
       --surface-solid: #ffffff;
       --rose: #e95886;
       --rose-deep: #d94373;
@@ -50,8 +50,11 @@
       min-height: 100vh;
       min-height: 100dvh;
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC",
-        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", sans-serif;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: auto;
       background:
         radial-gradient(circle at 14% 8%, rgba(255, 216, 231, 0.95), transparent 32%),
         radial-gradient(circle at 88% 86%, rgba(235, 221, 250, 0.8), transparent 32%),
@@ -92,8 +95,8 @@
       min-height: 650px;
       overflow: hidden;
       background:
-        radial-gradient(circle at 90% 0%, rgba(255, 201, 222, 0.5), transparent 27%),
-        linear-gradient(180deg, #fff6f9 0%, #fffafb 43%, #fff7fa 100%);
+        radial-gradient(circle at 90% 0%, rgba(255, 214, 230, 0.42), transparent 27%),
+        linear-gradient(180deg, #fffafd 0%, #ffffff 48%, #fffafd 100%);
       border: 1px solid rgba(255, 255, 255, 0.92);
       border-radius: 40px;
       box-shadow: 0 32px 90px rgba(113, 52, 82, 0.2), 0 8px 28px rgba(113, 52, 82, 0.08);
@@ -176,7 +179,7 @@
 
     .topbar h1 {
       margin: 0;
-      font-size: 18px;
+      font-size: 19px;
       line-height: 1.25;
       font-weight: 700;
       letter-spacing: 0.01em;
@@ -210,7 +213,7 @@
       justify-content: center;
       gap: 5px;
       font-size: 12px;
-      font-weight: 650;
+      font-weight: 600;
       cursor: pointer;
       transition: transform 150ms ease, background 150ms ease;
     }
@@ -233,7 +236,7 @@
       align-items: center;
       gap: 4px;
       font-size: 12px;
-      font-weight: 650;
+      font-weight: 600;
       color: var(--ink-soft);
     }
 
@@ -362,7 +365,7 @@
       min-width: 0;
       color: var(--ink-soft);
       font-size: 13px;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .session-pill i {
@@ -406,7 +409,7 @@
       color: var(--ink);
       font-size: clamp(47px, 13vw, 54px);
       line-height: 1.12;
-      font-weight: 760;
+      font-weight: 700;
       letter-spacing: -0.055em;
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum";
@@ -430,7 +433,7 @@
 
     .timer-meta strong {
       color: var(--rose-deep);
-      font-weight: 750;
+      font-weight: 700;
     }
 
     .timer-meta .side-context {
@@ -528,7 +531,7 @@
       margin: 0;
       font-size: 15px;
       line-height: 1.3;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .section-heading span {
@@ -631,14 +634,14 @@
       background: linear-gradient(135deg, #ef78a0, #df4d7d);
       box-shadow: 0 4px 12px rgba(210, 67, 113, 0.24);
       font-size: 10px;
-      font-weight: 720;
+      font-weight: 700;
       line-height: 1.2;
     }
 
     .side-label {
       color: var(--ink);
       font-size: 15px;
-      font-weight: 720;
+      font-weight: 700;
       line-height: 1.2;
     }
 
@@ -692,19 +695,19 @@
       color: var(--ink);
       font-size: 20px;
       line-height: 1;
-      font-weight: 760;
+      font-weight: 700;
       letter-spacing: -0.035em;
     }
 
     .side-button.is-idle .side-time {
       color: var(--ink-soft);
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .side-sub {
       color: var(--muted);
       font-size: 11px;
-      font-weight: 620;
+      font-weight: 600;
       line-height: 1.2;
     }
 
@@ -881,7 +884,7 @@
       color: var(--ink-soft);
       font-size: 13px;
       line-height: 1;
-      font-weight: 720;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -901,7 +904,7 @@
     .manual-card h2 {
       margin: 0;
       font-size: 18px;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .manual-card > p {
@@ -956,7 +959,7 @@
       margin-top: 4px;
       color: var(--ink);
       font-size: 22px;
-      font-weight: 760;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1000,7 +1003,7 @@
       margin-top: 4px;
       color: var(--ink);
       font-size: 17px;
-      font-weight: 760;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1018,7 +1021,7 @@
     .manual-side-title {
       margin-bottom: 11px;
       font-size: 14px;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .manual-fields {
@@ -1056,7 +1059,7 @@
       color: var(--ink);
       background: transparent;
       font-size: 17px;
-      font-weight: 720;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       appearance: textfield;
     }
@@ -1092,7 +1095,7 @@
       gap: 12px;
       color: var(--ink);
       font-size: 15px;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .manual-form-row small {
@@ -1198,7 +1201,7 @@
       place-items: center;
       scroll-snap-align: center;
       font-size: 19px;
-      font-weight: 650;
+      font-weight: 600;
       line-height: 36px;
       font-variant-numeric: tabular-nums;
       transition: color 100ms ease, font-size 100ms ease;
@@ -1207,7 +1210,7 @@
     .wheel-number.is-current {
       color: var(--ink);
       font-size: 28px;
-      font-weight: 760;
+      font-weight: 700;
     }
 
     .wheel-caption {
@@ -1218,7 +1221,7 @@
       bottom: 8px;
       color: var(--ink-soft);
       font-size: 10px;
-      font-weight: 650;
+      font-weight: 600;
       pointer-events: none;
     }
 
@@ -1280,7 +1283,7 @@
     .manual-end-row strong {
       color: var(--ink-soft);
       font-size: 14px;
-      font-weight: 650;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1292,7 +1295,7 @@
       justify-content: space-between;
       color: var(--ink);
       font-size: 14px;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .manual-last-used > div {
@@ -1308,7 +1311,7 @@
       color: var(--muted);
       background: #f7f0f3;
       font-size: 12px;
-      font-weight: 650;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -1362,7 +1365,7 @@
       background: linear-gradient(135deg, #ee6c96 0%, var(--rose) 48%, #d84676 100%);
       box-shadow: 0 14px 30px rgba(220, 74, 123, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       font-size: 16px;
-      font-weight: 740;
+      font-weight: 700;
       letter-spacing: 0.01em;
       cursor: pointer;
       transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
@@ -1390,7 +1393,7 @@
     .summary-intro .eyebrow {
       color: var(--rose-deep);
       font-size: 11px;
-      font-weight: 720;
+      font-weight: 700;
       letter-spacing: 0.12em;
     }
 
@@ -1398,7 +1401,7 @@
       margin: 5px 0 0;
       font-size: 22px;
       line-height: 1.3;
-      font-weight: 760;
+      font-weight: 700;
       letter-spacing: -0.02em;
     }
 
@@ -1416,7 +1419,7 @@
       text-align: center;
       font-size: 49px;
       line-height: 1.1;
-      font-weight: 760;
+      font-weight: 700;
       letter-spacing: -0.055em;
       font-variant-numeric: tabular-nums;
     }
@@ -1430,7 +1433,7 @@
 
     .summary-effective strong {
       color: var(--rose-deep);
-      font-weight: 750;
+      font-weight: 700;
     }
 
     .summary-timeline {
@@ -1497,7 +1500,7 @@
     .state-stat strong {
       color: var(--ink);
       font-size: 13px;
-      font-weight: 720;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1521,7 +1524,7 @@
 
     .side-stats strong {
       color: var(--ink);
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .review-card {
@@ -1543,7 +1546,7 @@
     .review-head h3 {
       margin: 0;
       font-size: 15px;
-      font-weight: 720;
+      font-weight: 700;
       line-height: 1.35;
     }
 
@@ -1569,7 +1572,7 @@
       color: var(--ink-soft);
       background: #fff;
       font-size: 13px;
-      font-weight: 650;
+      font-weight: 600;
       cursor: pointer;
       transition: transform 140ms ease, color 150ms ease, border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
     }
@@ -1599,7 +1602,7 @@
       background: #fff;
       color: var(--ink-soft);
       font-size: 14px;
-      font-weight: 680;
+      font-weight: 700;
       cursor: pointer;
       transition: transform 140ms ease, color 150ms ease, border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
     }
@@ -1636,7 +1639,7 @@
     .spit-details > label {
       color: var(--ink-soft);
       font-size: 12px;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .spit-details .choice-row {
@@ -1718,7 +1721,7 @@
       margin: 0;
       font-size: 15px;
       line-height: 1.35;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .calculator-entry p {
@@ -1785,7 +1788,7 @@
 
     .calc-context strong {
       color: var(--rose-deep);
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .calc-context span:last-child {
@@ -1817,7 +1820,7 @@
       margin: 0;
       font-size: 15px;
       line-height: 1.35;
-      font-weight: 720;
+      font-weight: 700;
       display: flex;
       align-items: center;
       gap: 7px;
@@ -1833,7 +1836,7 @@
       display: inline-grid;
       place-items: center;
       font-size: 11px;
-      font-weight: 750;
+      font-weight: 700;
       box-shadow: 0 4px 10px rgba(220, 74, 123, 0.2);
     }
 
@@ -1858,7 +1861,7 @@
       color: #ad6b82;
       background: #fff0f5;
       font-size: 9.5px;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .calc-fields {
@@ -1875,7 +1878,7 @@
       gap: 6px;
       color: var(--ink-soft);
       font-size: 11px;
-      font-weight: 620;
+      font-weight: 600;
     }
 
     .calc-input-wrap {
@@ -1905,7 +1908,7 @@
       color: var(--ink);
       background: transparent;
       font-size: 16px;
-      font-weight: 720;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1955,7 +1958,7 @@
       color: var(--muted);
       background: transparent;
       font-size: 12px;
-      font-weight: 650;
+      font-weight: 600;
       cursor: pointer;
       transition: color 150ms ease, background 150ms ease, box-shadow 150ms ease;
     }
@@ -1996,7 +1999,7 @@
     .plan-row strong {
       color: var(--ink);
       font-size: 14px;
-      font-weight: 740;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -2053,7 +2056,7 @@
       display: block;
       color: var(--ink);
       font-size: 13px;
-      font-weight: 720;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -2122,7 +2125,7 @@
       margin-bottom: 7px;
       color: var(--ink-soft);
       font-size: 11px;
-      font-weight: 620;
+      font-weight: 600;
     }
 
     .baby-profile-summary {
@@ -2146,7 +2149,7 @@
       display: grid;
       place-items: center;
       font-size: 17px;
-      font-weight: 760;
+      font-weight: 700;
     }
 
     .baby-profile-copy {
@@ -2159,7 +2162,7 @@
       color: var(--ink);
       font-size: 14px;
       line-height: 1.35;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .baby-profile-copy span {
@@ -2178,7 +2181,7 @@
       color: var(--rose-deep);
       background: #fff;
       font-size: 10.5px;
-      font-weight: 680;
+      font-weight: 700;
       cursor: pointer;
       box-shadow: 0 2px 9px rgba(111, 66, 88, 0.06);
     }
@@ -2248,7 +2251,7 @@
       margin: 0;
       font-size: 18px;
       line-height: 1.3;
-      font-weight: 750;
+      font-weight: 700;
     }
 
     .profile-hero p {
@@ -2270,7 +2273,7 @@
     .profile-form-card h3 {
       margin: 0 0 14px;
       font-size: 15px;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .profile-field {
@@ -2279,7 +2282,7 @@
       gap: 7px;
       color: var(--ink-soft);
       font-size: 11.5px;
-      font-weight: 630;
+      font-weight: 600;
     }
 
     .profile-field + .profile-field {
@@ -2296,7 +2299,7 @@
       color: var(--ink);
       background: #fff;
       font-size: 16px;
-      font-weight: 620;
+      font-weight: 600;
       transition: border-color 150ms ease, box-shadow 150ms ease;
     }
 
@@ -2328,7 +2331,7 @@
 
     .profile-age-hint strong {
       color: var(--rose-deep);
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .profile-privacy {
@@ -2345,7 +2348,7 @@
     .result-section-head > span {
       color: var(--rose-deep);
       font-size: 10.5px;
-      font-weight: 750;
+      font-weight: 700;
       letter-spacing: 0.12em;
     }
 
@@ -2353,7 +2356,7 @@
       margin: 4px 0 0;
       font-size: 18px;
       line-height: 1.35;
-      font-weight: 760;
+      font-weight: 700;
       letter-spacing: -0.015em;
     }
 
@@ -2388,7 +2391,7 @@
       color: var(--ink);
       font-size: 35px;
       line-height: 1.22;
-      font-weight: 760;
+      font-weight: 700;
       letter-spacing: -0.035em;
       font-variant-numeric: tabular-nums;
     }
@@ -2433,7 +2436,7 @@
     .home-intro span {
       color: var(--rose-deep);
       font-size: 10.5px;
-      font-weight: 750;
+      font-weight: 700;
       letter-spacing: 0.12em;
     }
 
@@ -2441,7 +2444,7 @@
       margin: 4px 0 0;
       font-size: 22px;
       line-height: 1.3;
-      font-weight: 760;
+      font-weight: 700;
       letter-spacing: -0.025em;
     }
 
@@ -2527,7 +2530,7 @@
       display: block;
       font-size: 15px;
       line-height: 1.3;
-      font-weight: 730;
+      font-weight: 700;
     }
 
     .feed-method-copy small {
@@ -2569,7 +2572,7 @@
       margin: 0;
       font-size: 15px;
       line-height: 1.35;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .daily-care-head p,
@@ -2662,7 +2665,7 @@
       color: var(--rose-deep);
       background: #fff0f5;
       font-size: 10.5px;
-      font-weight: 680;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -2691,7 +2694,7 @@
       margin-top: 3px;
       color: var(--ink);
       font-size: 14px;
-      font-weight: 740;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -2719,7 +2722,7 @@
       display: grid;
       place-items: center;
       font-size: 13px;
-      font-weight: 750;
+      font-weight: 700;
     }
 
     .record-icon.breast-direct {
@@ -2777,7 +2780,7 @@
       flex: 0 0 auto;
       color: var(--ink-soft);
       font-size: 10.5px;
-      font-weight: 650;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
@@ -2789,7 +2792,7 @@
       color: #a48f99;
       background: rgba(255, 255, 255, 0.75);
       font-size: 9.5px;
-      font-weight: 650;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -2812,14 +2815,14 @@
     .today-summary-card > span {
       color: var(--rose-deep);
       font-size: 10.5px;
-      font-weight: 750;
+      font-weight: 700;
       letter-spacing: 0.12em;
     }
 
     .today-summary-card h2 {
       margin: 4px 0 0;
       font-size: 20px;
-      font-weight: 760;
+      font-weight: 700;
     }
 
     .today-summary-card p {
@@ -2848,7 +2851,7 @@
       display: block;
       color: var(--muted);
       font-size: 10px;
-      font-weight: 620;
+      font-weight: 600;
     }
 
     .today-stat-card strong {
@@ -2857,7 +2860,7 @@
       color: var(--ink);
       font-size: 19px;
       line-height: 1.2;
-      font-weight: 760;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -2888,7 +2891,7 @@
     .bottle-entry-card h2 {
       margin: 0;
       font-size: 19px;
-      font-weight: 750;
+      font-weight: 700;
     }
 
     .bottle-entry-card > p {
@@ -2929,7 +2932,7 @@
       display: block;
       color: var(--ink-soft);
       font-size: 11.5px;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .bottle-amount-input {
@@ -2957,7 +2960,7 @@
       background: transparent;
       font-size: 36px;
       line-height: 1;
-      font-weight: 760;
+      font-weight: 700;
       text-align: center;
       font-variant-numeric: tabular-nums;
       display: flex;
@@ -2968,7 +2971,7 @@
     .bottle-amount-input span {
       color: var(--muted);
       font-size: 14px;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .amount-slider {
@@ -3044,7 +3047,7 @@
     .slider-scale span.is-current {
       color: var(--rose-deep);
       font-size: 14px;
-      font-weight: 760;
+      font-weight: 700;
     }
 
     .ruler-slider {
@@ -3157,7 +3160,7 @@
     .formula-reference-head span {
       color: var(--rose-deep);
       font-size: 10.5px;
-      font-weight: 750;
+      font-weight: 700;
       letter-spacing: 0.08em;
     }
 
@@ -3165,7 +3168,7 @@
       margin: 5px 0 0;
       font-size: 18px;
       line-height: 1.3;
-      font-weight: 750;
+      font-weight: 700;
     }
 
     .formula-reference-head strong {
@@ -3340,7 +3343,7 @@
       padding-top: 8px;
       color: var(--ink-soft);
       font-size: 11px;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .day-timeline .record-icon {
@@ -3366,7 +3369,7 @@
       color: var(--ink);
       font-size: 13.5px;
       line-height: 1.35;
-      font-weight: 710;
+      font-weight: 700;
     }
 
     .record-details {
@@ -3382,7 +3385,7 @@
       color: var(--ink-soft);
       font-size: 13px;
       line-height: 1.45;
-      font-weight: 650;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
@@ -3404,7 +3407,7 @@
       color: var(--rose-deep);
       background: #ffe8f1;
       font-size: 9.5px;
-      font-weight: 680;
+      font-weight: 700;
       line-height: 1.15;
     }
 
@@ -3487,7 +3490,7 @@
     .active-feed-side-badge strong {
       margin-top: 2px;
       font-size: 11px;
-      font-weight: 780;
+      font-weight: 700;
     }
 
     .active-feed-main {
@@ -3524,7 +3527,7 @@
       display: block;
       font-size: 12.5px;
       line-height: 1.25;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .active-feed-copy small {
@@ -3532,7 +3535,7 @@
       margin-top: 2px;
       color: var(--rose-deep);
       font-size: 12px;
-      font-weight: 750;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -3560,7 +3563,7 @@
       justify-content: center;
       gap: 3px;
       font-size: 10.5px;
-      font-weight: 680;
+      font-weight: 700;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(105, 64, 84, 0.07);
     }
@@ -3617,7 +3620,7 @@
       align-items: center;
       gap: 4px;
       font-size: 9.5px;
-      font-weight: 650;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -3675,7 +3678,7 @@
     .diaper-card h2 {
       margin: 0;
       font-size: 19px;
-      font-weight: 750;
+      font-weight: 700;
     }
 
     .diaper-card > p {
@@ -3733,7 +3736,7 @@
       display: grid;
       place-items: center;
       font-size: 14px;
-      font-weight: 750;
+      font-weight: 700;
     }
 
     .diaper-type-icon.wet {
@@ -3749,7 +3752,7 @@
     .diaper-type-button strong {
       display: block;
       font-size: 14px;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .diaper-type-button small {
@@ -3770,7 +3773,7 @@
       display: block;
       color: var(--ink);
       font-size: 12px;
-      font-weight: 680;
+      font-weight: 700;
     }
 
     .poop-tag-section .choice-row {
@@ -3788,7 +3791,7 @@
       margin-top: 15px;
       color: var(--ink-soft);
       font-size: 11.5px;
-      font-weight: 630;
+      font-weight: 600;
     }
 
     .diaper-note-field textarea {
@@ -3836,7 +3839,7 @@
     .analysis-note strong {
       display: block;
       font-size: 12.5px;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .analysis-note p {
@@ -3875,7 +3878,7 @@
     .interval-card span {
       color: var(--muted);
       font-size: 10.5px;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .interval-card strong {
@@ -3884,7 +3887,7 @@
       color: var(--ink);
       font-size: 22px;
       line-height: 1.15;
-      font-weight: 760;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -3911,13 +3914,13 @@
     .analysis-long-gap span {
       color: var(--muted);
       font-size: 10.5px;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .analysis-long-gap strong {
       color: var(--ink);
       font-size: 18px;
-      font-weight: 760;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -3955,7 +3958,7 @@
       margin: 0;
       font-size: 15px;
       line-height: 1.35;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .analysis-card-head p {
@@ -3972,7 +3975,7 @@
       color: var(--rose-deep);
       background: #fff0f5;
       font-size: 9.5px;
-      font-weight: 680;
+      font-weight: 700;
     }
 
     .rhythm-legend,
@@ -4216,7 +4219,7 @@
       color: var(--rose-deep);
       background: #fff0f5;
       font-size: 8px;
-      font-weight: 720;
+      font-weight: 700;
       line-height: 1.25;
       text-align: center;
     }
@@ -4225,7 +4228,7 @@
       padding-bottom: 3px;
       color: var(--muted);
       font-size: 8.5px;
-      font-weight: 650;
+      font-weight: 600;
       text-align: center;
       font-variant-numeric: tabular-nums;
     }
@@ -4240,7 +4243,7 @@
       align-items: center;
       color: var(--muted);
       font-size: 8px;
-      font-weight: 620;
+      font-weight: 600;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
@@ -4263,7 +4266,7 @@
       display: grid;
       place-items: center;
       font-size: 10px;
-      font-weight: 760;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -4333,7 +4336,7 @@
       display: grid;
       place-items: center;
       font-size: 11px;
-      font-weight: 730;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       cursor: default;
     }
@@ -4407,7 +4410,7 @@
       display: grid;
       place-items: center;
       font-size: 9px;
-      font-weight: 720;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
@@ -4428,7 +4431,7 @@
 
     .analysis-peak-windows strong {
       color: var(--rose-deep);
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .analysis-structure,
@@ -4457,7 +4460,7 @@
     .analysis-diaper-row strong {
       color: var(--ink);
       font-size: 12px;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .analysis-tag-cloud {
@@ -4473,7 +4476,7 @@
       color: #8d6734;
       background: #fff1d9;
       font-size: 9.5px;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .analysis-sources {
@@ -4505,14 +4508,14 @@
     .edit-record-kicker {
       color: var(--rose-deep);
       font-size: 10.5px;
-      font-weight: 750;
+      font-weight: 700;
       letter-spacing: 0.1em;
     }
 
     .edit-record-card h2 {
       margin: 4px 0 16px;
       font-size: 20px;
-      font-weight: 760;
+      font-weight: 700;
     }
 
     .edit-time-field {
@@ -4592,7 +4595,7 @@
     .time-picker-head strong {
       color: var(--ink);
       font-size: 16px;
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .time-picker-head button {
@@ -4687,7 +4690,7 @@
       justify-content: center;
       font-size: 18px;
       line-height: 1;
-      font-weight: 620;
+      font-weight: 600;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
       opacity: 0.58;
@@ -4698,7 +4701,7 @@
     .picker-option.is-selected {
       color: var(--ink);
       font-size: 26px;
-      font-weight: 780;
+      font-weight: 700;
       opacity: 1;
     }
 
@@ -4741,7 +4744,7 @@
       background: rgba(52, 38, 49, 0.92);
       box-shadow: 0 10px 30px rgba(52, 38, 49, 0.22);
       font-size: 12px;
-      font-weight: 620;
+      font-weight: 600;
       text-align: center;
       pointer-events: none;
       opacity: 0;
@@ -4786,7 +4789,7 @@
     .success-view h2 {
       margin: 24px 0 0;
       font-size: 23px;
-      font-weight: 760;
+      font-weight: 700;
       letter-spacing: -0.02em;
     }
 
@@ -4818,6 +4821,117 @@
     .success-view .primary-button {
       max-width: 320px;
       margin-top: 22px;
+    }
+
+    /* 统一提升清晰度与信息层级 */
+    .daily-summary-card,
+    .day-timeline,
+    .calculator-entry,
+    .review-card,
+    .manual-card,
+    .calc-card,
+    .bottle-entry-card,
+    .formula-reference-card,
+    .diaper-card,
+    .analysis-card,
+    .analysis-long-gap,
+    .profile-form-card,
+    .edit-record-card,
+    .today-summary-card,
+    .today-stat-card {
+      background-color: #fff;
+    }
+
+    .daily-summary-card {
+      padding: 15px 16px;
+    }
+
+    .daily-summary-row {
+      color: #50474c;
+      font-size: 13px;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .day-timeline {
+      gap: 16px;
+    }
+
+    .day-timeline .record-row {
+      gap: 12px;
+    }
+
+    .day-timeline .record-time {
+      padding-top: 4px;
+      color: #5b5157;
+      font-size: 12px;
+      line-height: 20px;
+      font-weight: 500;
+    }
+
+    .record-label {
+      width: 60px;
+      flex-basis: 60px;
+      padding-top: 4px;
+      color: #1f1a1f;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 700;
+    }
+
+    .record-details {
+      padding-top: 4px;
+    }
+
+    .record-detail-main {
+      color: #4c4449;
+      font-size: 13.5px;
+      line-height: 20px;
+      font-weight: 600;
+    }
+
+    .record-detail-secondary {
+      color: #72676d;
+      font-size: 11.5px;
+      line-height: 17px;
+      font-weight: 500;
+    }
+
+    .record-relative {
+      font-size: 10.5px;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    .home-dock button {
+      color: #5f545a;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .manual-card > p,
+    .calculator-entry p,
+    .calc-card-head p,
+    .bottle-entry-card > p,
+    .bottle-note,
+    .profile-privacy,
+    .analysis-card-head p,
+    .analysis-sources {
+      color: #62575e;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .analysis-card-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .manual-form-row,
+    .profile-field,
+    .calc-field {
+      font-size: 13.5px;
+      font-weight: 600;
     }
 
     @media (max-width: 520px) {
