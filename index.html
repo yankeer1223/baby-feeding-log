@@ -5949,6 +5949,7 @@
       const HISTORY_STORAGE_KEY = "feeding-record-topup-history-v1";
       const PROFILE_STORAGE_KEY = "feeding-record-baby-profile-v1";
       const DAILY_RECORDS_STORAGE_KEY = "feeding-record-daily-events-v1";
+      const ACTIVE_SESSION_STORAGE_KEY = "feeding-record-active-session-v1";
 
       function loadRealTopUpHistory() {
         try {
@@ -6050,6 +6051,116 @@
           // 本地存储不可用时，本次会话内仍会保留记录。
           return false;
         }
+      }
+
+      function clearActiveSessionStorage() {
+        try {
+          window.localStorage.removeItem(ACTIVE_SESSION_STORAGE_KEY);
+        } catch (error) {
+          // 存储不可用时忽略清理失败。
+        }
+      }
+
+      function saveActiveSession() {
+        if (!state.activeSide || state.timerEnded || state.summary) {
+          clearActiveSessionStorage();
+          return false;
+        }
+        try {
+          window.localStorage.setItem(ACTIVE_SESSION_STORAGE_KEY, JSON.stringify({
+            version: 1,
+            savedAt: Date.now(),
+            activeSide: state.activeSide,
+            currentStatus: state.currentStatus,
+            paused: Boolean(state.paused),
+            sessionStartedAt: state.sessionStartedAt,
+            durations: state.durations,
+            segments: state.segments
+          }));
+          state.lastActiveSessionSaveAt = Date.now();
+          return true;
+        } catch (error) {
+          return false;
+        }
+      }
+
+      function restoreActiveSession() {
+        let saved;
+        try {
+          const raw = window.localStorage.getItem(ACTIVE_SESSION_STORAGE_KEY);
+          if (!raw) return false;
+          saved = JSON.parse(raw);
+        } catch (error) {
+          clearActiveSessionStorage();
+          return false;
+        }
+        if (!saved || !["left", "right"].includes(saved.activeSide)) {
+          clearActiveSessionStorage();
+          return false;
+        }
+
+        const restoredDurations = emptyDurations();
+        ["left", "right"].forEach((side) => {
+          STATUS.forEach((status) => {
+            const value = Number(saved.durations && saved.durations[side] && saved.durations[side][status]);
+            restoredDurations[side][status] = Number.isFinite(value) && value > 0 ? value : 0;
+          });
+        });
+        const restoredSegments = Array.isArray(saved.segments)
+          ? saved.segments
+            .filter((segment) =>
+              segment &&
+              ["left", "right"].includes(segment.side) &&
+              STATUS.includes(segment.status) &&
+              Number(segment.seconds) > 0
+            )
+            .map((segment) => ({
+              side: segment.side,
+              status: segment.status,
+              seconds: Number(segment.seconds)
+            }))
+          : [];
+
+        state.activeSide = saved.activeSide;
+        state.currentStatus = STATUS.includes(saved.currentStatus) ? saved.currentStatus : "effective";
+        state.paused = Boolean(saved.paused);
+        state.sessionStartedAt = Number.isFinite(Number(saved.sessionStartedAt))
+          ? Number(saved.sessionStartedAt)
+          : Date.now() - Object.values(restoredDurations).reduce(
+            (total, statusMap) => total + Object.values(statusMap).reduce((sum, value) => sum + value, 0),
+            0
+          ) * 1000;
+        state.durations = restoredDurations;
+        state.segments = restoredSegments;
+        state.timerEnded = false;
+        state.summary = null;
+        state.draftRecordId = null;
+        state.mode = "timer";
+
+        if (!state.paused) {
+          const savedAt = Number(saved.savedAt);
+          const elapsed = Number.isFinite(savedAt)
+            ? Math.max(0, Math.min(24 * 3600, (Date.now() - savedAt) / 1000))
+            : 0;
+          if (elapsed > 0) {
+            state.durations[state.activeSide][state.currentStatus] += elapsed;
+            const lastSegment = state.segments[state.segments.length - 1];
+            if (lastSegment &&
+                lastSegment.side === state.activeSide &&
+                lastSegment.status === state.currentStatus) {
+              lastSegment.seconds += elapsed;
+            } else {
+              state.segments.push({
+                side: state.activeSide,
+                status: state.currentStatus,
+                seconds: elapsed
+              });
+            }
+          }
+        }
+        state.lastTick = now();
+        saveActiveSession();
+        return true;
       }
 
       const $ = (selector, root = document) => root.querySelector(selector);
@@ -6302,6 +6413,7 @@
         currentStatus: "effective",
         paused: false,
         sessionStartedAt: null,
+        lastActiveSessionSaveAt: 0,
         durations: emptyDurations(),
         segments: [],
         lastTick: 0,
@@ -7614,6 +7726,7 @@
             state.segments[state.segments.length - 1].status !== "effective") {
           state.segments.push({ side, status: "effective", seconds: 0 });
         }
+        saveActiveSession();
         renderTimer();
       }
 
@@ -7627,6 +7740,7 @@
         if (!last || last.side !== side || last.status !== "effective") {
           state.segments.push({ side, status: "effective", seconds: 0 });
         }
+        saveActiveSession();
         renderTimer();
       }
 
@@ -7646,6 +7760,7 @@
         if (!last || last.side !== state.activeSide || last.status !== status) {
           state.segments.push({ side: state.activeSide, status, seconds: 0 });
         }
+        saveActiveSession();
         renderTimer();
       }
 
@@ -7654,7 +7769,10 @@
         accumulateCurrent();
         state.paused = !state.paused;
         state.lastTick = now();
+        saveActiveSession();
         renderTimer();
+        renderActiveTimerStartEditor();
+        renderActiveFeedFloat();
       }
 
       function renderTimeline(target, segments, fallbackDurations = null, emptyMarkup = true) {
@@ -7777,6 +7895,7 @@
         });
         state.sessionStartedAt = nextStart;
         state.lastTick = now();
+        saveActiveSession();
         renderTimer();
         renderActiveTimerStartEditor();
         renderActiveFeedFloat();
@@ -8714,6 +8833,7 @@
         state.postFeedCue = null;
         state.topUp = null;
         saveSummaryDraft();
+        clearActiveSessionStorage();
         renderSummary();
         showView("summary");
       }
@@ -9809,6 +9929,7 @@
         state.postFeedCue = null;
         state.topUp = null;
         state.sessionStartedAt = null;
+        clearActiveSessionStorage();
         resetCalculatorForm();
         state.manualLeftMin = 0;
         state.manualRightMin = 0;
@@ -10144,6 +10265,7 @@
       window.setInterval(() => {
         if (state.activeSide && !state.paused) {
           accumulateCurrent();
+          if (Date.now() - state.lastActiveSessionSaveAt >= 1000) saveActiveSession();
           if (state.view === "timer") {
             if (state.mode === "timer") renderTimer();
             else renderActiveTimerStartEditor();
@@ -10152,10 +10274,12 @@
         }
       }, 250);
 
+      const restoredActiveSession = restoreActiveSession();
       renderTimer();
       renderHome();
       renderToday();
       showView("home");
+      if (restoredActiveSession) showToast("已恢复未结束的亲喂计时");
 
       window.addEventListener("storage", (event) => {
         if (event.key === DAILY_RECORDS_STORAGE_KEY) {
@@ -10164,6 +10288,12 @@
       });
       window.addEventListener("pageshow", () => {
         syncDailyRecordsFromStorage();
+      });
+      window.addEventListener("pagehide", () => {
+        if (state.activeSide) {
+          accumulateCurrent();
+          saveActiveSession();
+        }
       });
 
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
@@ -10202,7 +10332,22 @@
         });
 
         document.addEventListener("visibilitychange", async () => {
-          if (document.visibilityState !== "visible") return;
+          if (document.visibilityState !== "visible") {
+            if (state.activeSide) {
+              accumulateCurrent();
+              saveActiveSession();
+            }
+            return;
+          }
+          if (state.activeSide) {
+            accumulateCurrent();
+            saveActiveSession();
+            if (state.view === "timer") {
+              if (state.mode === "timer") renderTimer();
+              else renderActiveTimerStartEditor();
+            }
+            if (state.view === "home") renderActiveFeedFloat();
+          }
           syncDailyRecordsFromStorage();
           try {
             const registration = await navigator.serviceWorker.getRegistration();
