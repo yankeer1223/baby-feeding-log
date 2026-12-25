@@ -4681,9 +4681,10 @@
       margin: 0 auto;
       line-height: 34px;
       pointer-events: auto;
-      touch-action: pan-y;
+      touch-action: none;
       cursor: ns-resize;
       font-size: 14px;
+      -webkit-touch-callout: none;
     }
 
     .edit-duration-wheel .wheel-number.is-current {
@@ -9553,24 +9554,128 @@
           wheel._scroller = scroller;
           wheel._numbers = numbers;
           wheel._syncing = false;
+          wheel._dragging = false;
+          wheel._programmaticSnap = false;
+          wheel._wheelSnapFrame = 0;
           let snapTimer = null;
+          let drag = null;
+          const wheelHeight = EDIT_DURATION_WHEEL_HEIGHT;
+          const maxWheelTop = EDIT_DURATION_WHEEL_MAX * wheelHeight;
+
+          const clampWheelTop = (top) => Math.max(0, Math.min(maxWheelTop, top));
+
+          const commitWheelValue = (value) => {
+            const next = Math.max(0, Math.min(EDIT_DURATION_WHEEL_MAX, value));
+            if (side === "left") state.editDirectLeftMin = next;
+            else state.editDirectRightMin = next;
+            state.editSideDurationsDirty = true;
+            numbers.forEach((number, index) => number.classList.toggle("is-current", index === next));
+            scroller.setAttribute("aria-valuenow", String(next));
+            updateEditDirectTotalFromWheels();
+          };
+
+          const snapWheelTo = (value) => {
+            window.cancelAnimationFrame(wheel._wheelSnapFrame);
+            const targetValue = Math.max(0, Math.min(EDIT_DURATION_WHEEL_MAX, value));
+            const startTop = scroller.scrollTop;
+            const targetTop = targetValue * wheelHeight;
+            const duration = 180;
+            const startedAt = performance.now();
+            wheel._programmaticSnap = true;
+            scroller.style.scrollSnapType = "none";
+            const animate = (now) => {
+              const progress = Math.min(1, (now - startedAt) / duration);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              scroller.scrollTop = startTop + (targetTop - startTop) * eased;
+              if (progress < 1) {
+                wheel._wheelSnapFrame = window.requestAnimationFrame(animate);
+                return;
+              }
+              wheel._wheelSnapFrame = 0;
+              wheel._programmaticSnap = false;
+              scroller.style.scrollSnapType = "";
+              scroller.scrollTop = targetTop;
+              commitWheelValue(targetValue);
+            };
+            wheel._wheelSnapFrame = window.requestAnimationFrame(animate);
+          };
+
           const updateFromScroll = () => {
-            if (wheel._syncing) return;
+            if (wheel._syncing || wheel._programmaticSnap) return;
             const value = Math.max(0, Math.min(
               EDIT_DURATION_WHEEL_MAX,
-              Math.round(scroller.scrollTop / EDIT_DURATION_WHEEL_HEIGHT)
+              Math.round(scroller.scrollTop / wheelHeight)
             ));
-            if (side === "left") state.editDirectLeftMin = value;
-            else state.editDirectRightMin = value;
-            state.editSideDurationsDirty = true;
-            numbers.forEach((number, index) => number.classList.toggle("is-current", index === value));
-            scroller.setAttribute("aria-valuenow", String(value));
-            updateEditDirectTotalFromWheels();
+            commitWheelValue(value);
+            if (wheel._dragging) return;
             window.clearTimeout(snapTimer);
             snapTimer = window.setTimeout(() => {
-              scroller.scrollTo({ top: value * EDIT_DURATION_WHEEL_HEIGHT, behavior: "smooth" });
+              snapWheelTo(value);
             }, 90);
           };
+
+          const finishWheelDrag = (event, cancelled = false) => {
+            if (!drag || event.pointerId !== drag.pointerId) return;
+            const activeDrag = drag;
+            drag = null;
+            wheel._dragging = false;
+            wheel.classList.remove("is-dragging");
+            try {
+              if (wheel.hasPointerCapture(event.pointerId)) {
+                wheel.releasePointerCapture(event.pointerId);
+              }
+            } catch (error) {
+              // 某些旧版 WebKit 不支持指针捕获；松手后仍按当前值吸附。
+            }
+            const projectedTop = clampWheelTop(
+              scroller.scrollTop + (
+                cancelled || performance.now() - activeDrag.lastTime > 90
+                  ? 0
+                  : activeDrag.velocity * 170
+              )
+            );
+            snapWheelTo(Math.round(projectedTop / wheelHeight));
+          };
+
+          wheel.addEventListener("pointerdown", (event) => {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            if (!event.target.closest(".wheel-number")) return;
+            event.preventDefault();
+            window.clearTimeout(snapTimer);
+            window.cancelAnimationFrame(wheel._wheelSnapFrame);
+            wheel._programmaticSnap = false;
+            wheel._dragging = true;
+            wheel.classList.add("is-dragging");
+            scroller.style.scrollSnapType = "none";
+            try {
+              wheel.setPointerCapture(event.pointerId);
+            } catch (error) {
+              // 未捕获时仍会处理留在滚轮区域内的 pointermove。
+            }
+            drag = {
+              pointerId: event.pointerId,
+              startY: event.clientY,
+              startTop: scroller.scrollTop,
+              lastY: event.clientY,
+              lastTime: performance.now(),
+              velocity: 0
+            };
+          });
+          wheel.addEventListener("pointermove", (event) => {
+            if (!drag || event.pointerId !== drag.pointerId) return;
+            event.preventDefault();
+            const now = performance.now();
+            const elapsed = Math.max(1, now - drag.lastTime);
+            const moved = drag.lastY - event.clientY;
+            drag.velocity = drag.velocity * 0.45 + (moved / elapsed) * 0.55;
+            drag.lastY = event.clientY;
+            drag.lastTime = now;
+            scroller.scrollTop = clampWheelTop(
+              drag.startTop + drag.startY - event.clientY
+            );
+          });
+          wheel.addEventListener("pointerup", (event) => finishWheelDrag(event));
+          wheel.addEventListener("pointercancel", (event) => finishWheelDrag(event, true));
           scroller.addEventListener("scroll", updateFromScroll, { passive: true });
           scroller.addEventListener("keydown", (event) => {
             if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(event.key)) return;
