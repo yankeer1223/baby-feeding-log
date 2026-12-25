@@ -6847,13 +6847,25 @@
 
       function recordPrimaryDetail(record) {
         if (record.type === "breast-direct") {
-          const sides = [
-            { key: "left", label: "左", sec: Number(record.leftSec) || 0 },
-            { key: "right", label: "右", sec: Number(record.rightSec) || 0 }
-          ].filter((side) => side.sec > 0);
+          const sideMap = {
+            left: { key: "left", label: "左", sec: Number(record.leftSec) || 0 },
+            right: { key: "right", label: "右", sec: Number(record.rightSec) || 0 }
+          };
+          const availableSides = ["left", "right"].filter((side) => sideMap[side].sec > 0);
+          let sideOrder = Array.isArray(record.sideOrder)
+            ? record.sideOrder.filter((side, index, list) =>
+              availableSides.includes(side) && list.indexOf(side) === index
+            )
+            : [];
+          if (!sideOrder.length && availableSides.length === 2) {
+            const inferredStart = record.lastSide === "left" ? "right" : "left";
+            sideOrder = [inferredStart, inferredStart === "left" ? "right" : "left"];
+          }
+          availableSides.forEach((side) => {
+            if (!sideOrder.includes(side)) sideOrder.push(side);
+          });
+          const sides = sideOrder.map((side) => sideMap[side]);
           if (sides.length) {
-            if (record.lastSide === "left") sides.sort((a, b) => (a.key === "left" ? -1 : 1));
-            else sides.sort((a, b) => (a.key === "right" ? -1 : 1));
             return sides.map((side) => `${side.label} ${formatGapMinutes(side.sec / 60)}`).join(" › ");
           }
           return `共 ${formatGapMinutes((Number(record.totalSec) || 0) / 60)}`;
@@ -6965,6 +6977,19 @@
         syncDailyRecordsFromStorage({ render: false });
         const sums = summarizeDurations(state.summary.durations);
         const features = getCurrentFeedFeatures();
+        const sideOrder = [];
+        (state.summary.segments || []).forEach((segment) => {
+          if (segment.seconds > 0 && ["left", "right"].includes(segment.side) && !sideOrder.includes(segment.side)) {
+            sideOrder.push(segment.side);
+          }
+        });
+        ["left", "right"].forEach((side) => {
+          if (sums.bySide[side] > 0 && !sideOrder.includes(side)) sideOrder.push(side);
+        });
+        if (state.summary.sourceMode === "manual" && sideOrder.length === 2) {
+          const inferredStart = state.summary.lastSide === "left" ? "right" : "left";
+          sideOrder.sort((a, b) => (a === inferredStart ? -1 : b === inferredStart ? 1 : 0));
+        }
         const existing = state.draftRecordId
           ? state.records.find((record) => record.id === state.draftRecordId)
           : null;
@@ -6984,6 +7009,7 @@
           leftSec: sums.bySide.left,
           rightSec: sums.bySide.right,
           lastSide: state.summary.lastSide || (sums.bySide.right > 0 ? "right" : "left"),
+          sideOrder,
           ratio: features.ratio,
           longestEffectiveSec: features.longestEffectiveSec,
           sides: features.sides,
