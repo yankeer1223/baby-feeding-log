@@ -133,6 +133,16 @@
       padding: 6px 18px 0;
     }
 
+    .topbar.is-detail {
+      min-height: 58px;
+      padding: 8px 18px 2px;
+    }
+
+    .topbar.is-detail .topbar-copy {
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .topbar-left {
       grid-column: 1;
       justify-self: start;
@@ -4512,6 +4522,11 @@
       letter-spacing: 0.1em;
     }
 
+    #editRecordView .edit-record-kicker,
+    #editRecordView .edit-record-card > h2 {
+      display: none;
+    }
+
     .edit-record-card h2 {
       margin: 4px 0 16px;
       font-size: 20px;
@@ -4574,6 +4589,256 @@
 
     .edit-feed-state .choice-row {
       margin-top: 11px;
+    }
+
+    .visual-breakdown {
+      margin-top: 14px;
+      padding: 15px 14px 14px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fff6fa, #f8f4ff);
+      border: 1px solid rgba(192, 83, 126, 0.09);
+    }
+
+    .visual-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .visual-head h3 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .visual-head span {
+      color: var(--muted);
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .side-totals {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .side-total {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .side-total.right {
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .side-dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+    }
+
+    .left-dot {
+      background: #e95886;
+    }
+
+    .right-dot {
+      background: #8473c9;
+    }
+
+    .side-total small {
+      display: block;
+      color: var(--muted);
+      font-size: 9.5px;
+    }
+
+    .side-total strong {
+      display: block;
+      margin-top: 2px;
+      color: var(--ink);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .side-ratio {
+      color: #80727a;
+      font-size: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .balance-bar {
+      height: 9px;
+      margin-top: 9px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #eee8ec;
+      display: flex;
+    }
+
+    .balance-bar .left {
+      background: linear-gradient(90deg, #ef7ca5, #df4d7d);
+    }
+
+    .balance-bar .right {
+      background: linear-gradient(90deg, #a397e8, #7567c9);
+    }
+
+    .switch-flow {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .switch-flow label {
+      display: block;
+      margin-bottom: 7px;
+      color: #75676f;
+      font-size: 9.5px;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .flow-pill {
+      min-width: 0;
+      flex: 1 1 0;
+      padding: 7px 4px;
+      border-radius: 11px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .flow-pill.left {
+      background: linear-gradient(135deg, #ef78a1, #df4d7d);
+    }
+
+    .flow-pill.right {
+      background: linear-gradient(135deg, #9b8ee3, #7466c8);
+    }
+
+    .flow-pill b {
+      display: block;
+      font-size: 10px;
+    }
+
+    .flow-pill span {
+      display: block;
+      margin-top: 2px;
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.9;
+    }
+
+    .flow-arrow {
+      flex: 0 0 auto;
+      color: #a896a0;
+      font-size: 13px;
+    }
+
+    .status-visual {
+      margin-top: 12px;
+    }
+
+    .status-visual-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-visual-head strong {
+      font-size: 11px;
+    }
+
+    .status-visual-head span {
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .status-bar {
+      height: 10px;
+      margin-top: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #eee8ec;
+      display: flex;
+      gap: 2px;
+    }
+
+    .status-bar i {
+      display: block;
+      min-width: 3px;
+    }
+
+    .status-bar .effective {
+      background: #e95886;
+    }
+
+    .status-bar .resting {
+      background: #88a0c7;
+    }
+
+    .status-bar .crying {
+      background: #9974cf;
+    }
+
+    .status-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .status-item {
+      padding: 8px 5px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.82);
+      text-align: center;
+    }
+
+    .status-item span {
+      display: block;
+      color: #766970;
+      font-size: 9px;
+    }
+
+    .status-item strong {
+      display: block;
+      margin-top: 3px;
+      color: var(--ink);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-item small {
+      display: block;
+      margin-top: 1px;
+      color: #8b7c84;
+      font-size: 9px;
+    }
+
+    .status-item.effective strong {
+      color: #d94373;
+    }
+
+    .status-item.resting strong {
+      color: #6884b1;
+    }
+
+    .status-item.crying strong {
+      color: #8364bd;
     }
 
     .edit-diaper-types {
@@ -5938,6 +6203,7 @@
                 <input id="editDirectEffective" type="number" inputmode="decimal" min="0" max="240" step="1">
               </label>
             </div>
+            <div class="visual-breakdown" id="editDirectBreakdown"></div>
             <div class="edit-feed-state" id="editFeedStateSection">
               <h3>亲喂后宝宝状态（可选）</h3>
               <p id="editFeedStateHint">当时没有记录，可以选择补录，也可以不选。</p>
@@ -6418,6 +6684,7 @@
         editDirectSection: $("#editDirectSection"),
         editDirectTotal: $("#editDirectTotal"),
         editDirectEffective: $("#editDirectEffective"),
+        editDirectBreakdown: $("#editDirectBreakdown"),
         editFeedStateSection: $("#editFeedStateSection"),
         editFeedStateHint: $("#editFeedStateHint"),
         editFeedStateButtons: $$("[data-edit-feed-state]"),
@@ -6990,6 +7257,18 @@
           const inferredStart = state.summary.lastSide === "left" ? "right" : "left";
           sideOrder.sort((a, b) => (a === inferredStart ? -1 : b === inferredStart ? 1 : 0));
         }
+        const sideRuns = [];
+        (state.summary.segments || []).forEach((segment) => {
+          if (segment.seconds <= 0 || !["left", "right"].includes(segment.side)) return;
+          const last = sideRuns[sideRuns.length - 1];
+          if (last && last.side === segment.side) last.seconds += segment.seconds;
+          else sideRuns.push({ side: segment.side, seconds: segment.seconds });
+        });
+        if (!sideRuns.length) {
+          sideOrder.forEach((side) => {
+            if (sums.bySide[side] > 0) sideRuns.push({ side, seconds: sums.bySide[side] });
+          });
+        }
         const existing = state.draftRecordId
           ? state.records.find((record) => record.id === state.draftRecordId)
           : null;
@@ -7010,6 +7289,7 @@
           rightSec: sums.bySide.right,
           lastSide: state.summary.lastSide || (sums.bySide.right > 0 ? "right" : "left"),
           sideOrder,
+          sideRuns,
           ratio: features.ratio,
           longestEffectiveSec: features.longestEffectiveSec,
           sides: features.sides,
@@ -7346,6 +7626,83 @@
           : "当时没有记录，可以选择补录，也可以不选。";
       }
 
+      function renderDirectRecordBreakdown(record) {
+        if (!record) return;
+        const totalInput = Number(elements.editDirectTotal.value);
+        const effectiveInput = Number(elements.editDirectEffective.value);
+        const totalSec = Number.isFinite(totalInput) && totalInput >= 0
+          ? Math.round(totalInput * 60)
+          : Number(record.totalSec) || 0;
+        const effectiveSec = Math.min(
+          totalSec,
+          Number.isFinite(effectiveInput) && effectiveInput >= 0
+            ? Math.round(effectiveInput * 60)
+            : Number(record.effectiveSec) || 0
+        );
+        const cryingSec = Math.min(
+          Math.max(0, totalSec - effectiveSec),
+          Math.max(0, Math.round(Number(record.cryingSec) || 0))
+        );
+        const restingSec = Math.max(0, totalSec - effectiveSec - cryingSec);
+        const leftSec = Math.max(0, Math.round(Number(record.leftSec) || 0));
+        const rightSec = Math.max(0, Math.round(Number(record.rightSec) || 0));
+        const sideTotal = leftSec + rightSec;
+        const leftPercent = sideTotal > 0 ? Math.round(leftSec / sideTotal * 100) : 0;
+        const rightPercent = sideTotal > 0 ? Math.round(rightSec / sideTotal * 100) : 0;
+        const percent = (sec) => totalSec > 0 ? Math.round(sec / totalSec * 100) : 0;
+
+        const sideRuns = Array.isArray(record.sideRuns)
+          ? record.sideRuns.filter((run) =>
+            run &&
+            ["left", "right"].includes(run.side) &&
+            Number(run.seconds) > 0
+          ).map((run) => ({ side: run.side, seconds: Number(run.seconds) }))
+          : [];
+        const flowMarkup = sideRuns.length > 2
+          ? `<div class="switch-flow"><label>换边路径</label><div class="flow-row">${sideRuns.map((run, index) =>
+            `${index > 0 ? '<span class="flow-arrow">›</span>' : ""}<div class="flow-pill ${run.side}"><b>${run.side === "left" ? "左" : "右"}</b><span>${formatTime(run.seconds)}</span></div>`
+          ).join("")}</div></div>`
+          : "";
+
+        elements.editDirectBreakdown.innerHTML = `
+          <div class="visual-head">
+            <h3>本次亲喂明细</h3>
+            <span>总时长 ${formatTime(totalSec)}</span>
+          </div>
+          <div class="side-totals">
+            <div class="side-total">
+              <i class="side-dot left-dot"></i>
+              <div><small>左侧总计</small><strong>${formatTime(leftSec)}</strong></div>
+            </div>
+            <span class="side-ratio">${leftPercent}% / ${rightPercent}%</span>
+            <div class="side-total right">
+              <div><small>右侧总计</small><strong>${formatTime(rightSec)}</strong></div>
+              <i class="side-dot right-dot"></i>
+            </div>
+          </div>
+          <div class="balance-bar">
+            <span class="left" style="width:${leftPercent}%"></span>
+            <span class="right" style="width:${rightPercent}%"></span>
+          </div>
+          ${flowMarkup}
+          <div class="status-visual">
+            <div class="status-visual-head">
+              <strong>吃奶状态</strong>
+              <span>按本次总时长计算</span>
+            </div>
+            <div class="status-bar">
+              <i class="effective" style="width:${percent(effectiveSec)}%"></i>
+              <i class="resting" style="width:${percent(restingSec)}%"></i>
+              <i class="crying" style="width:${percent(cryingSec)}%"></i>
+            </div>
+            <div class="status-cards">
+              <div class="status-item effective"><span>有效吃奶</span><strong>${formatTime(effectiveSec)}</strong><small>${percent(effectiveSec)}%</small></div>
+              <div class="status-item resting"><span>安抚 / 睡着</span><strong>${formatTime(restingSec)}</strong><small>${percent(restingSec)}%</small></div>
+              <div class="status-item crying"><span>哭闹</span><strong>${formatTime(cryingSec)}</strong><small>${percent(cryingSec)}%</small></div>
+            </div>
+          </div>`;
+      }
+
       function renderEditDiaperForm() {
         elements.editDiaperButtons.forEach((button) => {
           const type = button.dataset.editDiaper;
@@ -7390,8 +7747,11 @@
         if (isDirect) {
           elements.editDirectTotal.value = String(Math.round(((Number(record.totalSec) || 0) / 60) * 10) / 10);
           elements.editDirectEffective.value = String(Math.round(((Number(record.effectiveSec) || 0) / 60) * 10) / 10);
+          renderDirectRecordBreakdown(record);
           state.editFeedCue = CUE_LABELS[record.cue] ? record.cue : null;
           renderEditFeedStateForm();
+        } else {
+          elements.editDirectBreakdown.replaceChildren();
         }
         if (isDiaper) {
           state.editDiaperWet = Boolean(record.wet) || record.type === "pee";
@@ -10042,6 +10402,7 @@
         hideToast();
         state.view = view;
         elements.topbar.classList.toggle("is-home", view === "home");
+        elements.topbar.classList.toggle("is-detail", view === "edit-record");
         elements.homeView.hidden = view !== "home";
         elements.timerView.hidden = view !== "timer";
         elements.summaryView.hidden = view !== "summary";
@@ -10090,8 +10451,8 @@
           elements.pageTitle.textContent = "喂养分析";
           elements.lastFeedText.textContent = "按记录呈现规律，不作达标判断";
         } else if (view === "edit-record") {
-          elements.pageTitle.textContent = "编辑记录";
-          elements.lastFeedText.textContent = "修改后会同步到当天时间线";
+          elements.pageTitle.textContent = "记录详情";
+          elements.lastFeedText.textContent = "";
         } else if (view === "today") {
           elements.pageTitle.textContent = "今日记录";
           elements.lastFeedText.textContent = formatTodayTitle();
@@ -10333,6 +10694,12 @@
           const value = button.dataset.editFeedState;
           state.editFeedCue = state.editFeedCue === value ? null : value;
           renderEditFeedStateForm();
+        });
+      });
+      [elements.editDirectTotal, elements.editDirectEffective].forEach((input) => {
+        input.addEventListener("input", () => {
+          const record = state.records.find((item) => item.id === state.editingRecordId);
+          if (record && record.type === "breast-direct") renderDirectRecordBreakdown(record);
         });
       });
       elements.editDiaperButtons.forEach((button) => {
