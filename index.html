@@ -4670,18 +4670,24 @@
     .edit-duration-wheel .duration-scroll {
       height: 132px;
       padding: 49px 0;
+      pointer-events: none;
       mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
       -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
     }
 
     .edit-duration-wheel .wheel-number {
+      width: 72px;
       height: 34px;
+      margin: 0 auto;
       line-height: 34px;
-      font-size: 16px;
+      pointer-events: auto;
+      touch-action: pan-y;
+      cursor: ns-resize;
+      font-size: 14px;
     }
 
     .edit-duration-wheel .wheel-number.is-current {
-      font-size: 23px;
+      font-size: 20px;
     }
 
     .edit-duration-wheel .wheel-caption {
@@ -6351,12 +6357,12 @@
               <div class="manual-wheel-grid edit-side-wheels">
                 <div class="duration-wheel edit-duration-wheel" data-edit-duration-wheel="left">
                   <div class="duration-wheel-highlight" aria-hidden="true"></div>
-                  <div class="duration-scroll" tabindex="0" role="slider" aria-label="左侧喂奶时长，上下滑动选择分钟"></div>
+                  <div class="duration-scroll" tabindex="0" role="slider" aria-label="左侧喂奶时长，在数字上上下滑动选择分钟"></div>
                   <span class="wheel-caption">左侧 · 分钟</span>
                 </div>
                 <div class="duration-wheel edit-duration-wheel" data-edit-duration-wheel="right">
                   <div class="duration-wheel-highlight" aria-hidden="true"></div>
-                  <div class="duration-scroll" tabindex="0" role="slider" aria-label="右侧喂奶时长，上下滑动选择分钟"></div>
+                  <div class="duration-scroll" tabindex="0" role="slider" aria-label="右侧喂奶时长，在数字上上下滑动选择分钟"></div>
                   <span class="wheel-caption">右侧 · 分钟</span>
                 </div>
               </div>
@@ -6380,6 +6386,28 @@
                 <button class="choice-chip" type="button" data-edit-feed-state="unsure" aria-pressed="false">说不准</button>
               </div>
             </div>
+            <section class="calculator-entry edit-calculator-entry" id="editCalculatorEntry">
+              <div class="calculator-entry-top">
+                <div class="calculator-entry-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M9 3h6v3H9z"></path>
+                    <path d="M8 6h8l1 4v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9z"></path>
+                    <path d="M8 12h8"></path>
+                    <path d="M11 15h2"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3>不知道还要补多少？</h3>
+                  <p>结合这条亲喂记录、宝宝基础情况和历史补奶估算。</p>
+                </div>
+              </div>
+              <button class="outline-button" id="editOpenCalculatorButton" type="button">
+                帮你估算补奶量级
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M14 7l5 5-5 5"></path>
+                </svg>
+              </button>
+            </section>
           </div>
 
           <div id="editDiaperSection" hidden>
@@ -6856,6 +6884,7 @@
         editFeedStateSection: $("#editFeedStateSection"),
         editFeedStateHint: $("#editFeedStateHint"),
         editFeedStateButtons: $$("[data-edit-feed-state]"),
+        editOpenCalculatorButton: $("#editOpenCalculatorButton"),
         editDiaperSection: $("#editDiaperSection"),
         editDiaperButtons: $$("[data-edit-diaper]"),
         editPoopTagSection: $("#editPoopTagSection"),
@@ -6999,6 +7028,8 @@
         postFeedCue: null,
         calcPlanMode: "reference",
         calcDoctorBasis: "daily",
+        calculatorFromSavedRecord: false,
+        calculatorReturnTitle: "",
         topUp: null,
         formulaCue: null,
         formulaResult: null,
@@ -10710,11 +10741,97 @@
         elements.calcResultBasis.textContent = result.basis;
 
         renderHistoryPreview(result.matches || [], result.hideHistory === true);
-        elements.calculatorSaveButton.textContent = "保存亲喂并返回首页";
+        elements.calculatorSaveButton.textContent = state.calculatorFromSavedRecord
+          ? "返回记录详情"
+          : "保存亲喂并返回首页";
+      }
+
+      function getEditedDirectRecordSnapshot(record) {
+        const usesEditedSides = state.editSideDurationsDirty;
+        const leftSec = usesEditedSides
+          ? Math.round(state.editDirectLeftMin * 60)
+          : Number(record.leftSec) || 0;
+        const rightSec = usesEditedSides
+          ? Math.round(state.editDirectRightMin * 60)
+          : Number(record.rightSec) || 0;
+        const totalSec = usesEditedSides
+          ? leftSec + rightSec
+          : Number(record.totalSec) || leftSec + rightSec;
+        const effectiveMin = Number(elements.editDirectEffective.value);
+        const effectiveSec = Number.isFinite(effectiveMin)
+          ? Math.min(totalSec, Math.max(0, Math.round(effectiveMin * 60)))
+          : Math.min(totalSec, Number(record.effectiveSec) || 0);
+        const cryingSec = Math.min(
+          Math.max(0, totalSec - effectiveSec),
+          Math.max(0, Math.round(Number(record.cryingSec) || 0))
+        );
+        return {
+          ...record,
+          leftSec,
+          rightSec,
+          totalSec,
+          effectiveSec,
+          cryingSec,
+          cue: state.editFeedCue || null,
+          ratio: totalSec > 0 ? effectiveSec / totalSec : 0
+        };
+      }
+
+      function buildSummaryFromSavedRecord(record) {
+        const snapshot = getEditedDirectRecordSnapshot(record);
+        const durations = emptyDurations();
+        const sideTotal = snapshot.leftSec + snapshot.rightSec;
+        const leftRatio = sideTotal > 0 ? snapshot.leftSec / sideTotal : 1;
+        const restingSec = Math.max(0, snapshot.totalSec - snapshot.effectiveSec - snapshot.cryingSec);
+        const statusTotals = {
+          effective: snapshot.effectiveSec,
+          resting: restingSec,
+          crying: snapshot.cryingSec
+        };
+        STATUS.forEach((status) => {
+          const leftPart = Math.round((statusTotals[status] || 0) * leftRatio);
+          durations.left[status] = snapshot.rightSec > 0 ? leftPart : statusTotals[status] || 0;
+          durations.right[status] = snapshot.rightSec > 0 ? (statusTotals[status] || 0) - leftPart : 0;
+        });
+        return {
+          sourceMode: "saved-record",
+          lastSide: snapshot.lastSide || (snapshot.rightSec > 0 ? "right" : "left"),
+          durations,
+          segments: [],
+          startedAt: Number.isFinite(snapshot.endedAt) ? snapshot.at : snapshot.at - snapshot.totalSec * 1000,
+          endedAt: Number.isFinite(snapshot.endedAt) ? snapshot.endedAt : snapshot.at,
+          note: snapshot.note || "",
+          recordId: snapshot.id
+        };
+      }
+
+      function openCalculatorFromSavedRecord() {
+        const record = state.records.find((item) => item.id === state.editingRecordId);
+        if (!record || record.type !== "breast-direct") return;
+        state.summary = buildSummaryFromSavedRecord(record);
+        state.postFeedCue = state.editFeedCue || null;
+        state.topUp = null;
+        state.calculatorFromSavedRecord = true;
+        state.calculatorReturnTitle = "母乳亲喂";
+        resetCalculatorForm();
+        renderCalculator();
+        showView("calculator");
+      }
+
+      function returnToSavedRecordDetail() {
+        state.calculatorFromSavedRecord = false;
+        state.summary = null;
+        state.postFeedCue = null;
+        state.topUp = null;
+        resetCalculatorForm();
+        showView("edit-record");
+        elements.pageTitle.textContent = state.calculatorReturnTitle || "记录详情";
+        state.calculatorReturnTitle = "";
       }
 
       function openCalculator() {
         if (!state.summary) return;
+        state.calculatorFromSavedRecord = false;
         renderCalculator();
         showView("calculator");
       }
@@ -10921,7 +11038,11 @@
       });
       elements.saveButton.addEventListener("click", saveSummary);
       elements.openCalculatorButton.addEventListener("click", openCalculator);
-      elements.calculatorSaveButton.addEventListener("click", saveSummary);
+      elements.calculatorSaveButton.addEventListener("click", () => {
+        if (state.calculatorFromSavedRecord) returnToSavedRecordDetail();
+        else saveSummary();
+      });
+      elements.editOpenCalculatorButton.addEventListener("click", openCalculatorFromSavedRecord);
       elements.homeActionButtons.forEach((button) => {
         button.addEventListener("click", () => {
           const action = button.dataset.homeAction;
@@ -11073,8 +11194,12 @@
         } else if (state.view === "summary") {
           editSummary();
         } else if (state.view === "calculator") {
-          renderSummary();
-          showView("summary");
+          if (state.calculatorFromSavedRecord) {
+            returnToSavedRecordDetail();
+          } else {
+            renderSummary();
+            showView("summary");
+          }
         } else {
           showToast("这是原型首页");
         }
