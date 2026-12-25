@@ -139,8 +139,12 @@
     }
 
     .topbar.is-detail .topbar-copy {
-      opacity: 0;
-      pointer-events: none;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .topbar.is-detail #lastFeedText {
+      display: none;
     }
 
     .topbar-left {
@@ -4591,6 +4595,148 @@
       margin-top: 11px;
     }
 
+    .edit-side-editor {
+      margin-top: 4px;
+      padding: 12px 13px;
+      border-radius: 20px;
+      border: 1px solid rgba(233, 88, 134, 0.08);
+      background: linear-gradient(160deg, #fff7fa, #fff);
+    }
+
+    .edit-total-hero {
+      text-align: center;
+    }
+
+    .edit-total-hero > span {
+      display: block;
+      color: #6f6269;
+      font-size: 10.5px;
+    }
+
+    .edit-total-hero strong {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-top: 4px;
+      color: var(--ink);
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edit-total-hero strong small {
+      color: #5e5259;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .edit-wheel-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 2px 6px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .edit-wheel-heading small {
+      color: #81727a;
+      font-size: 10px;
+      font-weight: 400;
+    }
+
+    .edit-side-wheels {
+      margin: 0;
+    }
+
+    .edit-duration-wheel {
+      height: 156px;
+      border-radius: 16px;
+      background: #fbf7fa;
+    }
+
+    .edit-duration-wheel .duration-wheel-highlight {
+      top: 49px;
+      height: 34px;
+      border-radius: 12px;
+      background: #f1e8ee;
+    }
+
+    .edit-duration-wheel .duration-scroll {
+      height: 132px;
+      padding: 49px 0;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+    }
+
+    .edit-duration-wheel .wheel-number {
+      height: 34px;
+      line-height: 34px;
+      font-size: 16px;
+    }
+
+    .edit-duration-wheel .wheel-number.is-current {
+      font-size: 23px;
+    }
+
+    .edit-duration-wheel .wheel-caption {
+      bottom: 7px;
+      font-size: 10px;
+    }
+
+    .edit-effective-row {
+      height: 46px;
+      margin-top: 9px;
+      padding: 0 11px;
+      border-radius: 14px;
+      border: 1px solid rgba(116, 78, 96, 0.1);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #5c5057;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .edit-effective-input {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .edit-effective-input input {
+      width: 58px;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      appearance: textfield;
+    }
+
+    .edit-effective-input input::-webkit-inner-spin-button,
+    .edit-effective-input input::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+
+    .edit-effective-input span {
+      color: #81727a;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
     .visual-breakdown {
       margin-top: 14px;
       padding: 15px 14px 14px;
@@ -6193,14 +6339,34 @@
           </div>
 
           <div id="editDirectSection" hidden>
-            <div class="edit-direct-grid">
-              <label class="profile-field">
-                总时长（分钟）
-                <input id="editDirectTotal" type="number" inputmode="decimal" min="0" max="240" step="1">
-              </label>
-              <label class="profile-field">
-                有效吃奶（分钟）
-                <input id="editDirectEffective" type="number" inputmode="decimal" min="0" max="240" step="1">
+            <div class="edit-side-editor">
+              <div class="edit-total-hero">
+                <span>两侧喂奶总时长</span>
+                <strong><b id="editDirectTotalValue">0</b><small>分钟</small></strong>
+              </div>
+              <div class="edit-wheel-heading">
+                <span>喂奶时长</span>
+                <small>上下滑动选择分钟</small>
+              </div>
+              <div class="manual-wheel-grid edit-side-wheels">
+                <div class="duration-wheel edit-duration-wheel" data-edit-duration-wheel="left">
+                  <div class="duration-wheel-highlight" aria-hidden="true"></div>
+                  <div class="duration-scroll" tabindex="0" role="slider" aria-label="左侧喂奶时长，上下滑动选择分钟"></div>
+                  <span class="wheel-caption">左侧 · 分钟</span>
+                </div>
+                <div class="duration-wheel edit-duration-wheel" data-edit-duration-wheel="right">
+                  <div class="duration-wheel-highlight" aria-hidden="true"></div>
+                  <div class="duration-scroll" tabindex="0" role="slider" aria-label="右侧喂奶时长，上下滑动选择分钟"></div>
+                  <span class="wheel-caption">右侧 · 分钟</span>
+                </div>
+              </div>
+              <input id="editDirectTotal" type="hidden" value="0">
+              <label class="edit-effective-row">
+                <span>有效吃奶（分钟）</span>
+                <span class="edit-effective-input">
+                  <input id="editDirectEffective" type="number" inputmode="decimal" min="0" max="480" step="0.5" aria-label="有效吃奶分钟数">
+                  <span>分钟</span>
+                </span>
               </label>
             </div>
             <div class="visual-breakdown" id="editDirectBreakdown"></div>
@@ -6683,7 +6849,9 @@
         editAmountSlider: $("#editAmountSlider"),
         editDirectSection: $("#editDirectSection"),
         editDirectTotal: $("#editDirectTotal"),
+        editDirectTotalValue: $("#editDirectTotalValue"),
         editDirectEffective: $("#editDirectEffective"),
+        editDurationWheels: $$("[data-edit-duration-wheel]"),
         editDirectBreakdown: $("#editDirectBreakdown"),
         editFeedStateSection: $("#editFeedStateSection"),
         editFeedStateHint: $("#editFeedStateHint"),
@@ -6845,6 +7013,9 @@
         poopTags: [],
         diaperAt: Date.now(),
         editingRecordId: null,
+        editDirectLeftMin: 0,
+        editDirectRightMin: 0,
+        editSideDurationsDirty: false,
         editFeedCue: null,
         editDiaperWet: false,
         editDiaperDirty: false,
@@ -7734,6 +7905,7 @@
         const isAmount = record.type === "breast-bottle" || record.type === "formula";
         const isDirect = record.type === "breast-direct";
         const isDiaper = record.type === "diaper" || record.type === "pee" || record.type === "poop";
+        const detailTitle = isDiaper ? "换尿布" : meta.label;
         elements.editAmountSection.hidden = !isAmount;
         elements.editDirectSection.hidden = !isDirect;
         elements.editDiaperSection.hidden = !isDiaper;
@@ -7745,7 +7917,12 @@
           renderSliderWindow(elements.editAmountSlider);
         }
         if (isDirect) {
-          elements.editDirectTotal.value = String(Math.round(((Number(record.totalSec) || 0) / 60) * 10) / 10);
+          const totalMin = Math.round(((Number(record.totalSec) || 0) / 60) * 10) / 10;
+          state.editDirectLeftMin = Math.max(0, Math.min(240, Math.round((Number(record.leftSec) || 0) / 60)));
+          state.editDirectRightMin = Math.max(0, Math.min(240, Math.round((Number(record.rightSec) || 0) / 60)));
+          state.editSideDurationsDirty = false;
+          elements.editDirectTotal.value = String(totalMin);
+          elements.editDirectTotalValue.textContent = String(totalMin);
           elements.editDirectEffective.value = String(Math.round(((Number(record.effectiveSec) || 0) / 60) * 10) / 10);
           renderDirectRecordBreakdown(record);
           state.editFeedCue = CUE_LABELS[record.cue] ? record.cue : null;
@@ -7761,6 +7938,8 @@
           renderEditDiaperForm();
         }
         showView("edit-record");
+        elements.pageTitle.textContent = detailTitle;
+        if (isDirect) syncEditDurationWheels();
       }
 
       function saveEditedRecord() {
@@ -7784,16 +7963,76 @@
           }
           record.amountMl = Math.round(amount);
         } else if (record.type === "breast-direct") {
-          const totalMin = Number(elements.editDirectTotal.value);
           const effectiveMin = Number(elements.editDirectEffective.value);
-          if (!Number.isFinite(totalMin) || totalMin <= 0 || totalMin > 240 ||
-              !Number.isFinite(effectiveMin) || effectiveMin < 0 || effectiveMin > totalMin) {
+          const usesEditedSides = state.editSideDurationsDirty;
+          const leftMin = usesEditedSides ? state.editDirectLeftMin : (Number(record.leftSec) || 0) / 60;
+          const rightMin = usesEditedSides ? state.editDirectRightMin : (Number(record.rightSec) || 0) / 60;
+          const totalMin = usesEditedSides
+            ? leftMin + rightMin
+            : (Number(record.totalSec) || 0) / 60;
+          if (!Number.isFinite(leftMin) || leftMin < 0 || leftMin > 240 ||
+              !Number.isFinite(rightMin) || rightMin < 0 || rightMin > 240 ||
+              !Number.isFinite(totalMin) || totalMin <= 0 || totalMin > 480) {
+            showToast("左右侧喂奶时长请选择 0–240 分钟");
+            return;
+          }
+          if (!Number.isFinite(effectiveMin) || effectiveMin < 0 || effectiveMin > totalMin) {
             showToast("有效吃奶时长不能超过本餐总时长");
             return;
           }
-          record.totalSec = Math.round(totalMin * 60);
+          const oldLeftSec = Number(record.leftSec) || 0;
+          const oldRightSec = Number(record.rightSec) || 0;
+          if (usesEditedSides) {
+            record.leftSec = Math.round(leftMin * 60);
+            record.rightSec = Math.round(rightMin * 60);
+            record.totalSec = record.leftSec + record.rightSec;
+            const oldRuns = Array.isArray(record.sideRuns) ? record.sideRuns : [];
+            if (oldRuns.length) {
+              const oldBySide = { left: oldLeftSec, right: oldRightSec };
+              const newBySide = { left: record.leftSec, right: record.rightSec };
+              const nextRuns = oldRuns
+                .filter((run) => run && ["left", "right"].includes(run.side) && Number(run.seconds) > 0)
+                .map((run) => ({
+                  side: run.side,
+                  seconds: oldBySide[run.side] > 0
+                    ? Math.round(Number(run.seconds) * newBySide[run.side] / oldBySide[run.side])
+                    : 0
+                }));
+              ["left", "right"].forEach((side) => {
+                if (newBySide[side] <= 0) return;
+                const matching = nextRuns.filter((run) => run.side === side);
+                if (!matching.length) {
+                  nextRuns.push({ side, seconds: newBySide[side] });
+                  return;
+                }
+                const difference = newBySide[side] -
+                  matching.reduce((sum, run) => sum + run.seconds, 0);
+                matching[matching.length - 1].seconds += difference;
+              });
+              record.sideRuns = nextRuns.filter((run) => run.seconds > 0);
+              record.sideOrder = record.sideRuns
+                .map((run) => run.side)
+                .filter((side, index, list) => list.indexOf(side) === index);
+            } else if (Array.isArray(record.sideOrder)) {
+              record.sideOrder = record.sideOrder.filter((side) =>
+                (side === "left" ? record.leftSec : record.rightSec) > 0
+              );
+            }
+            const lastSideSec = record.lastSide === "left"
+              ? record.leftSec
+              : record.lastSide === "right"
+                ? record.rightSec
+                : 0;
+            if (lastSideSec <= 0) {
+              record.lastSide = record.rightSec > 0 ? "right" : "left";
+            }
+          }
           record.effectiveSec = Math.round(effectiveMin * 60);
           record.ratio = record.totalSec > 0 ? record.effectiveSec / record.totalSec : 0;
+          record.cryingSec = Math.min(
+            Math.max(0, record.totalSec - record.effectiveSec),
+            Math.max(0, Number(record.cryingSec) || 0)
+          );
           record.cue = state.editFeedCue || null;
         } else if (record.type === "diaper" || record.type === "pee" || record.type === "poop") {
           if (!state.editDiaperWet && !state.editDiaperDirty) {
@@ -9249,6 +9488,88 @@
             next = Math.max(0, Math.min(DURATION_WHEEL_MAX, next));
             scroller.scrollTo({ top: next * DURATION_WHEEL_HEIGHT, behavior: "smooth" });
           });
+        });
+      }
+
+      const EDIT_DURATION_WHEEL_HEIGHT = 34;
+      const EDIT_DURATION_WHEEL_MAX = 240;
+
+      function updateEditDirectTotalFromWheels() {
+        const total = state.editDirectLeftMin + state.editDirectRightMin;
+        elements.editDirectTotal.value = String(total);
+        elements.editDirectTotalValue.textContent = String(total);
+        const record = state.records.find((item) => item.id === state.editingRecordId);
+        if (record && record.type === "breast-direct") renderDirectRecordBreakdown(record);
+      }
+
+      function setupEditDurationWheels() {
+        elements.editDurationWheels.forEach((wheel) => {
+          if (wheel._wheelReady) return;
+          const side = wheel.dataset.editDurationWheel;
+          const scroller = $(".duration-scroll", wheel);
+          const numbers = [];
+          for (let value = 0; value <= EDIT_DURATION_WHEEL_MAX; value += 1) {
+            const number = document.createElement("div");
+            number.className = "wheel-number";
+            number.textContent = String(value);
+            number.dataset.value = String(value);
+            numbers.push(number);
+            scroller.appendChild(number);
+          }
+          scroller.setAttribute("aria-valuemin", "0");
+          scroller.setAttribute("aria-valuemax", String(EDIT_DURATION_WHEEL_MAX));
+          wheel._wheelReady = true;
+          wheel._scroller = scroller;
+          wheel._numbers = numbers;
+          wheel._syncing = false;
+          let snapTimer = null;
+          const updateFromScroll = () => {
+            if (wheel._syncing) return;
+            const value = Math.max(0, Math.min(
+              EDIT_DURATION_WHEEL_MAX,
+              Math.round(scroller.scrollTop / EDIT_DURATION_WHEEL_HEIGHT)
+            ));
+            if (side === "left") state.editDirectLeftMin = value;
+            else state.editDirectRightMin = value;
+            state.editSideDurationsDirty = true;
+            numbers.forEach((number, index) => number.classList.toggle("is-current", index === value));
+            scroller.setAttribute("aria-valuenow", String(value));
+            updateEditDirectTotalFromWheels();
+            window.clearTimeout(snapTimer);
+            snapTimer = window.setTimeout(() => {
+              scroller.scrollTo({ top: value * EDIT_DURATION_WHEEL_HEIGHT, behavior: "smooth" });
+            }, 90);
+          };
+          scroller.addEventListener("scroll", updateFromScroll, { passive: true });
+          scroller.addEventListener("keydown", (event) => {
+            if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const current = side === "left" ? state.editDirectLeftMin : state.editDirectRightMin;
+            let next = current;
+            if (event.key === "ArrowUp") next -= 1;
+            if (event.key === "ArrowDown") next += 1;
+            if (event.key === "PageUp") next -= 5;
+            if (event.key === "PageDown") next += 5;
+            if (event.key === "Home") next = 0;
+            if (event.key === "End") next = EDIT_DURATION_WHEEL_MAX;
+            next = Math.max(0, Math.min(EDIT_DURATION_WHEEL_MAX, next));
+            scroller.scrollTo({ top: next * EDIT_DURATION_WHEEL_HEIGHT, behavior: "smooth" });
+          });
+        });
+      }
+
+      function syncEditDurationWheels() {
+        setupEditDurationWheels();
+        elements.editDurationWheels.forEach((wheel) => {
+          const side = wheel.dataset.editDurationWheel;
+          const value = side === "left" ? state.editDirectLeftMin : state.editDirectRightMin;
+          wheel._syncing = true;
+          wheel._scroller.scrollTop = value * EDIT_DURATION_WHEEL_HEIGHT;
+          wheel._scroller.setAttribute("aria-valuenow", String(value));
+          wheel._numbers.forEach((number, index) => number.classList.toggle("is-current", index === value));
+          window.setTimeout(() => {
+            wheel._syncing = false;
+          }, 80);
         });
       }
 
