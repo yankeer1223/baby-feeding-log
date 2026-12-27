@@ -11178,9 +11178,7 @@
         button.addEventListener("click", () => {
           const action = button.dataset.floatAction;
           if (action === "switch" && state.activeSide) {
-            const wasPaused = state.paused;
             switchSide(state.activeSide === "left" ? "right" : "left");
-            if (wasPaused) state.paused = true;
             renderActiveFeedFloat();
           } else if (action === "pause") {
             togglePause();
