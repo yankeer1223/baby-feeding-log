@@ -3211,11 +3211,38 @@
     }
 
     .date-switcher {
+      position: sticky;
+      top: 0;
+      z-index: 8;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 0 0 9px;
+      margin: 0 -3px 7px;
+      padding: 6px 3px 9px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 250, 253, 0.99) 0%,
+        rgba(255, 250, 253, 0.95) 76%,
+        rgba(255, 250, 253, 0) 100%
+      );
+      backdrop-filter: blur(14px);
+    }
+
+    .date-switcher::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 4px;
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(91, 63, 77, 0.11),
+        transparent
+      );
     }
 
     .date-switcher > button {
