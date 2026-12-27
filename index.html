@@ -5966,7 +5966,7 @@
               <h3>估算依据｜相似喂养的补奶记录</h3>
               <p>看历史上相近的亲喂质量，实际补了多少</p>
             </div>
-            <span class="example-tag" id="historyTag">演示历史</span>
+            <span class="example-tag" id="historyTag">我的记录</span>
           </div>
           <div class="history-list" id="historyPreview"></div>
         </section>
@@ -6086,7 +6086,7 @@
               <h3>估算依据｜相似喂养记录</h3>
               <p>会同时参考亲喂质量、间隔和喂后状态</p>
             </div>
-            <span class="example-tag" id="formulaHistoryTag">演示历史</span>
+            <span class="example-tag" id="formulaHistoryTag">我的记录</span>
           </div>
           <div class="history-list" id="formulaHistoryPreview"></div>
         </section>
@@ -6535,19 +6535,6 @@
         crying: "哭闹难安抚",
         unsure: "说不准"
       };
-      const DEMO_HISTORY = [
-        { id: "demo-1", demo: true, daysAgo: 1, effectiveSec: 660, totalSec: 930, ratio: 0.71, longestEffectiveSec: 330, sides: 2, cryingSec: 30, cue: "still-hungry", consumed: 60, outcome: "still-hungry", ageDays: 32, weight: 4.5 },
-        { id: "demo-2", demo: true, daysAgo: 2, effectiveSec: 540, totalSec: 840, ratio: 0.64, longestEffectiveSec: 300, sides: 2, cryingSec: 0, cue: "still-hungry", consumed: 50, outcome: "satisfied", ageDays: 30, weight: 4.4 },
-        { id: "demo-3", demo: true, daysAgo: 3, effectiveSec: 420, totalSec: 690, ratio: 0.61, longestEffectiveSec: 270, sides: 1, cryingSec: 90, cue: "still-hungry", consumed: 55, outcome: "satisfied", ageDays: 29, weight: 4.3 },
-        { id: "demo-4", demo: true, daysAgo: 4, effectiveSec: 720, totalSec: 900, ratio: 0.8, longestEffectiveSec: 390, sides: 2, cryingSec: 0, cue: "satisfied", consumed: 35, outcome: "left-some", ageDays: 27, weight: 4.3 },
-        { id: "demo-5", demo: true, daysAgo: 5, effectiveSec: 600, totalSec: 910, ratio: 0.66, longestEffectiveSec: 330, sides: 2, cryingSec: 20, cue: "still-hungry", consumed: 60, outcome: "still-hungry", ageDays: 25, weight: 4.2 },
-        { id: "demo-6", demo: true, daysAgo: 7, effectiveSec: 480, totalSec: 760, ratio: 0.63, longestEffectiveSec: 270, sides: 2, cryingSec: 0, cue: "still-hungry", consumed: 45, outcome: "satisfied", ageDays: 23, weight: 4.1 },
-        { id: "demo-7", demo: true, daysAgo: 9, effectiveSec: 300, totalSec: 600, ratio: 0.5, longestEffectiveSec: 180, sides: 1, cryingSec: 120, cue: "crying", consumed: 65, outcome: "satisfied", ageDays: 21, weight: 4.0 },
-        { id: "demo-8", demo: true, daysAgo: 11, effectiveSec: 780, totalSec: 980, ratio: 0.8, longestEffectiveSec: 420, sides: 2, cryingSec: 0, cue: "satisfied", consumed: 30, outcome: "left-some", ageDays: 19, weight: 3.9 }
-      ];
-      [5, 10, 20, 0, 15, 35, 10, 45].forEach((gapMin, index) => {
-        DEMO_HISTORY[index].gapMin = gapMin;
-      });
       const HISTORY_STORAGE_KEY = "feeding-record-topup-history-v1";
       const PROFILE_STORAGE_KEY = "feeding-record-baby-profile-v1";
       const DAILY_RECORDS_STORAGE_KEY = "feeding-record-daily-events-v1";
@@ -6560,10 +6547,9 @@
           const parsed = JSON.parse(raw);
           if (!Array.isArray(parsed)) return [];
           return parsed
-            .filter((item) => item && Number.isFinite(Number(item.consumed)))
+            .filter((item) => item && !item.demo && Number.isFinite(Number(item.consumed)))
             .map((item) => ({
               ...item,
-              demo: false,
               daysAgo: Number.isFinite(item.createdAt)
                 ? Math.max(0, Math.floor((Date.now() - item.createdAt) / 86400000))
                 : 0
@@ -7054,7 +7040,7 @@
         editPoopTags: [],
         analysisRange: 7,
         analysisTypeFilter: "all",
-        history: [...loadRealTopUpHistory(), ...structuredClone(DEMO_HISTORY)],
+        history: loadRealTopUpHistory(),
         toastTimer: null
       };
 
@@ -7067,7 +7053,7 @@
       function backfillTopUpHistoryFromRecords() {
         if (!state || !Array.isArray(state.records) || !state.records.length) return;
         const profile = getBabyProfile();
-        const realHistory = state.history.filter((item) => !item.demo);
+        const realHistory = state.history;
         const seen = new Set(realHistory.map(topUpHistoryKey));
         const additions = [];
         const directRecords = state.records
@@ -7089,7 +7075,6 @@
           const effectiveSec = Number(record.effectiveSec) || 0;
           addHistory({
             id: `backfill-direct-${record.id}`,
-            demo: false,
             createdAt: Number.isFinite(record.endedAt) ? record.endedAt : record.at,
             daysAgo: Math.max(0, Math.floor((Date.now() - record.at) / 86400000)),
             effectiveSec,
@@ -7127,7 +7112,6 @@
             const effectiveSec = Number(direct.effectiveSec) || 0;
             addHistory({
               id: `backfill-formula-${record.id}`,
-              demo: false,
               createdAt: record.at,
               daysAgo: Math.max(0, Math.floor((Date.now() - record.at) / 86400000)),
               effectiveSec,
@@ -7152,10 +7136,8 @@
           });
 
         if (!additions.length) return;
-        const demos = state.history.filter((item) => item.demo);
-        const mergedReal = [...additions, ...realHistory]
+        state.history = [...additions, ...realHistory]
           .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
-        state.history = [...mergedReal, ...demos];
         persistRealTopUpHistory();
       }
 
@@ -7734,7 +7716,6 @@
           const features = getFormulaFeedFeatures(linkedDirect, timestamp);
           state.history.unshift({
             id: `real-${timestamp}`,
-            demo: false,
             createdAt: timestamp,
             daysAgo: 0,
             effectiveSec: features.effectiveSec,
@@ -10098,11 +10079,24 @@
         return 0.38;
       }
 
-      function getHistoryMatches(cue, features = null) {
+      const TOPUP_TIME_SLOT_WINDOW_MINUTES = 75;
+
+      function getClockMinute(timestamp) {
+        const date = new Date(timestamp);
+        return date.getHours() * 60 + date.getMinutes();
+      }
+
+      function circularClockDistance(a, b) {
+        const diff = Math.abs(a - b);
+        return Math.min(diff, 1440 - diff);
+      }
+
+      function getHistoryMatches(cue, features = null, referenceTimestamp = Date.now()) {
         if (!state.history.length) return [];
         const current = features || (state.summary ? getCurrentFeedFeatures() : null);
         if (!current) return [];
         const currentCue = cue || "unsure";
+        const referenceMinute = getClockMinute(referenceTimestamp);
 
         return state.history
           .map((record) => {
@@ -10129,10 +10123,18 @@
               gapDiff * 0.85;
             const similarity = Math.exp(-1.55 * distance);
             const recency = Math.pow(0.985, Math.max(0, record.daysAgo));
+            const recordTimestamp = Number(record.createdAt);
+            const timeSlotDiff = Number.isFinite(recordTimestamp) && recordTimestamp > 0
+              ? circularClockDistance(referenceMinute, getClockMinute(recordTimestamp))
+              : Infinity;
+            const sameTimeSlot = timeSlotDiff <= TOPUP_TIME_SLOT_WINDOW_MINUTES;
             return {
               ...record,
               similarity,
-              weight: similarity * recency
+              recency,
+              weight: similarity * recency,
+              timeSlotDiff,
+              sameTimeSlot
             };
           })
           .sort((a, b) => b.weight - a.weight);
@@ -10149,6 +10151,70 @@
           if (cumulative >= target) return item.consumed;
         }
         return sorted[sorted.length - 1].consumed;
+      }
+
+      function getTopUpHistorySelection(cue, features, referenceTimestamp) {
+        const matches = getHistoryMatches(cue, features, referenceTimestamp);
+        const sameSlot = matches
+          .filter((item) => item.sameTimeSlot)
+          .map((item) => ({
+            ...item,
+            weight: item.recency *
+              (0.62 + item.similarity * 0.38) *
+              (1 - Math.min(1, item.timeSlotDiff / TOPUP_TIME_SLOT_WINDOW_MINUTES) * 0.3)
+          }))
+          .sort((a, b) => b.weight - a.weight)
+          .slice(0, 6);
+
+        if (sameSlot.length >= 2) {
+          return { mode: "same-slot", items: sameSlot };
+        }
+
+        const similar = matches
+          .filter((item) => !item.sameTimeSlot && item.similarity >= 0.18)
+          .sort((a, b) => b.weight - a.weight)
+          .slice(0, 5);
+        if (similar.length >= 2) {
+          return { mode: "similar", items: similar };
+        }
+
+        const reference = sameSlot[0] || similar[0] || null;
+        if (reference) {
+          return { mode: "single-reference", items: [reference] };
+        }
+        return { mode: "none", items: [] };
+      }
+
+      function getGroundedHistorySuggestion(items, quantile, plan) {
+        const consumed = items.map((item) => Number(item.consumed)).filter(Number.isFinite);
+        const observedMin = Math.min(...consumed);
+        const observedMax = Math.max(...consumed);
+        let minAllowed = Math.ceil(observedMin / 10) * 10;
+        let maxAllowed = Math.floor(observedMax / 10) * 10;
+        if (minAllowed > maxAllowed) {
+          const middle = roundTo10((observedMin + observedMax) / 2);
+          minAllowed = middle;
+          maxAllowed = middle;
+        }
+        const rawValue = weightedQuantile(items, quantile);
+        const rounded = roundTo10(rawValue);
+        const planCeiling = plan.reference ? floorTo10(plan.high) : roundTo10(plan.high);
+        const safetyCap = Math.min(
+          300,
+          Math.max(10, planCeiling, Math.ceil(observedMax / 10) * 10)
+        );
+        const suggested = Math.min(
+          safetyCap,
+          Math.max(minAllowed, Math.min(maxAllowed, rounded))
+        );
+        return {
+          suggested,
+          safetyCap,
+          observedMin,
+          observedMax,
+          historyLow: weightedQuantile(items, 0.25),
+          historyHigh: weightedQuantile(items, 0.75)
+        };
       }
 
       function formatActualMlRange(low, high) {
@@ -10193,86 +10259,45 @@
         const cueText = state.postFeedCue ? CUE_LABELS[cue] : "未选择喂后状态";
         const profile = getBabyProfile();
         const features = getCurrentFeedFeatures();
+        const referenceTimestamp = Number.isFinite(state.summary && state.summary.endedAt)
+          ? state.summary.endedAt
+          : Date.now();
         const planText = plan.reference
           ? `宝宝${formatAgeFromDays(profile.ageDays)}、${profile.weight}kg、每天${profile.feeds}餐，每餐参考 ${formatMlRange(plan.low, plan.high)}`
           : `医生计划每餐 ${Math.round(plan.low)} ml`;
 
-        const matches = getHistoryMatches(cue).filter((item) => item.similarity >= 0.12).slice(0, 5);
-        if (matches.length < 2) {
-          const durationSignal = Math.min(1, Math.sqrt(Math.max(0, features.effectiveSec) / 600));
-          const continuitySignal = Math.min(1, features.longestEffectiveSec / 300);
-          const ratioSignal = Math.max(0, Math.min(1, features.ratio));
-          let intakeRatio =
-            durationSignal * 0.55 +
-            continuitySignal * 0.25 +
-            ratioSignal * 0.20;
-          if (features.sides === 2) intakeRatio += 0.05;
-          if (features.cryingSec > Math.max(20, features.effectiveSec * 0.35)) intakeRatio -= 0.08;
-          if (cue === "satisfied") intakeRatio += 0.15;
-          if (cue === "still-hungry") intakeRatio -= 0.08;
-          if (cue === "crying") intakeRatio -= 0.16;
-          if (cue === "unsure") intakeRatio -= 0.02;
-          intakeRatio = Math.max(0.05, Math.min(0.92, intakeRatio));
-
-          const targetMid = plan.reference ? (plan.low + plan.high) / 2 : plan.low;
-          const remaining = Math.max(0, targetMid * (1 - intakeRatio));
-          const cueFactor = {
-            satisfied: 0.25,
-            "still-hungry": 0.55,
-            crying: 0.30,
-            unsure: 0.45
-          }[cue];
-          const cap = Math.min(50, Math.max(10, floorTo10(plan.high * 0.4)));
-          const baseSuggested = cue === "satisfied"
-            ? 0
-            : Math.max(10, Math.min(cap, roundTo10(remaining * cueFactor)));
-          const diaperAdjustment = applyRecentDiaperAdjustment(
-            baseSuggested,
-            cue,
-            Date.now(),
-            Math.min(60, cap + 10)
-          );
-          const suggested = diaperAdjustment.suggested;
-          const historyNote = matches.length
-            ? `目前只有 ${matches.length} 条相近历史，暂不足以直接套用`
-            : "相似历史不足 2 条";
-          const effectiveMinutes = features.effectiveSec / 60;
-          const feedingSignal = effectiveMinutes < 3
-            ? "本餐有效吃奶时间较短"
-            : effectiveMinutes < 8
-              ? "本餐有效吃奶时间一般"
-              : "本餐有效吃奶较充分";
+        const selection = getTopUpHistorySelection(cue, features, referenceTimestamp);
+        const matches = selection.items;
+        if (selection.mode === "single-reference" || selection.mode === "none") {
+          const reference = matches[0] || null;
+          const historyText = reference
+            ? `只找到 1 条相近的真实补奶记录，当时实际喝入 ${reference.consumed} ml`
+            : "还没有可参考的真实补奶记录";
           const basis =
             `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、` +
-            `${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。${historyNote}，先按宝宝基础和本餐表现给出保守试喂量，不要求喝完。` +
-            (diaperAdjustment.note ? `${diaperAdjustment.note}` : "");
-
+            `${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。${historyText}；不会用固定系数或演示数据生成数字建议。`;
           if (cue === "satisfied") {
             return {
               kind: "value",
               title: "通常可以先不补",
-              explanation: "这次亲喂后宝宝已经满足，本餐通常可以先不补；如果稍后又出现明显找奶信号，可先试 10 ml。",
+              explanation: "这次亲喂后宝宝已经满足，本餐通常可以先不补；如果稍后出现明显找奶信号，再继续观察并记录。",
               basis,
-              saveText: "通常可先不补（待历史校准）",
+              saveText: "通常可先不补",
               matches,
-              hideHistory: true
+              hideHistory: true,
+              suggested: 0
             };
           }
-
-          const explanation = cue === "crying"
-            ? "哭闹不一定都是饿，先安抚并排查尿布、胀气、困倦；如果仍表现找奶，再少量试喂，宝宝转开、闭嘴或推开就停。"
-            : cue === "unsure"
-              ? "喂后状态尚未选择，先按本次有效吃奶表现少量试喂；返回总结补充宝宝现在的状态，估算会更贴近实际。"
-              : `${feedingSignal}，同时宝宝还在找奶，先少量试喂；宝宝转开、闭嘴或推开就停。`;
           return {
             kind: "value",
-            title: cue === "crying" ? `仍想找奶可先试 ${suggested} ml` : `可以先试 ${suggested} ml`,
-            explanation,
+            title: reference ? "暂不好精确预估" : "历史较少，暂不好预估",
+            explanation: reference
+              ? `目前只有一次相近的真实补奶记录，不能据此生成稳定建议；可结合宝宝当前的饥饿和饱足信号判断，并记录这次实际喝入量。`
+              : "先观察宝宝当前的饥饿和饱足信号，并记录这次实际喝入量；后续有了真实补奶记录，再为你估算。",
             basis,
-            saveText: `先试 ${suggested} ml（待历史校准）`,
+            saveText: "暂不生成数字建议",
             matches,
-            hideHistory: true,
-            suggested
+            hideHistory: true
           };
         }
 
@@ -10282,32 +10307,31 @@
           crying: 0.82,
           unsure: 0.5
         };
-        const capHigh = plan.reference
-          ? Math.max(10, floorTo10(plan.high))
-          : Math.max(10, roundTo10(plan.high));
-        const historyLow = weightedQuantile(matches, 0.25);
-        const historyHigh = weightedQuantile(matches, 0.75);
-        const historySuggested = weightedQuantile(matches, quantileByCue[cue]);
-        let low = Math.max(10, Math.min(roundTo10(historyLow), capHigh));
-        let high = Math.max(10, Math.min(roundTo10(historyHigh), capHigh));
-        let suggested = Math.max(10, Math.min(roundTo10(historySuggested), capHigh));
-        if (high < low) high = low;
-        suggested = Math.max(low, Math.min(high, suggested));
-        const diaperAdjustment = applyRecentDiaperAdjustment(suggested, cue, Date.now(), capHigh);
+        const grounded = getGroundedHistorySuggestion(matches, quantileByCue[cue], plan);
+        let suggested = grounded.suggested;
+        const diaperAdjustment = applyRecentDiaperAdjustment(
+          suggested,
+          cue,
+          referenceTimestamp,
+          grounded.safetyCap
+        );
         suggested = diaperAdjustment.suggested;
-        const rangeText = formatActualMlRange(historyLow, historyHigh);
+        const rangeText = formatActualMlRange(grounded.historyLow, grounded.historyHigh);
         const amounts = [...new Set(matches.map((item) => `${item.consumed}`))].join("、");
-        const hasDemo = matches.some((item) => item.demo);
+        const poolText = selection.mode === "same-slot"
+          ? `同一时段的 ${matches.length} 次真实补奶`
+          : `相近的 ${matches.length} 次真实补奶`;
+        const observedText = `${grounded.observedMin}–${grounded.observedMax} ml`;
 
         if (cue === "satisfied") {
           return {
             kind: "value",
             title: "通常可以先不补",
-            explanation: `相似喂养里，历史实际补奶常见在 ${rangeText}。但宝宝已经满足时可以先不补，不必为了凑历史再喂；如果后面又出现觅食信号，按便于冲调的 10 ml 倍数，可以先试 ${suggested} ml。`,
-            basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、喂后满足。最相似的 ${matches.length} 次历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。这是试喂量，不要求喝完。${diaperAdjustment.note}`,
+            explanation: `${poolText}里，实际补奶常见在 ${rangeText}。宝宝现在已经满足，不必为了追历史量继续喂；如果之后再次出现觅食信号，再参考这个真实历史范围。`,
+            basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、喂后满足。参考${poolText}，实际喝入 ${amounts} ml，全部位于 ${observedText} 的真实观察范围内。`,
             saveText: `通常可先不补（历史实际 ${rangeText}）`,
             matches,
-            suggested,
+            suggested: 0,
             rangeText
           };
         }
@@ -10318,8 +10342,8 @@
         return {
           kind: "value",
           title: `建议先冲 ${suggested} ml`,
-          explanation: `最相似的 ${matches.length} 次补奶，历史实际喝入常见在 ${rangeText}；结合当前状态，按 10 ml 倍数建议先冲 ${suggested} ml。${cueNote}`,
-          basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。${diaperAdjustment.note}`,
+          explanation: `优先参考${poolText}，历史实际喝入常见在 ${rangeText}；按 10 ml 倍数建议先冲 ${suggested} ml。${cueNote}`,
+          basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。参考${poolText}，实际喝入 ${amounts} ml，全部位于 ${observedText} 的真实观察范围内。${diaperAdjustment.note}`,
           saveText: `建议先冲 ${suggested} ml（历史实际 ${rangeText}）`,
           matches,
           suggested,
@@ -10413,70 +10437,36 @@
           return resultMessage(
             "还没有亲喂记录",
             `可以先按每餐总奶量参考 ${perFeedText}，并结合宝宝当下的饥饿和满足信号少量试喂。`,
-            "记录一次母乳亲喂后，下一次奶粉喂养会同时参考亲喂质量、间隔和历史补奶量。"
+            "记录一次母乳亲喂和实际补奶后，下一次奶粉喂养会同时参考亲喂质量、间隔和真实历史补奶量。"
           );
         }
 
         const features = getFormulaFeedFeatures(lastRecord, timestamp);
         const cue = state.formulaCue || lastRecord.cue || "unsure";
-        const matches = getHistoryMatches(cue, features)
-          .filter((item) => item.similarity >= 0.12)
-          .slice(0, 5);
+        const selection = getTopUpHistorySelection(cue, features, timestamp);
+        const matches = selection.items;
         const gapText = formatGapMinutes(features.sinceLastFeedMin);
+        const currentCueText = state.formulaCue ? `现在${CUE_LABELS[state.formulaCue]}` : "现在状态未记录";
         const lastFeedSummary =
           `上次亲喂 ${formatClock(lastRecord.at)}，距现在约 ${gapText}；有效吃奶 ${formatTime(features.effectiveSec)}` +
           `${lastRecord.cue && CUE_LABELS[lastRecord.cue] ? `，当时${CUE_LABELS[lastRecord.cue]}` : ""}。`;
 
-        if (matches.length < 2) {
-          const currentCue = state.formulaCue || "unsure";
-          const currentCueText = state.formulaCue ? `现在${CUE_LABELS[state.formulaCue]}` : "现在状态未记录";
-          const durationSignal = Math.min(1, Math.sqrt(Math.max(0, features.effectiveSec) / 600));
-          const continuitySignal = Math.min(1, features.longestEffectiveSec / 300);
-          const ratioSignal = Math.max(0, Math.min(1, features.ratio));
-          let intakeRatio =
-            durationSignal * 0.55 +
-            continuitySignal * 0.25 +
-            ratioSignal * 0.20;
-          if (features.sides === 2) intakeRatio += 0.05;
-          if (features.cryingSec > Math.max(20, features.effectiveSec * 0.35)) intakeRatio -= 0.08;
-          if (currentCue === "satisfied") intakeRatio += 0.15;
-          if (currentCue === "still-hungry") intakeRatio -= 0.08;
-          if (currentCue === "crying") intakeRatio -= 0.16;
-          if (currentCue === "unsure") intakeRatio -= 0.02;
-          intakeRatio -= Math.min(0.18, Math.max(0, features.sinceLastFeedMin) / 180 * 0.18);
-          intakeRatio = Math.max(0.05, Math.min(0.92, intakeRatio));
-
-          const targetMid = (plan.low + plan.high) / 2;
-          const remaining = Math.max(0, targetMid * (1 - intakeRatio));
-          const cueFactor = {
-            satisfied: 0.25,
-            "still-hungry": 0.55,
-            crying: 0.30,
-            unsure: 0.45
-          }[currentCue];
-          const cap = Math.min(50, Math.max(10, floorTo10(plan.high * 0.4)));
-          const baseSuggested = currentCue === "satisfied"
-            ? 0
-            : Math.max(10, Math.min(cap, roundTo10(remaining * cueFactor)));
-          const diaperAdjustment = applyRecentDiaperAdjustment(
-            baseSuggested,
-            currentCue,
-            timestamp,
-            Math.min(60, cap + 10)
-          );
-          const suggested = diaperAdjustment.suggested;
+        if (selection.mode === "single-reference" || selection.mode === "none") {
+          const reference = matches[0] || null;
+          const historyText = reference
+            ? `只找到 1 条相近的真实补奶记录，当时实际喝入 ${reference.consumed} ml`
+            : "还没有可参考的真实补奶记录";
           const basis =
             `${lastFeedSummary} 宝宝每餐参考 ${perFeedText}，${currentCueText}。` +
-            "相似历史不足 2 条，先按上次亲喂、间隔和当前状态给出保守试喂量，不要求喝完。" +
-            diaperAdjustment.note;
+            `${historyText}；不会用固定系数或演示数据生成数字建议。`;
 
-          if (currentCue === "satisfied") {
+          if (cue === "satisfied") {
             return {
               kind: "value",
               title: "通常可以先不喝",
-              explanation: "宝宝现在满足放松，这一顿通常可以先不冲；如果之后又出现明显找奶信号，可以先试 10 ml。",
+              explanation: "宝宝现在满足放松，这一顿通常可以先不冲；如果之后出现明显找奶信号，再继续观察并记录。",
               basis,
-              saveText: "通常可以先不喝（待历史校准）",
+              saveText: "通常可以先不喝",
               matches,
               lastRecord,
               features,
@@ -10485,20 +10475,18 @@
             };
           }
 
-          const cueNote = currentCue === "crying"
-            ? "哭闹不一定都是饿，先安抚并排查尿布、胀气、困倦；仍表现找奶时再少量试喂。"
-            : "先冲这个量，不要求喝完；宝宝转开、闭嘴或推开就停。";
           return {
             kind: "value",
-            title: `建议先冲 ${suggested} ml`,
-            explanation: `按上次亲喂 ${formatTime(features.effectiveSec)}、间隔 ${gapText} 和当前状态估算。${cueNote}`,
+            title: reference ? "暂不好精确预估" : "历史较少，暂不好预估",
+            explanation: reference
+              ? "目前只有一次相近的真实补奶记录，不能据此生成稳定建议；可结合宝宝当前的饥饿和饱足信号判断，并记录这次实际喝入量。"
+              : "先观察宝宝当前的饥饿和饱足信号，并记录这次实际喝入量；后续有了真实补奶记录，再为你估算。",
             basis,
-            saveText: `建议先冲 ${suggested} ml（待历史校准）`,
+            saveText: "暂不生成数字建议",
             matches,
             lastRecord,
             features,
-            hideHistory: true,
-            suggested
+            hideHistory: true
           };
         }
 
@@ -10510,44 +10498,44 @@
         };
         const gapShift = Math.min(0.22, features.sinceLastFeedMin / 180 * 0.22);
         const targetQuantile = Math.min(0.92, quantileByCue[cue] + gapShift);
-        const capHigh = Math.max(10, floorTo10(plan.high));
-        const historyLow = weightedQuantile(matches, 0.25);
-        const historyHigh = weightedQuantile(matches, 0.75);
-        const historySuggested = weightedQuantile(matches, targetQuantile);
-        let low = Math.max(10, Math.min(roundTo10(historyLow), capHigh));
-        let high = Math.max(10, Math.min(roundTo10(historyHigh), capHigh));
-        let suggested = Math.max(10, Math.min(roundTo10(historySuggested), capHigh));
-        if (high < low) high = low;
-        suggested = Math.max(low, Math.min(high, suggested));
-        const diaperAdjustment = applyRecentDiaperAdjustment(suggested, state.formulaCue || "unsure", timestamp, capHigh);
+        const grounded = getGroundedHistorySuggestion(matches, targetQuantile, plan);
+        let suggested = grounded.suggested;
+        const diaperAdjustment = applyRecentDiaperAdjustment(
+          suggested,
+          cue,
+          timestamp,
+          grounded.safetyCap
+        );
         suggested = diaperAdjustment.suggested;
-        const rangeText = formatActualMlRange(historyLow, historyHigh);
+        const rangeText = formatActualMlRange(grounded.historyLow, grounded.historyHigh);
         const amounts = [...new Set(matches.map((item) => `${item.consumed}`))].join("、");
-        const hasDemo = matches.some((item) => item.demo);
-        const currentCueText = state.formulaCue ? `现在${CUE_LABELS[state.formulaCue]}` : "现在状态未记录";
+        const poolText = selection.mode === "same-slot"
+          ? `同一时段的 ${matches.length} 次真实补奶`
+          : `相近的 ${matches.length} 次真实补奶`;
+        const observedText = `${grounded.observedMin}–${grounded.observedMax} ml`;
 
-        if (state.formulaCue === "satisfied") {
+        if (cue === "satisfied") {
           return {
             kind: "value",
             title: "通常可以先不喝",
-            explanation: `相似历史里，历史实际喝入常见在 ${rangeText}。但宝宝现在已经满足时可以先不喝；如果之后又出现觅食信号，按便于冲调的 10 ml 倍数，可以先试 ${suggested} ml。`,
-            basis: `${lastFeedSummary} ${currentCueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。${diaperAdjustment.note}`,
+            explanation: `${poolText}里，实际喝入常见在 ${rangeText}。宝宝现在已经满足，不必为了追历史量继续喝；如果之后再次出现觅食信号，再参考这个真实历史范围。`,
+            basis: `${lastFeedSummary} ${currentCueText}。参考${poolText}，实际喝入 ${amounts} ml，全部位于 ${observedText} 的真实观察范围内。`,
             saveText: `通常可以先不喝（历史实际 ${rangeText}）`,
             matches,
             lastRecord,
             features,
-            suggested
+            suggested: 0
           };
         }
 
-        const cueNote = state.formulaCue === "crying"
+        const cueNote = cue === "crying"
           ? "哭闹不一定都是饿，先安抚并排查尿布、胀气、困倦；仍表现找奶时再按这个量试喂。"
           : "先冲这个量，不要求喝完；宝宝转开、闭嘴或推开就停。";
         return {
           kind: "value",
           title: `建议先冲 ${suggested} ml`,
-          explanation: `最相似的 ${matches.length} 次喂养，历史实际喝入常见在 ${rangeText}；结合间隔和当前状态，按 10 ml 倍数建议先冲 ${suggested} ml。${cueNote}`,
-          basis: `${lastFeedSummary} ${currentCueText}。最相似历史实际喝入 ${amounts} ml${hasDemo ? "（含演示历史）" : ""}。${diaperAdjustment.note}`,
+          explanation: `优先参考${poolText}，历史实际喝入常见在 ${rangeText}；结合间隔和当前状态，按 10 ml 倍数建议先冲 ${suggested} ml。${cueNote}`,
+          basis: `${lastFeedSummary} ${currentCueText}。参考${poolText}，实际喝入 ${amounts} ml，全部位于 ${observedText} 的真实观察范围内。${diaperAdjustment.note}`,
           saveText: `建议先冲 ${suggested} ml（历史实际 ${rangeText}）`,
           matches,
           lastRecord,
@@ -10573,15 +10561,20 @@
           strong.textContent = `实际喝 ${item.consumed} ml`;
           const detail = document.createElement("span");
           const gap = Number.isFinite(item.gapMin) ? ` · 间隔约${formatGapMinutes(item.gapMin)}` : "";
+          const clock = Number.isFinite(Number(item.createdAt))
+            ? `${formatClock(item.createdAt)} · `
+            : "";
           detail.textContent =
-            `${formatTime(item.effectiveSec)} 有效 · ${item.sides === 2 ? "双侧" : "单侧"}${gap}`;
+            `${clock}${formatTime(item.effectiveSec)} 有效 · ${item.sides === 2 ? "双侧" : "单侧"}${gap}`;
           copy.append(strong, detail);
           const badge = document.createElement("em");
-          badge.textContent = item.similarity >= 0.48
-            ? "很相似"
-            : item.similarity >= 0.26
-              ? "较相似"
-              : "相近";
+          badge.textContent = item.sameTimeSlot
+            ? "同一时段"
+            : item.similarity >= 0.48
+              ? "很相似"
+              : item.similarity >= 0.26
+                ? "较相似"
+                : "相近";
           row.append(copy, badge);
           target.appendChild(row);
         });
@@ -10619,9 +10612,7 @@
         const showHistory = Boolean(lastRecord) && result.hideHistory !== true && Array.isArray(result.matches) && result.matches.length >= 2;
         elements.formulaHistoryCard.hidden = !showHistory;
         if (showHistory) {
-          const allDemo = state.history.every((item) => item.demo);
-          const hasDemo = state.history.some((item) => item.demo);
-          elements.formulaHistoryTag.textContent = allDemo ? "演示历史" : hasDemo ? "演示 + 我的记录" : "我的记录";
+          elements.formulaHistoryTag.textContent = "我的记录";
           appendHistoryRows(elements.formulaHistoryPreview, result.matches);
         }
       }
@@ -10662,13 +10653,7 @@
         elements.historyCard.hidden = !visible;
         if (!visible) return;
 
-        const allDemo = state.history.length > 0 && state.history.every((item) => item.demo);
-        const hasDemo = state.history.some((item) => item.demo);
-        elements.historyTag.textContent = allDemo
-          ? "演示历史"
-          : hasDemo
-            ? "演示 + 我的记录"
-            : "我的记录";
+        elements.historyTag.textContent = "我的记录";
 
         const fallback = [...state.history].sort((a, b) => a.daysAgo - b.daysAgo).slice(0, 3);
         const shown = matches && matches.length ? matches.slice(0, 3) : fallback;
