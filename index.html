@@ -1218,12 +1218,11 @@
       font-weight: 600;
       line-height: 36px;
       font-variant-numeric: tabular-nums;
-      transition: color 100ms ease, font-size 100ms ease;
+      transition: color 100ms ease;
     }
 
     .wheel-number.is-current {
       color: var(--ink);
-      font-size: 28px;
       font-weight: 700;
     }
 
@@ -4779,10 +4778,6 @@
       -webkit-touch-callout: none;
     }
 
-    .edit-duration-wheel .wheel-number.is-current {
-      font-size: 20px;
-    }
-
     .edit-duration-wheel .wheel-caption {
       bottom: 7px;
       font-size: 10px;
@@ -5263,7 +5258,6 @@
 
     .picker-option.is-selected {
       color: var(--ink);
-      font-size: 26px;
       font-weight: 700;
       opacity: 1;
     }
@@ -5273,18 +5267,7 @@
     }
 
     .time-picker-column[data-picker-column="date"] .picker-option.is-selected {
-      font-size: 17px;
       letter-spacing: -0.02em;
-    }
-
-    .picker-option.is-ticking {
-      animation: picker-tick 110ms ease-out;
-    }
-
-    @keyframes picker-tick {
-      45% {
-        transform: scale(1.08);
-      }
     }
 
     .time-picker-column > span {
@@ -9563,12 +9546,10 @@
             node.textContent = option.label;
           }
           const y = (base + offset - column._position) * TIME_PICKER_ROW_HEIGHT;
-          const distance = Math.abs(y) / TIME_PICKER_ROW_HEIGHT;
           const isSelected = logicalIndex === activeIndex;
-          const scale = isSelected ? 1 : Math.max(0.82, 1 - distance * 0.055);
           node.classList.toggle("is-selected", isSelected);
           node.setAttribute("aria-selected", String(isSelected));
-          node.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
+          node.style.transform = `translate3d(0, ${y}px, 0)`;
           node.style.opacity = String(isSelected ? 1 : Math.max(0.16, 0.62 - distance * 0.13));
           node.style.zIndex = String(20 - Math.abs(offset));
         });
