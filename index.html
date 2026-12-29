@@ -3208,6 +3208,7 @@
     #homeView .scroll {
       padding-bottom: 112px;
       padding-top: 0;
+      touch-action: pan-y;
     }
 
     .date-switcher {
@@ -5147,6 +5148,11 @@
       cursor: grabbing;
     }
 
+    .time-picker-column.is-single .picker-scroll {
+      pointer-events: none;
+      cursor: default;
+    }
+
     .picker-option {
       position: absolute;
       left: 0;
@@ -6688,6 +6694,7 @@
             activeSide: state.activeSide,
             currentStatus: state.currentStatus,
             paused: Boolean(state.paused),
+            pausedAt: state.paused ? state.pausedAt : null,
             sessionStartedAt: state.sessionStartedAt,
             durations: state.durations,
             segments: state.segments
@@ -6739,6 +6746,9 @@
         state.activeSide = saved.activeSide;
         state.currentStatus = STATUS.includes(saved.currentStatus) ? saved.currentStatus : "effective";
         state.paused = Boolean(saved.paused);
+        state.pausedAt = state.paused && Number.isFinite(Number(saved.pausedAt))
+          ? Number(saved.pausedAt)
+          : null;
         state.sessionStartedAt = Number.isFinite(Number(saved.sessionStartedAt))
           ? Number(saved.sessionStartedAt)
           : Date.now() - Object.values(restoredDurations).reduce(
@@ -6801,6 +6811,7 @@
         todayView: $("#todayView"),
         profileView: $("#profileView"),
         profileEntryButton: $("#profileEntryButton"),
+        homeScroll: $("#homeView .scroll"),
         homePrevDateButton: $("#homePrevDateButton"),
         homeNextDateButton: $("#homeNextDateButton"),
         homeDateInput: $("#homeDateInput"),
@@ -7032,6 +7043,7 @@
         activeSide: null,
         currentStatus: "effective",
         paused: false,
+        pausedAt: null,
         sessionStartedAt: null,
         lastActiveSessionSaveAt: 0,
         durations: emptyDurations(),
@@ -7371,7 +7383,7 @@
         if (record.type === "breast-direct") {
           const totalSec = Number(record.totalSec) || 0;
           const endedAt = Number.isFinite(record.endedAt) ? record.endedAt : record.at;
-          const startedAt = Number.isFinite(record.endedAt) ? record.at : record.at - totalSec * 1000;
+          const startedAt = getRecordStartTimestamp(record);
           if (totalSec > 0) parts.push(`${formatClock(startedAt)}–${formatClock(endedAt)}`);
           if (record.note) parts.push(`备注：${record.note}`);
         }
@@ -7379,14 +7391,23 @@
         return parts.join(" · ");
       }
 
+      function getRecordStartTimestamp(record) {
+        if (record.type !== "breast-direct" || Number.isFinite(record.endedAt)) {
+          return record.at;
+        }
+        const totalSec = Number(record.totalSec) || 0;
+        return record.at - totalSec * 1000;
+      }
+
       function createRecordRow(record, editable = false, showRelative = false) {
         const meta = RECORD_META[record.type] || { label: "记录", icon: "记" };
+        const startTimestamp = getRecordStartTimestamp(record);
         const row = document.createElement("div");
         row.className = `record-row record-type-${record.type}`;
 
         const time = document.createElement("span");
         time.className = "record-time";
-        time.textContent = formatClock(record.at);
+        time.textContent = formatClock(startTimestamp);
 
         const icon = document.createElement("span");
         icon.className = `record-icon ${record.type}`;
@@ -7413,7 +7434,7 @@
         if (showRelative) {
           const relative = document.createElement("span");
           relative.className = "record-relative";
-          relative.textContent = formatRelativeTime(record.at);
+          relative.textContent = formatRelativeTime(startTimestamp);
           details.appendChild(relative);
         }
 
@@ -7422,7 +7443,7 @@
           row.classList.add("is-editable");
           row.tabIndex = 0;
           row.setAttribute("role", "button");
-          row.setAttribute("aria-label", `编辑${formatClock(record.at)}的${meta.label}记录`);
+          row.setAttribute("aria-label", `编辑${formatClock(startTimestamp)}的${meta.label}记录`);
           const arrow = document.createElement("span");
           arrow.className = "record-edit-arrow";
           arrow.textContent = "›";
@@ -7445,7 +7466,7 @@
           id: `record-${Date.now()}-${Math.random().toString(16).slice(2, 7)}`,
           ...record
         });
-        state.selectedDate = localDateKey(Date.now());
+        state.selectedDate = localDateKey(record.at || Date.now());
         persistDailyRecords();
         renderHome();
         if (state.view === "today") renderToday();
@@ -7484,17 +7505,21 @@
         const existing = state.draftRecordId
           ? state.records.find((record) => record.id === state.draftRecordId)
           : null;
-        const recordAt = existing
-          ? existing.at
-          : state.summary.sourceMode === "manual" && Number.isFinite(state.summary.startedAt)
-            ? state.summary.startedAt
+        const isManualSummary = state.summary.sourceMode === "manual";
+        const summaryRecordAt = isManualSummary && Number.isFinite(state.summary.startedAt)
+          ? state.summary.startedAt
+          : Number.isFinite(state.summary.endedAt)
+            ? state.summary.endedAt
             : Date.now();
+        const recordAt = existing ? existing.at : summaryRecordAt;
         const recordId = existing ? existing.id : `summary-${Date.now()}-${Math.random().toString(16).slice(2, 7)}`;
         const baseRecord = {
           id: recordId,
           type: "breast-direct",
           at: recordAt,
-          endedAt: existing ? existing.endedAt : state.summary.endedAt,
+          endedAt: existing
+            ? existing.endedAt
+            : isManualSummary ? state.summary.endedAt : undefined,
           effectiveSec: sums.effective,
           totalSec: sums.total,
           leftSec: sums.bySide.left,
@@ -7588,6 +7613,20 @@
         elements.activeFeedPauseLabel.textContent = state.paused ? "继续" : "暂停";
         elements.activeFeedPauseIcon.hidden = state.paused;
         elements.activeFeedPlayIcon.hidden = !state.paused;
+      }
+
+      function selectHomeDate(dateKey) {
+        const today = localDateKey(Date.now());
+        const target = dateKey && dateKey <= today ? dateKey : today;
+        if (target === state.selectedDate) return false;
+        state.selectedDate = target;
+        renderHome();
+        if (elements.homeScroll) elements.homeScroll.scrollTop = 0;
+        return true;
+      }
+
+      function shiftHomeDate(delta) {
+        return selectHomeDate(shiftDateKey(state.selectedDate, delta));
       }
 
       function renderHome() {
@@ -8536,6 +8575,7 @@
         state.activeSide = side;
         state.currentStatus = "effective";
         state.paused = false;
+        state.pausedAt = null;
         state.lastTick = now();
         if (!state.segments.length || state.segments[state.segments.length - 1].side !== side ||
             state.segments[state.segments.length - 1].status !== "effective") {
@@ -8549,6 +8589,7 @@
         accumulateCurrent();
         state.activeSide = side;
         state.paused = false;
+        state.pausedAt = null;
         state.currentStatus = "effective";
         state.lastTick = now();
         const last = state.segments[state.segments.length - 1];
@@ -8583,6 +8624,7 @@
         if (!state.activeSide) return;
         accumulateCurrent();
         state.paused = !state.paused;
+        state.pausedAt = state.paused ? Date.now() : null;
         state.lastTick = now();
         saveActiveSession();
         renderTimer();
@@ -9072,15 +9114,26 @@
 
       function buildTimePickerOptions(columnKey) {
         if (columnKey === "date") return buildDatePickerOptions();
-        if (columnKey === "minute") {
-          return Array.from({ length: 60 }, (_, value) => ({
-            value,
-            label: String(value).padStart(2, "0")
-          }));
-        }
         const selectedDay = localDateKey(state.timePickerTimestamp);
+        const selectedHour = new Date(state.timePickerTimestamp).getHours();
         const minDate = new Date(state.timePickerMin);
         const maxDate = new Date(state.timePickerMax);
+        if (columnKey === "minute") {
+          const minMinute =
+            selectedDay === localDateKey(state.timePickerMin) &&
+            selectedHour === minDate.getHours()
+              ? minDate.getMinutes()
+              : 0;
+          const maxMinute =
+            selectedDay === localDateKey(state.timePickerMax) &&
+            selectedHour === maxDate.getHours()
+              ? maxDate.getMinutes()
+              : 59;
+          return Array.from({ length: Math.max(0, maxMinute - minMinute + 1) }, (_, offset) => {
+            const value = minMinute + offset;
+            return { value, label: String(value).padStart(2, "0") };
+          });
+        }
         const minHour = selectedDay === localDateKey(state.timePickerMin) ? minDate.getHours() : 0;
         const maxHour = selectedDay === localDateKey(state.timePickerMax) ? maxDate.getHours() : 23;
         return Array.from({ length: maxHour - minHour + 1 }, (_, offset) => {
@@ -9137,6 +9190,7 @@
         column._velocity = 0;
         column._userActive = false;
         column._boundaryHit = false;
+        column.classList.toggle("is-single", options.length === 1);
         renderVirtualTimePickerColumn(column, { haptic: false, applyState: false });
       }
 
@@ -9183,11 +9237,18 @@
           nextDate.setMinutes(option.value);
           rawCandidate = nextDate.getTime();
         }
-        const candidate = Math.max(state.timePickerMin, rawCandidate);
+        const candidate = Math.min(
+          state.timePickerMax,
+          Math.max(state.timePickerMin, rawCandidate)
+        );
         state.timePickerTimestamp = candidate;
-        if (key === "date") {
+        if (key === "date" || key === "hour") {
           const hourColumn = elements.timePickerColumns.find((item) => item.dataset.pickerColumn === "hour");
           if (hourColumn) setTimePickerColumn(hourColumn);
+        }
+        if (key === "date" || key === "hour") {
+          const minuteColumn = elements.timePickerColumns.find((item) => item.dataset.pickerColumn === "minute");
+          if (minuteColumn) setTimePickerColumn(minuteColumn);
         }
         if (candidate === rawCandidate) return false;
         const actualValue = selectedTimePickerValue(key);
@@ -9205,6 +9266,28 @@
         const options = column._options;
         if (!options || !options.length || !column._nodes) return;
         const length = options.length;
+        if (length === 1) {
+          column._selectedIndex = 0;
+          column._position = 0;
+          column._velocity = 0;
+          column._boundaryHit = false;
+          const option = options[0];
+          column._nodes.forEach((node, slotIndex) => {
+            const isCenter = TIME_PICKER_SLOTS[slotIndex] === 0;
+            node.hidden = !isCenter;
+            if (!isCenter) return;
+            if (node.dataset.logical !== "0") {
+              node.dataset.logical = "0";
+              node.textContent = option.label;
+            }
+            node.classList.add("is-selected");
+            node.setAttribute("aria-selected", "true");
+            node.style.transform = "translate3d(0, 0, 0) scale(1)";
+            node.style.opacity = "1";
+            node.style.zIndex = "20";
+          });
+          return;
+        }
         let selectedIndex = wrapTimePickerIndex(Math.round(column._position), length);
         const changed = selectedIndex !== column._selectedIndex;
         if (changed) {
@@ -9223,6 +9306,7 @@
         const base = Math.floor(column._position);
         const activeIndex = wrapTimePickerIndex(Math.round(column._position), length);
         column._nodes.forEach((node, slotIndex) => {
+          node.hidden = false;
           const offset = TIME_PICKER_SLOTS[slotIndex];
           const logicalIndex = wrapTimePickerIndex(base + offset, length);
           const option = options[logicalIndex];
@@ -9252,6 +9336,12 @@
 
       function animateVirtualTimePickerColumn(column, targetPosition, duration = 220) {
         cancelVirtualTimePickerAnimation(column);
+        if (column._options.length <= 1) {
+          column._position = 0;
+          column._userActive = false;
+          renderVirtualTimePickerColumn(column, { haptic: false, applyState: false });
+          return;
+        }
         const startPosition = column._position;
         const delta = targetPosition - startPosition;
         if (Math.abs(delta) < 0.001) {
@@ -9340,6 +9430,10 @@
           let drag = null;
           scroll.addEventListener("pointerdown", (event) => {
             if (event.button !== undefined && event.button !== 0) return;
+            if (column._options.length <= 1) {
+              event.preventDefault();
+              return;
+            }
             cancelVirtualTimePickerAnimation(column);
             drag = {
               pointerId: event.pointerId,
@@ -9397,6 +9491,7 @@
           scroll.addEventListener("pointercancel", finishDrag);
           scroll.addEventListener("wheel", (event) => {
             event.preventDefault();
+            if (column._options.length <= 1) return;
             const nowTime = performance.now();
             if (column._wheelAt && nowTime - column._wheelAt < 45) return;
             column._wheelAt = nowTime;
@@ -9409,7 +9504,7 @@
           }, { passive: false });
           scroll.addEventListener("keydown", (event) => {
             const length = column._options.length;
-            if (!length) return;
+            if (length <= 1) return;
             const current = wrapTimePickerIndex(Math.round(column._position), length);
             let target = null;
             if (event.key === "ArrowUp") target = current - 1;
@@ -9806,6 +9901,9 @@
           return;
         }
         if (state.mode === "timer") {
+          const endedAt = state.paused && Number.isFinite(state.pausedAt)
+            ? state.pausedAt
+            : Date.now();
           accumulateCurrent();
           const sums = sumDurations();
           if (sums.total <= 0) {
@@ -9815,12 +9913,15 @@
           const lastSide = state.activeSide;
           state.timerEnded = true;
           state.paused = false;
+          state.pausedAt = null;
           state.activeSide = null;
           state.summary = {
             sourceMode: "timer",
             lastSide,
             durations: structuredClone(state.durations),
-            segments: structuredClone(state.segments)
+            segments: structuredClone(state.segments),
+            startedAt: state.sessionStartedAt,
+            endedAt
           };
         } else {
           const manual = manualStateFromForm();
@@ -11041,6 +11142,7 @@
           state.segments = structuredClone(state.summary.segments);
           state.timerEnded = true;
           state.paused = false;
+          state.pausedAt = null;
           state.activeSide = null;
           state.currentStatus = "effective";
           state.lastTick = now();
@@ -11072,7 +11174,7 @@
 
         const saveMessage = cameFromCalculator
           ? "亲喂记录已保存；补奶后可在首页新增一条奶粉喂养记录。"
-          : "记录已放进今天的喂养日志。";
+          : "记录已保存到对应日期的喂养日志。";
         currentLastFeedText = `上次：${sideText} · 刚刚`;
         resetSession();
         setMode("timer");
@@ -11085,6 +11187,7 @@
         state.activeSide = null;
         state.currentStatus = "effective";
         state.paused = false;
+        state.pausedAt = null;
         state.durations = emptyDurations();
         state.segments = [];
         state.lastTick = now();
@@ -11201,22 +11304,59 @@
         });
       });
       elements.homePrevDateButton.addEventListener("click", () => {
-        state.selectedDate = shiftDateKey(state.selectedDate, -1);
-        renderHome();
+        shiftHomeDate(-1);
       });
       elements.homeNextDateButton.addEventListener("click", () => {
-        const today = localDateKey(Date.now());
-        state.selectedDate = shiftDateKey(state.selectedDate, 1);
-        if (state.selectedDate > today) state.selectedDate = today;
-        renderHome();
+        shiftHomeDate(1);
       });
       elements.homeDateInput.addEventListener("change", () => {
-        const today = localDateKey(Date.now());
-        state.selectedDate = elements.homeDateInput.value && elements.homeDateInput.value <= today
-          ? elements.homeDateInput.value
-          : today;
-        renderHome();
+        selectHomeDate(elements.homeDateInput.value);
       });
+      let homeDateSwipe = null;
+      let suppressHomeDateClickUntil = 0;
+      elements.homeScroll.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (event.target.closest("button, input, label, a, .date-switcher")) return;
+        homeDateSwipe = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          horizontal: false
+        };
+      });
+      elements.homeScroll.addEventListener("pointermove", (event) => {
+        if (!homeDateSwipe || event.pointerId !== homeDateSwipe.pointerId) return;
+        const deltaX = event.clientX - homeDateSwipe.startX;
+        const deltaY = event.clientY - homeDateSwipe.startY;
+        if (Math.abs(deltaY) > 10 && Math.abs(deltaY) > Math.abs(deltaX) * 1.1) {
+          homeDateSwipe = null;
+          return;
+        }
+        if (Math.abs(deltaX) >= 10 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+          homeDateSwipe.horizontal = true;
+          event.preventDefault();
+        }
+      });
+      const finishHomeDateSwipe = (event) => {
+        if (!homeDateSwipe || event.pointerId !== homeDateSwipe.pointerId) return;
+        const swipe = homeDateSwipe;
+        homeDateSwipe = null;
+        if (!swipe.horizontal) return;
+        const deltaX = event.clientX - swipe.startX;
+        const deltaY = event.clientY - swipe.startY;
+        if (Math.abs(deltaX) < 56 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return;
+        suppressHomeDateClickUntil = performance.now() + 360;
+        shiftHomeDate(deltaX < 0 ? 1 : -1);
+      };
+      elements.homeScroll.addEventListener("pointerup", finishHomeDateSwipe);
+      elements.homeScroll.addEventListener("pointercancel", () => {
+        homeDateSwipe = null;
+      });
+      elements.homeScroll.addEventListener("click", (event) => {
+        if (performance.now() >= suppressHomeDateClickUntil) return;
+        event.preventDefault();
+        event.stopPropagation();
+      }, true);
       elements.saveBottleButton.addEventListener("click", saveBottleRecord);
       elements.openFormulaEstimateButton.addEventListener("click", openFormulaEstimate);
       elements.saveFormulaEstimateButton.addEventListener("click", acceptFormulaSuggestion);
