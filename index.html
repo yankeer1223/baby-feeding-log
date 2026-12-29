@@ -3284,9 +3284,19 @@
       opacity: 0.28;
     }
 
-    .date-picker-button {
+    .date-pill-viewport {
       position: relative;
-      min-width: 170px;
+      width: min(190px, calc(100% - 96px));
+      height: 40px;
+      overflow: hidden;
+      border-radius: 999px;
+    }
+
+    .date-picker-button {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      min-width: 0;
       height: 40px;
       padding: 0 18px;
       border-radius: 999px;
@@ -3300,6 +3310,20 @@
       font-weight: 700;
       cursor: pointer;
       overflow: hidden;
+    }
+
+    .date-picker-button.home-date-pill,
+    .date-picker-button.home-date-pill-preview {
+      will-change: transform;
+    }
+
+    .date-picker-button.home-date-pill-preview {
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .date-picker-button.home-date-pill {
+      z-index: 1;
     }
 
     .date-picker-button input {
@@ -3339,17 +3363,8 @@
         opacity 190ms ease;
     }
 
-    .date-swipe-preview {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 700;
-      pointer-events: none;
-      will-change: transform, opacity;
+    .date-picker-button.is-swiping {
+      transition: transform 190ms cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .daily-summary-card {
@@ -5597,10 +5612,12 @@
       <div class="scroll">
         <div class="date-switcher">
           <button id="homePrevDateButton" type="button" aria-label="前一天">‹</button>
-          <label class="date-picker-button">
-            <input id="homeDateInput" type="date" aria-label="选择查看日期">
-            <span id="homeDateLabel">今天</span>
-          </label>
+          <div class="date-pill-viewport" id="homeDatePillViewport">
+            <label class="date-picker-button home-date-pill" id="homeDatePill">
+              <input id="homeDateInput" type="date" aria-label="选择查看日期">
+              <span id="homeDateLabel">今天</span>
+            </label>
+          </div>
           <button id="homeNextDateButton" type="button" aria-label="后一天">›</button>
         </div>
 
@@ -6898,6 +6915,8 @@
         homeNextDateButton: $("#homeNextDateButton"),
         homeDateInput: $("#homeDateInput"),
         homeDateLabel: $("#homeDateLabel"),
+        homeDatePillViewport: $("#homeDatePillViewport"),
+        homeDatePill: $("#homeDatePill"),
         homeDayStage: $("#homeDayStage"),
         homeDayPaneCurrent: $("#homeDayPaneCurrent"),
         homeDirectSummary: $("#homeDirectSummary"),
@@ -11642,7 +11661,7 @@
       });
       let homeDateSwipe = null;
       let homeDateSwipePreview = null;
-      let homeDateSwipePreviewLabel = null;
+      let homeDatePillPreview = null;
       let homeDateSwipeTimer = 0;
       let suppressHomeDateClickUntil = 0;
       const prefersReducedMotion = () =>
@@ -11652,14 +11671,14 @@
         homeDateSwipeTimer = 0;
         if (homeDateSwipePreview) homeDateSwipePreview.remove();
         homeDateSwipePreview = null;
-        if (homeDateSwipePreviewLabel) homeDateSwipePreviewLabel.remove();
-        homeDateSwipePreviewLabel = null;
+        if (homeDatePillPreview) homeDatePillPreview.remove();
+        homeDatePillPreview = null;
         elements.homeDayStage.style.minHeight = "";
         elements.homeDayPaneCurrent.classList.remove("is-swiping");
         elements.homeDayPaneCurrent.style.transform = "";
         elements.homeDayPaneCurrent.style.opacity = "";
-        elements.homeDateLabel.style.transform = "";
-        elements.homeDateLabel.style.opacity = "";
+        elements.homeDatePill.classList.remove("is-swiping");
+        elements.homeDatePill.style.transform = "";
       };
       const prepareHomeDateSwipePreview = (targetDate) => {
         if (
@@ -11674,41 +11693,51 @@
         elements.homeDayStage.appendChild(homeDateSwipePreview);
         elements.homeDayStage.style.minHeight =
           `${Math.max(elements.homeDayPaneCurrent.offsetHeight, homeDateSwipePreview.offsetHeight)}px`;
-        const pickerButton = $(".date-picker-button");
-        if (homeDateSwipePreviewLabel) homeDateSwipePreviewLabel.remove();
-        homeDateSwipePreviewLabel = document.createElement("span");
-        homeDateSwipePreviewLabel.className = "date-swipe-preview";
-        homeDateSwipePreviewLabel.textContent = formatSelectedDate(targetDate);
-        pickerButton.appendChild(homeDateSwipePreviewLabel);
+        if (homeDatePillPreview) homeDatePillPreview.remove();
+        homeDatePillPreview = elements.homeDatePill.cloneNode(true);
+        homeDatePillPreview.removeAttribute("id");
+        homeDatePillPreview.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+        const input = homeDatePillPreview.querySelector("input");
+        if (input) input.remove();
+        const label = homeDatePillPreview.querySelector("span");
+        if (label) label.textContent = formatSelectedDate(targetDate);
+        homeDatePillPreview.classList.remove("home-date-pill", "is-swiping");
+        homeDatePillPreview.classList.add("home-date-pill-preview");
+        homeDatePillPreview.setAttribute("aria-hidden", "true");
+        homeDatePillPreview.style.transform = "";
+        elements.homeDatePillViewport.appendChild(homeDatePillPreview);
       };
       const renderHomeDateSwipeProgress = (deltaX) => {
         if (!homeDateSwipe) return;
         const width = Math.max(280, elements.homeDayStage.clientWidth || 354);
+        const pillWidth = Math.max(150, elements.homeDatePillViewport.clientWidth || 190);
         const allowed = Boolean(homeDateSwipe.targetDate);
         const offset = allowed
           ? Math.max(-width, Math.min(width, deltaX))
           : deltaX * 0.2;
         const progress = Math.min(1, Math.abs(offset) / width);
+        const pillOffset = allowed
+          ? Math.max(-pillWidth, Math.min(pillWidth, deltaX))
+          : deltaX * 0.2;
         elements.homeDayPaneCurrent.style.transform = `translate3d(${offset}px, 0, 0)`;
         elements.homeDayPaneCurrent.style.opacity = String(1 - progress * 0.06);
+        elements.homeDatePill.style.transform =
+          `translate3d(${pillOffset}px, 0, 0)`;
         if (homeDateSwipePreview) {
           const side = deltaX > 0 ? -1 : 1;
           homeDateSwipePreview.style.transform =
             `translate3d(${offset + side * width}px, 0, 0)`;
           homeDateSwipePreview.style.opacity = String(Math.min(1, progress * 1.2));
         }
-        elements.homeDateLabel.style.transform =
-          `translate3d(${Math.max(-24, Math.min(24, offset * 0.14))}px, 0, 0)`;
-        elements.homeDateLabel.style.opacity = String(1 - progress * 0.8);
-        if (homeDateSwipePreviewLabel) {
-          const side = deltaX > 0 ? 1 : -1;
-          homeDateSwipePreviewLabel.style.transform =
-            `translate3d(${side * (1 - progress) * 18}px, 0, 0)`;
-          homeDateSwipePreviewLabel.style.opacity = String(progress);
+        if (homeDatePillPreview) {
+          const side = deltaX > 0 ? -1 : 1;
+          homeDatePillPreview.style.transform =
+            `translate3d(${pillOffset + side * pillWidth}px, 0, 0)`;
         }
       };
       const resetHomeDateSwipeVisual = () => {
         const width = Math.max(280, elements.homeDayStage.clientWidth || 354);
+        const pillWidth = Math.max(150, elements.homeDatePillViewport.clientWidth || 190);
         const directionSide = homeDateSwipe && homeDateSwipe.lastDeltaX < 0 ? 1 : -1;
         if (prefersReducedMotion()) {
           clearHomeDateSwipeVisuals();
@@ -11716,6 +11745,8 @@
         }
         elements.homeDayPaneCurrent.classList.add("is-swiping");
         if (homeDateSwipePreview) homeDateSwipePreview.classList.add("is-swiping");
+        elements.homeDatePill.classList.add("is-swiping");
+        if (homeDatePillPreview) homeDatePillPreview.classList.add("is-swiping");
         requestAnimationFrame(() => {
           elements.homeDayPaneCurrent.style.transform = "translate3d(0, 0, 0)";
           elements.homeDayPaneCurrent.style.opacity = "1";
@@ -11724,18 +11755,17 @@
               `translate3d(${directionSide * width}px, 0, 0)`;
             homeDateSwipePreview.style.opacity = "0";
           }
-          elements.homeDateLabel.style.transform = "translate3d(0, 0, 0)";
-          elements.homeDateLabel.style.opacity = "1";
-          if (homeDateSwipePreviewLabel) {
-            homeDateSwipePreviewLabel.style.transform =
-              `translate3d(${directionSide * 18}px, 0, 0)`;
-            homeDateSwipePreviewLabel.style.opacity = "0";
+          elements.homeDatePill.style.transform = "translate3d(0, 0, 0)";
+          if (homeDatePillPreview) {
+            homeDatePillPreview.style.transform =
+              `translate3d(${directionSide * pillWidth}px, 0, 0)`;
           }
         });
         homeDateSwipeTimer = window.setTimeout(clearHomeDateSwipeVisuals, 200);
       };
       const finishHomeDateSwipeWithMotion = (targetDate, deltaX) => {
         const width = Math.max(280, elements.homeDayStage.clientWidth || 354);
+        const pillWidth = Math.max(150, elements.homeDatePillViewport.clientWidth || 190);
         const side = deltaX > 0 ? 1 : -1;
         if (prefersReducedMotion() || !homeDateSwipePreview) {
           clearHomeDateSwipeVisuals();
@@ -11744,18 +11774,18 @@
         }
         elements.homeDayPaneCurrent.classList.add("is-swiping");
         homeDateSwipePreview.classList.add("is-swiping");
+        elements.homeDatePill.classList.add("is-swiping");
+        if (homeDatePillPreview) homeDatePillPreview.classList.add("is-swiping");
         requestAnimationFrame(() => {
           elements.homeDayPaneCurrent.style.transform =
             `translate3d(${side * width}px, 0, 0)`;
           elements.homeDayPaneCurrent.style.opacity = "0.94";
           homeDateSwipePreview.style.transform = "translate3d(0, 0, 0)";
           homeDateSwipePreview.style.opacity = "1";
-          elements.homeDateLabel.style.transform =
-            `translate3d(${-side * 24}px, 0, 0)`;
-          elements.homeDateLabel.style.opacity = "0";
-          if (homeDateSwipePreviewLabel) {
-            homeDateSwipePreviewLabel.style.transform = "translate3d(0, 0, 0)";
-            homeDateSwipePreviewLabel.style.opacity = "1";
+          elements.homeDatePill.style.transform =
+            `translate3d(${side * pillWidth}px, 0, 0)`;
+          if (homeDatePillPreview) {
+            homeDatePillPreview.style.transform = "translate3d(0, 0, 0)";
           }
         });
         homeDateSwipeTimer = window.setTimeout(() => {
@@ -11806,9 +11836,9 @@
             else if (homeDateSwipePreview) {
               homeDateSwipePreview.remove();
               homeDateSwipePreview = null;
-              if (homeDateSwipePreviewLabel) {
-                homeDateSwipePreviewLabel.remove();
-                homeDateSwipePreviewLabel = null;
+              if (homeDatePillPreview) {
+                homeDatePillPreview.remove();
+                homeDatePillPreview = null;
               }
             }
           }
