@@ -1450,6 +1450,29 @@
       font-weight: 700;
     }
 
+    .summary-manual-quality {
+      margin-top: 13px;
+      padding: 13px 14px;
+      border-radius: 17px;
+      background: #fff7fa;
+      border: 1px solid rgba(222, 75, 126, 0.1);
+      text-align: center;
+    }
+
+    .summary-manual-quality strong {
+      display: block;
+      color: var(--rose-deep);
+      font-size: 15px;
+    }
+
+    .summary-manual-quality span {
+      display: block;
+      margin-top: 5px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
     .summary-timeline {
       margin-top: 17px;
       padding-top: 15px;
@@ -3289,6 +3312,47 @@
       cursor: pointer;
     }
 
+    .home-day-stage {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .home-day-pane {
+      position: relative;
+      z-index: 1;
+      will-change: transform, opacity;
+    }
+
+    .home-day-pane-preview {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .home-day-pane.is-swiping,
+    .home-day-pane-preview.is-swiping {
+      transition:
+        transform 190ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 190ms ease;
+    }
+
+    .date-swipe-preview {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
     .daily-summary-card {
       padding: 16px 17px;
       border-radius: var(--radius-xl);
@@ -4780,6 +4844,28 @@
       border: 1px solid rgba(192, 83, 126, 0.09);
     }
 
+    .edit-manual-quality {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: #fff7fa;
+      border: 1px solid rgba(222, 75, 126, 0.1);
+      text-align: center;
+    }
+
+    .edit-manual-quality strong {
+      display: block;
+      color: var(--rose-deep);
+      font-size: 14px;
+    }
+
+    .edit-manual-quality span {
+      display: block;
+      margin-top: 5px;
+      color: var(--ink-soft);
+      font-size: 11px;
+    }
+
     .visual-head {
       display: flex;
       align-items: center;
@@ -5535,6 +5621,8 @@
           <button id="homeNextDateButton" type="button" aria-label="后一天">›</button>
         </div>
 
+        <div class="home-day-stage" id="homeDayStage">
+          <div class="home-day-pane" id="homeDayPaneCurrent">
         <section class="daily-summary-card">
           <div class="daily-summary-row direct">
             <i aria-hidden="true"></i>
@@ -5560,6 +5648,8 @@
 
         <div class="timeline-divider" aria-hidden="true"></div>
         <div class="day-timeline" id="homeTimeline"></div>
+          </div>
+        </div>
       </div>
 
       <div class="active-feed-float" id="activeFeedFloat" hidden>
@@ -5831,9 +5921,13 @@
 
         <section class="summary-hero">
           <div class="summary-total" id="summaryTotal">00:00</div>
-          <p class="summary-effective">有效吃奶 <strong id="summaryEffective">00:00</strong> · 约占 <span id="summaryEffectivePercent">0%</span></p>
+          <p class="summary-effective" id="summaryEffectiveLine">有效吃奶 <strong id="summaryEffective">00:00</strong> · 约占 <span id="summaryEffectivePercent">0%</span></p>
+          <div class="summary-manual-quality" id="summaryManualQuality" hidden>
+            <strong id="summaryManualStatus">主要状态 · —</strong>
+            <span>手动补记未单独记录精确有效时长</span>
+          </div>
 
-          <div class="summary-timeline">
+          <div class="summary-timeline" id="summaryTimelineSection">
             <div class="summary-timeline-label">
               <span>状态轨迹</span>
               <span id="summaryTimelineHint">按状态自动分段</span>
@@ -6401,7 +6495,7 @@
                 </div>
               </div>
               <input id="editDirectTotal" type="hidden" value="0">
-              <label class="edit-effective-row">
+              <label class="edit-effective-row" id="editEffectiveRow">
                 <span>有效吃奶（分钟）</span>
                 <span class="edit-effective-input">
                   <input id="editDirectEffective" type="number" inputmode="decimal" min="0" max="480" step="0.5" aria-label="有效吃奶分钟数">
@@ -6560,6 +6654,11 @@
         effective: "有效吃奶",
         resting: "安抚 / 睡着",
         crying: "哭闹"
+      };
+      const MANUAL_STATUS_LABELS = {
+        effective: "有效吃奶",
+        resting: "安抚 / 睡着",
+        crying: "哭闹较多"
       };
       const SIDE_LABELS = { left: "左侧", right: "右侧" };
       const CUE_LABELS = {
@@ -6816,6 +6915,8 @@
         homeNextDateButton: $("#homeNextDateButton"),
         homeDateInput: $("#homeDateInput"),
         homeDateLabel: $("#homeDateLabel"),
+        homeDayStage: $("#homeDayStage"),
+        homeDayPaneCurrent: $("#homeDayPaneCurrent"),
         homeDirectSummary: $("#homeDirectSummary"),
         homeBottleMilkRow: $("#homeBottleMilkRow"),
         homeBottleSummary: $("#homeBottleSummary"),
@@ -6903,6 +7004,7 @@
         editDirectSection: $("#editDirectSection"),
         editDirectTotal: $("#editDirectTotal"),
         editDirectTotalValue: $("#editDirectTotalValue"),
+        editEffectiveRow: $("#editEffectiveRow"),
         editDirectEffective: $("#editDirectEffective"),
         editDurationWheels: $$("[data-edit-duration-wheel]"),
         editDirectBreakdown: $("#editDirectBreakdown"),
@@ -6967,6 +7069,11 @@
         summaryTotal: $("#summaryTotal"),
         summaryEffective: $("#summaryEffective"),
         summaryEffectivePercent: $("#summaryEffectivePercent"),
+        summaryEffectiveLine: $("#summaryEffectiveLine"),
+        summaryManualQuality: $("#summaryManualQuality"),
+        summaryManualStatus: $("#summaryManualStatus"),
+        summaryTimelineSection: $("#summaryTimelineSection"),
+        summaryStateStatsContainer: $("#summaryStateStats"),
         summaryTimelineBar: $("#summaryTimelineBar"),
         summaryTimelineHint: $("#summaryTimelineHint"),
         summaryStateStats: $$("[data-summary-status]"),
@@ -7110,12 +7217,15 @@
         directRecords.forEach((record) => {
           const consumed = Math.round(Number(record.formulaTopUpMl) || 0);
           if (consumed <= 0) return;
+          const effectiveKnown = record.effectiveKnown !== false && !record.manualStatus;
           const totalSec = Number(record.totalSec) || Math.round((Number(record.effectiveSec) || 0) / (Number(record.ratio) || 1));
           const effectiveSec = Number(record.effectiveSec) || 0;
           addHistory({
             id: `backfill-direct-${record.id}`,
             createdAt: Number.isFinite(record.endedAt) ? record.endedAt : record.at,
             daysAgo: Math.max(0, Math.floor((Date.now() - record.at) / 86400000)),
+            effectiveKnown,
+            manualStatus: effectiveKnown ? null : record.manualStatus || null,
             effectiveSec,
             totalSec,
             ratio: Number.isFinite(record.ratio) ? record.ratio : totalSec > 0 ? effectiveSec / totalSec : 0,
@@ -7147,12 +7257,15 @@
               if (direct && Math.abs(record.at - direct.at) > 6 * 3600000) direct = null;
             }
             if (!direct) return;
+            const effectiveKnown = direct.effectiveKnown !== false && !direct.manualStatus;
             const totalSec = Number(direct.totalSec) || Number(direct.effectiveSec) || 0;
             const effectiveSec = Number(direct.effectiveSec) || 0;
             addHistory({
               id: `backfill-formula-${record.id}`,
               createdAt: record.at,
               daysAgo: Math.max(0, Math.floor((Date.now() - record.at) / 86400000)),
+              effectiveKnown,
+              manualStatus: effectiveKnown ? null : direct.manualStatus || null,
               effectiveSec,
               totalSec,
               ratio: Number.isFinite(direct.ratio) ? direct.ratio : totalSec > 0 ? effectiveSec / totalSec : 0,
@@ -7513,6 +7626,10 @@
             : Date.now();
         const recordAt = existing ? existing.at : summaryRecordAt;
         const recordId = existing ? existing.id : `summary-${Date.now()}-${Math.random().toString(16).slice(2, 7)}`;
+        const effectiveKnown = !isManualSummary && state.summary.effectiveKnown !== false;
+        const manualStatus = isManualSummary
+          ? state.summary.manualStatus
+          : existing && existing.manualStatus ? existing.manualStatus : null;
         const baseRecord = {
           id: recordId,
           type: "breast-direct",
@@ -7520,17 +7637,19 @@
           endedAt: existing
             ? existing.endedAt
             : isManualSummary ? state.summary.endedAt : undefined,
-          effectiveSec: sums.effective,
+          effectiveKnown,
+          effectiveSec: effectiveKnown ? sums.effective : undefined,
           totalSec: sums.total,
           leftSec: sums.bySide.left,
           rightSec: sums.bySide.right,
           lastSide: state.summary.lastSide || (sums.bySide.right > 0 ? "right" : "left"),
           sideOrder,
           sideRuns,
-          ratio: features.ratio,
-          longestEffectiveSec: features.longestEffectiveSec,
+          ratio: effectiveKnown ? features.ratio : undefined,
+          longestEffectiveSec: effectiveKnown ? features.longestEffectiveSec : undefined,
           sides: features.sides,
-          cryingSec: features.cryingSec,
+          cryingSec: effectiveKnown ? features.cryingSec : undefined,
+          manualStatus,
           cue: overrides.cue !== undefined ? overrides.cue : (state.postFeedCue || (existing && existing.cue) || null),
           formulaTopUpMl: overrides.formulaTopUpMl !== undefined
             ? overrides.formulaTopUpMl
@@ -7627,6 +7746,83 @@
 
       function shiftHomeDate(delta) {
         return selectHomeDate(shiftDateKey(state.selectedDate, delta));
+      }
+
+      function populateHomeDayPreview(dateKey) {
+        const preview = elements.homeDayPaneCurrent.cloneNode(true);
+        preview.removeAttribute("id");
+        preview.classList.add("home-day-pane-preview");
+        preview.classList.remove("is-swiping");
+        preview.style.transform = "";
+        preview.style.opacity = "";
+        preview.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+        preview.setAttribute("aria-hidden", "true");
+
+        const todayKey = localDateKey(Date.now());
+        const records = getRecordsForDate(dateKey);
+        const summary = getTodaySummary(records);
+        let directText = `母乳亲喂 ${summary.direct.length}次`;
+        if (summary.direct.length) {
+          directText += ` ${formatGapMinutes(summary.directTotalSec / 60)}`;
+          const sideParts = [];
+          if (summary.directLeftSec > 0) sideParts.push(`左${formatGapMinutes(summary.directLeftSec / 60)}`);
+          if (summary.directRightSec > 0) sideParts.push(`右${formatGapMinutes(summary.directRightSec / 60)}`);
+          if (sideParts.length) directText += `（${sideParts.join("｜")}）`;
+        }
+        const directNode = $(".daily-summary-row.direct span", preview);
+        if (directNode) directNode.textContent = directText;
+
+        const bottleCount = summary.bottles.length;
+        const bottleMl = Math.round(summary.bottleMl);
+        const formulaCount = summary.formulaFeedCount;
+        const formulaMl = Math.round(summary.formulaMl);
+        const bottleRow = $(".daily-summary-row.bottle", preview);
+        const formulaRow = $(".daily-summary-row.formula", preview);
+        const mixedRow = $(".daily-summary-row.mixed", preview);
+        if (bottleCount > 0) {
+          if (bottleRow) bottleRow.hidden = true;
+          if (formulaRow) formulaRow.hidden = true;
+          if (mixedRow) {
+            mixedRow.hidden = false;
+            const node = $("span", mixedRow);
+            if (node) {
+              node.textContent =
+                `配方奶 ${formulaCount}次 ${formulaMl}ml，瓶喂母乳 ${bottleCount}次 ${bottleMl}ml，总共${formulaMl + bottleMl}ml`;
+            }
+          }
+        } else {
+          if (mixedRow) mixedRow.hidden = true;
+          if (bottleRow) bottleRow.hidden = true;
+          if (formulaRow) {
+            formulaRow.hidden = false;
+            const node = $("span", formulaRow);
+            if (node) node.textContent = `配方奶 ${formulaCount}次 ${formulaMl}ml`;
+          }
+        }
+        const diaperNode = $(".daily-summary-row.diaper span", preview);
+        if (diaperNode) {
+          diaperNode.textContent =
+            `换尿布 ${summary.diaperCount}次` +
+            (summary.diaperCount > 0 ? `（尿尿 ${summary.peeCount} · 便便 ${summary.poopCount}）` : "");
+        }
+
+        const timeline = $(".day-timeline", preview);
+        if (!timeline) return preview;
+        timeline.replaceChildren();
+        if (!records.length) {
+          const empty = document.createElement("div");
+          empty.className = "today-empty";
+          empty.textContent = dateKey === todayKey ? "今天还没有记录，点下方按钮开始记录。" : "这一天没有记录。";
+          timeline.appendChild(empty);
+          return preview;
+        }
+        const relativeFeedIds = new Set(
+          getFeedingRecords(records).slice(0, 2).map((record) => record.id)
+        );
+        records.forEach((record) => {
+          timeline.appendChild(createRecordRow(record, false, relativeFeedIds.has(record.id)));
+        });
+        return preview;
       }
 
       function renderHome() {
@@ -7784,6 +7980,8 @@
             id: `real-${timestamp}`,
             createdAt: timestamp,
             daysAgo: 0,
+            effectiveKnown: features.effectiveKnown,
+            manualStatus: features.manualStatus,
             effectiveSec: features.effectiveSec,
             totalSec: features.totalSec,
             ratio: features.ratio,
@@ -7879,10 +8077,47 @@
       function renderDirectRecordBreakdown(record) {
         if (!record) return;
         const totalInput = Number(elements.editDirectTotal.value);
-        const effectiveInput = Number(elements.editDirectEffective.value);
         const totalSec = Number.isFinite(totalInput) && totalInput >= 0
           ? Math.round(totalInput * 60)
           : Number(record.totalSec) || 0;
+        const leftSec = state.editSideDurationsDirty
+          ? Math.round(state.editDirectLeftMin * 60)
+          : Math.max(0, Math.round(Number(record.leftSec) || 0));
+        const rightSec = state.editSideDurationsDirty
+          ? Math.round(state.editDirectRightMin * 60)
+          : Math.max(0, Math.round(Number(record.rightSec) || 0));
+        const sideTotal = leftSec + rightSec;
+        const leftPercent = sideTotal > 0 ? Math.round(leftSec / sideTotal * 100) : 0;
+        const rightPercent = sideTotal > 0 ? Math.round(rightSec / sideTotal * 100) : 0;
+        const effectiveKnown = record.effectiveKnown !== false && !record.manualStatus;
+        if (!effectiveKnown) {
+          elements.editDirectBreakdown.innerHTML = `
+            <div class="visual-head">
+              <h3>本次亲喂明细</h3>
+              <span>总时长 ${formatTime(totalSec)}</span>
+            </div>
+            <div class="side-totals">
+              <div class="side-total">
+                <i class="side-dot left-dot"></i>
+                <div><small>左侧总计</small><strong>${formatTime(leftSec)}</strong></div>
+              </div>
+              <span class="side-ratio">${leftPercent}% / ${rightPercent}%</span>
+              <div class="side-total right">
+                <div><small>右侧总计</small><strong>${formatTime(rightSec)}</strong></div>
+                <i class="side-dot right-dot"></i>
+              </div>
+            </div>
+            <div class="balance-bar">
+              <span class="left" style="width:${leftPercent}%"></span>
+              <span class="right" style="width:${rightPercent}%"></span>
+            </div>
+            <div class="edit-manual-quality">
+              <strong>主要状态 · ${MANUAL_STATUS_LABELS[record.manualStatus] || "未记录"}</strong>
+              <span>手动补记未单独记录精确有效时长</span>
+            </div>`;
+          return;
+        }
+        const effectiveInput = Number(elements.editDirectEffective.value);
         const effectiveSec = Math.min(
           totalSec,
           Number.isFinite(effectiveInput) && effectiveInput >= 0
@@ -7894,11 +8129,6 @@
           Math.max(0, Math.round(Number(record.cryingSec) || 0))
         );
         const restingSec = Math.max(0, totalSec - effectiveSec - cryingSec);
-        const leftSec = Math.max(0, Math.round(Number(record.leftSec) || 0));
-        const rightSec = Math.max(0, Math.round(Number(record.rightSec) || 0));
-        const sideTotal = leftSec + rightSec;
-        const leftPercent = sideTotal > 0 ? Math.round(leftSec / sideTotal * 100) : 0;
-        const rightPercent = sideTotal > 0 ? Math.round(rightSec / sideTotal * 100) : 0;
         const percent = (sec) => totalSec > 0 ? Math.round(sec / totalSec * 100) : 0;
 
         const sideRuns = Array.isArray(record.sideRuns)
@@ -8002,7 +8232,11 @@
           state.editSideDurationsDirty = false;
           elements.editDirectTotal.value = String(totalMin);
           elements.editDirectTotalValue.textContent = String(totalMin);
-          elements.editDirectEffective.value = String(Math.round(((Number(record.effectiveSec) || 0) / 60) * 10) / 10);
+          const effectiveKnown = record.effectiveKnown !== false && !record.manualStatus;
+          elements.editEffectiveRow.hidden = !effectiveKnown;
+          elements.editDirectEffective.value = effectiveKnown
+            ? String(Math.round(((Number(record.effectiveSec) || 0) / 60) * 10) / 10)
+            : "";
           renderDirectRecordBreakdown(record);
           state.editFeedCue = CUE_LABELS[record.cue] ? record.cue : null;
           renderEditFeedStateForm();
@@ -8042,7 +8276,10 @@
           }
           record.amountMl = Math.round(amount);
         } else if (record.type === "breast-direct") {
-          const effectiveMin = Number(elements.editDirectEffective.value);
+          const effectiveKnown = record.effectiveKnown !== false && !record.manualStatus;
+          const effectiveMin = effectiveKnown
+            ? Number(elements.editDirectEffective.value)
+            : NaN;
           const usesEditedSides = state.editSideDurationsDirty;
           const leftMin = usesEditedSides ? state.editDirectLeftMin : (Number(record.leftSec) || 0) / 60;
           const rightMin = usesEditedSides ? state.editDirectRightMin : (Number(record.rightSec) || 0) / 60;
@@ -8055,7 +8292,8 @@
             showToast("左右侧喂奶时长请选择 0–240 分钟");
             return;
           }
-          if (!Number.isFinite(effectiveMin) || effectiveMin < 0 || effectiveMin > totalMin) {
+          if (effectiveKnown &&
+              (!Number.isFinite(effectiveMin) || effectiveMin < 0 || effectiveMin > totalMin)) {
             showToast("有效吃奶时长不能超过本餐总时长");
             return;
           }
@@ -8106,12 +8344,21 @@
               record.lastSide = record.rightSec > 0 ? "right" : "left";
             }
           }
-          record.effectiveSec = Math.round(effectiveMin * 60);
-          record.ratio = record.totalSec > 0 ? record.effectiveSec / record.totalSec : 0;
-          record.cryingSec = Math.min(
-            Math.max(0, record.totalSec - record.effectiveSec),
-            Math.max(0, Number(record.cryingSec) || 0)
-          );
+          if (effectiveKnown) {
+            record.effectiveSec = Math.round(effectiveMin * 60);
+            record.ratio = record.totalSec > 0 ? record.effectiveSec / record.totalSec : 0;
+            record.cryingSec = Math.min(
+              Math.max(0, record.totalSec - record.effectiveSec),
+              Math.max(0, Number(record.cryingSec) || 0)
+            );
+            record.effectiveKnown = true;
+          } else {
+            record.effectiveKnown = false;
+            record.effectiveSec = undefined;
+            record.ratio = undefined;
+            record.longestEffectiveSec = undefined;
+            record.cryingSec = undefined;
+          }
           record.cue = state.editFeedCue || null;
         } else if (record.type === "diaper" || record.type === "pee" || record.type === "poop") {
           if (!state.editDiaperWet && !state.editDiaperDirty) {
@@ -9276,7 +9523,7 @@
             const isCenter = TIME_PICKER_SLOTS[slotIndex] === 0;
             node.hidden = !isCenter;
             if (!isCenter) return;
-            if (node.dataset.logical !== "0") {
+            if (node.dataset.logical !== "0" || node.textContent !== option.label) {
               node.dataset.logical = "0";
               node.textContent = option.label;
             }
@@ -9311,7 +9558,7 @@
           const logicalIndex = wrapTimePickerIndex(base + offset, length);
           const option = options[logicalIndex];
           const logicalKey = String(logicalIndex);
-          if (node.dataset.logical !== logicalKey) {
+          if (node.dataset.logical !== logicalKey || node.textContent !== option.label) {
             node.dataset.logical = logicalKey;
             node.textContent = option.label;
           }
@@ -9381,12 +9628,12 @@
           return;
         }
         column._userActive = true;
-        column._velocity = initialVelocity;
+        column._velocity = Math.max(-0.22, Math.min(0.22, initialVelocity * 1.65));
         let previousTime = performance.now();
         const step = (timestamp) => {
           const deltaMs = Math.max(1, Math.min(32, timestamp - previousTime));
           previousTime = timestamp;
-          column._velocity *= Math.exp(-0.0085 * deltaMs);
+          column._velocity *= Math.exp(-0.0052 * deltaMs);
           column._position += column._velocity * deltaMs;
           renderVirtualTimePickerColumn(column, { haptic: true, applyState: true });
           if (column._boundaryHit) {
@@ -9443,6 +9690,7 @@
               lastY: event.clientY,
               lastTime: performance.now(),
               velocity: 0,
+              samples: [],
               moved: false
             };
             column._userActive = true;
@@ -9457,7 +9705,13 @@
             column._position = drag.startPosition - deltaY / TIME_PICKER_ROW_HEIGHT;
             const nowTime = performance.now();
             const deltaTime = Math.max(1, nowTime - drag.lastTime);
-            drag.velocity = -(event.clientY - drag.lastY) / deltaTime / TIME_PICKER_ROW_HEIGHT;
+            drag.samples.push({ y: event.clientY, time: nowTime });
+            while (drag.samples.length > 2 && nowTime - drag.samples[0].time > 90) {
+              drag.samples.shift();
+            }
+            const oldest = drag.samples[0];
+            const sampleTime = Math.max(1, nowTime - oldest.time);
+            drag.velocity = -(event.clientY - oldest.y) / sampleTime / TIME_PICKER_ROW_HEIGHT;
             drag.lastY = event.clientY;
             drag.lastTime = nowTime;
             renderVirtualTimePickerColumn(column, { haptic: true, applyState: true });
@@ -9470,7 +9724,8 @@
             scroll.classList.remove("is-dragging");
             if (scroll.hasPointerCapture(event.pointerId)) scroll.releasePointerCapture(event.pointerId);
             if (finished.moved) {
-              launchVirtualTimePickerInertia(column, finished.velocity);
+              const idleTime = performance.now() - finished.lastTime;
+              launchVirtualTimePickerInertia(column, idleTime > 90 ? 0 : finished.velocity);
               return;
             }
             const option = finished.startOption;
@@ -9734,7 +9989,7 @@
               scroller.scrollTop + (
                 cancelled || performance.now() - activeDrag.lastTime > 90
                   ? 0
-                  : activeDrag.velocity * 170
+                  : activeDrag.velocity * 220
               )
             );
             snapWheelTo(Math.round(projectedTop / wheelHeight));
@@ -9871,7 +10126,12 @@
         const status = state.manualStatus;
         durations.left[status] = state.manualLeftMin * 60;
         durations.right[status] = state.manualRightMin * 60;
-        return { durations, segments: [] };
+        return {
+          durations,
+          segments: [],
+          effectiveKnown: false,
+          manualStatus: status
+        };
       }
 
       function setMode(mode) {
@@ -9949,6 +10209,8 @@
             lastSide: state.manualLastSide,
             durations: manual.durations,
             segments: [],
+            effectiveKnown: false,
+            manualStatus: manual.manualStatus,
             startedAt: start,
             endedAt: end,
             note: elements.manualNoteInput.value.trim()
@@ -9982,6 +10244,7 @@
       function renderSummary() {
         const { durations, segments, sourceMode } = state.summary;
         const sums = summarizeDurations(durations);
+        const effectiveKnown = sourceMode !== "manual" && state.summary.effectiveKnown !== false;
         const percent = sums.total > 0 ? Math.round((sums.effective / sums.total) * 100) : 0;
 
         elements.summaryTotal.textContent = formatTime(sums.total);
@@ -9989,14 +10252,27 @@
         elements.summaryEffectivePercent.textContent = `${percent}%`;
         elements.summaryLeft.textContent = formatTime(sums.bySide.left);
         elements.summaryRight.textContent = formatTime(sums.bySide.right);
-        elements.summaryTimelineHint.textContent = sourceMode === "manual" ? "按状态汇总展示" : "按当时切换自动分段";
+        elements.summaryTimelineHint.textContent = "按当时切换自动分段";
+        elements.summaryEffectiveLine.hidden = !effectiveKnown;
+        elements.summaryTimelineSection.hidden = !effectiveKnown;
+        elements.summaryStateStatsContainer.hidden = !effectiveKnown;
+        elements.summaryManualQuality.hidden = effectiveKnown;
+        if (!effectiveKnown) {
+          const manualStatus = state.summary.manualStatus || "unsure";
+          elements.summaryManualStatus.textContent =
+            `主要状态 · ${MANUAL_STATUS_LABELS[manualStatus] || "未记录"}`;
+        }
 
         elements.summaryStateStats.forEach((node) => {
           const status = node.dataset.summaryStatus;
           node.textContent = formatTime(sums.byStatus[status]);
         });
 
-        renderTimeline(elements.summaryTimelineBar, segments, durations, true);
+        if (effectiveKnown) {
+          renderTimeline(elements.summaryTimelineBar, segments, durations, true);
+        } else {
+          elements.summaryTimelineBar.replaceChildren();
+        }
 
         elements.postFeedButtons.forEach((button) => {
           button.classList.toggle("is-selected", state.postFeedCue === button.dataset.postFeedCue);
@@ -10168,6 +10444,8 @@
 
       function getCurrentFeedFeatures() {
         const sums = summarizeDurations(state.summary.durations);
+        const effectiveKnown = state.summary.sourceMode !== "manual" &&
+          state.summary.effectiveKnown !== false;
         let longestEffective = 0;
 
         if (state.summary.segments.length) {
@@ -10187,6 +10465,8 @@
         const sides = ["left", "right"].filter((side) => sums.bySide[side] > 0).length || 1;
         const profile = getBabyProfile();
         return {
+          effectiveKnown,
+          manualStatus: effectiveKnown ? null : state.summary.manualStatus || null,
           effectiveSec: sums.effective,
           totalSec: sums.total,
           ratio: sums.total > 0 ? sums.effective / sums.total : 0,
@@ -10199,12 +10479,34 @@
         };
       }
 
+      function formatFeedQualityDescription(features) {
+        if (features.effectiveKnown === false) {
+          return `本次手动补记 ${formatTime(features.totalSec)}，主要状态“${MANUAL_STATUS_LABELS[features.manualStatus] || "未记录"}”`;
+        }
+        return `本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、` +
+          `${features.sides === 2 ? "双侧" : "单侧"}`;
+      }
+
+      function formatHistoryQualityDetail(item) {
+        if (item.effectiveKnown === false || item.manualStatus) {
+          return `手动补记 · 主要状态“${MANUAL_STATUS_LABELS[item.manualStatus] || "未记录"}”`;
+        }
+        return `${formatTime(item.effectiveSec)} 有效 · ${item.sides === 2 ? "双侧" : "单侧"}`;
+      }
+
       function cueDistance(a, b) {
         if (a === b) return 0;
         if (a === "unsure" || b === "unsure") return 0.25;
         if ((a === "satisfied" && b === "crying") || (a === "crying" && b === "satisfied")) return 1;
         if ((a === "satisfied" && b === "still-hungry") || (a === "still-hungry" && b === "satisfied")) return 0.72;
         return 0.38;
+      }
+
+      function manualStatusDistance(a, b) {
+        if (!a || !b) return 0.35;
+        if (a === b) return 0;
+        if (a === "crying" || b === "crying") return 0.78;
+        return 0.52;
       }
 
       const TOPUP_TIME_SLOT_WINDOW_MINUTES = 75;
@@ -10228,22 +10530,39 @@
 
         return state.history
           .map((record) => {
-            const effectiveDiff = Math.abs(current.effectiveSec - record.effectiveSec) /
-              Math.max(300, current.effectiveSec);
-            const ratioDiff = Math.abs(current.ratio - record.ratio);
-            const longestDiff = Math.abs(current.longestEffectiveSec - record.longestEffectiveSec) /
-              Math.max(300, current.longestEffectiveSec);
-            const cryingDiff = Math.abs(current.cryingSec - record.cryingSec) /
-              Math.max(180, current.cryingSec + 60);
+            const currentKnown = current.effectiveKnown !== false;
+            const recordKnown = record.effectiveKnown !== false && !record.manualStatus;
+            const precisionWeight = currentKnown && recordKnown ? 1 : 0.15;
+            const currentEffective = Number(current.effectiveSec) || 0;
+            const recordEffective = Number(record.effectiveSec) || 0;
+            const currentRatio = Number(current.ratio) || 0;
+            const recordRatio = Number(record.ratio) || 0;
+            const currentLongest = Number(current.longestEffectiveSec) || 0;
+            const recordLongest = Number(record.longestEffectiveSec) || 0;
+            const currentCrying = Number(current.cryingSec) || 0;
+            const recordCrying = Number(record.cryingSec) || 0;
+            const effectiveDiff = Math.abs(currentEffective - recordEffective) /
+              Math.max(300, currentEffective);
+            const ratioDiff = Math.abs(currentRatio - recordRatio);
+            const longestDiff = Math.abs(currentLongest - recordLongest) /
+              Math.max(300, currentLongest);
+            const cryingDiff = Math.abs(currentCrying - recordCrying) /
+              Math.max(180, currentCrying + 60);
             const sidesDiff = Math.abs(current.sides - record.sides) * 0.38;
             const ageDiff = Math.min(1.5, Math.abs(current.ageDays - record.ageDays) / 90);
             const weightDiff = Math.min(1.5, Math.abs(current.weight - record.weight) / 2);
             const gapDiff = Math.min(2.5, Math.abs((current.sinceLastFeedMin || 0) - (record.gapMin || 0)) / 45);
+            const manualQualityDiff = currentKnown && recordKnown
+              ? 0
+              : manualStatusDistance(current.manualStatus, record.manualStatus) * 1.05;
             const distance =
-              effectiveDiff * 0.95 +
-              ratioDiff * 1.15 +
-              longestDiff * 0.75 +
-              cryingDiff * 0.45 +
+              (
+                effectiveDiff * 0.95 +
+                ratioDiff * 1.15 +
+                longestDiff * 0.75 +
+                cryingDiff * 0.45
+              ) * precisionWeight +
+              manualQualityDiff +
               sidesDiff +
               cueDistance(currentCue, record.cue) * 0.72 +
               ageDiff * 0.17 +
@@ -10393,6 +10712,7 @@
         const planText = plan.reference
           ? `宝宝${formatAgeFromDays(profile.ageDays)}、${profile.weight}kg、每天${profile.feeds}餐，每餐参考 ${formatMlRange(plan.low, plan.high)}`
           : `医生计划每餐 ${Math.round(plan.low)} ml`;
+        const featureText = formatFeedQualityDescription(features);
 
         const selection = getTopUpHistorySelection(cue, features, referenceTimestamp);
         const matches = selection.items;
@@ -10402,8 +10722,7 @@
             ? `只找到 1 条相近的真实补奶记录，当时实际喝入 ${reference.consumed} ml`
             : "还没有可参考的真实补奶记录";
           const basis =
-            `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、` +
-            `${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。${historyText}；不会用固定系数或演示数据生成数字建议。`;
+            `${planText}。${featureText}、${cueText}。${historyText}；不会用固定系数或演示数据生成数字建议。`;
           if (cue === "satisfied") {
             return {
               kind: "value",
@@ -10456,7 +10775,7 @@
             kind: "value",
             title: "通常可以先不补",
             explanation: `${poolText}里，实际补奶常见在 ${rangeText}。宝宝现在已经满足，不必为了追历史量继续喂；如果之后再次出现觅食信号，再参考这个真实历史范围。`,
-            basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、喂后满足。参考${poolText}，实际喝入 ${amounts} ml，全部位于 ${observedText} 的真实观察范围内。`,
+            basis: `${planText}。${featureText}、喂后满足。参考${poolText}，实际喝入 ${amounts} ml，全部位于 ${observedText} 的真实观察范围内。`,
             saveText: `通常可先不补（历史实际 ${rangeText}）`,
             matches,
             suggested: 0,
@@ -10471,7 +10790,7 @@
           kind: "value",
           title: `建议先冲 ${suggested} ml`,
           explanation: `优先参考${poolText}，历史实际喝入常见在 ${rangeText}；按 10 ml 倍数建议先冲 ${suggested} ml。${cueNote}`,
-          basis: `${planText}。本次有效吃奶 ${formatTime(features.effectiveSec)}、占 ${Math.round(features.ratio * 100)}%、${features.sides === 2 ? "双侧" : "单侧"}、${cueText}。参考${poolText}，实际喝入 ${amounts} ml，全部位于 ${observedText} 的真实观察范围内。${diaperAdjustment.note}`,
+          basis: `${planText}。${featureText}、${cueText}。参考${poolText}，实际喝入 ${amounts} ml，全部位于 ${observedText} 的真实观察范围内。${diaperAdjustment.note}`,
           saveText: `建议先冲 ${suggested} ml（历史实际 ${rangeText}）`,
           matches,
           suggested,
@@ -10536,10 +10855,13 @@
       }
 
       function getFormulaFeedFeatures(lastRecord, timestamp = Date.now()) {
+        const effectiveKnown = lastRecord.effectiveKnown !== false && !lastRecord.manualStatus;
         const effectiveSec = Number(lastRecord.effectiveSec) || 0;
         const totalSec = Number(lastRecord.totalSec) || effectiveSec;
         const profile = getBabyProfile();
         return {
+          effectiveKnown,
+          manualStatus: effectiveKnown ? null : lastRecord.manualStatus || null,
           effectiveSec,
           totalSec,
           ratio: Number.isFinite(lastRecord.ratio)
@@ -10575,8 +10897,11 @@
         const matches = selection.items;
         const gapText = formatGapMinutes(features.sinceLastFeedMin);
         const currentCueText = state.formulaCue ? `现在${CUE_LABELS[state.formulaCue]}` : "现在状态未记录";
+        const qualityText = features.effectiveKnown
+          ? `有效吃奶 ${formatTime(features.effectiveSec)}`
+          : `手动补记 ${formatTime(features.totalSec)}，主要状态“${MANUAL_STATUS_LABELS[features.manualStatus] || "未记录"}”`;
         const lastFeedSummary =
-          `上次亲喂 ${formatClock(lastRecord.at)}，距现在约 ${gapText}；有效吃奶 ${formatTime(features.effectiveSec)}` +
+          `上次亲喂 ${formatClock(lastRecord.at)}，距现在约 ${gapText}；${qualityText}` +
           `${lastRecord.cue && CUE_LABELS[lastRecord.cue] ? `，当时${CUE_LABELS[lastRecord.cue]}` : ""}。`;
 
         if (selection.mode === "single-reference" || selection.mode === "none") {
@@ -10693,7 +11018,7 @@
             ? `${formatClock(item.createdAt)} · `
             : "";
           detail.textContent =
-            `${clock}${formatTime(item.effectiveSec)} 有效 · ${item.sides === 2 ? "双侧" : "单侧"}${gap}`;
+            `${clock}${formatHistoryQualityDetail(item)}${gap}`;
           copy.append(strong, detail);
           const badge = document.createElement("em");
           badge.textContent = item.sameTimeSlot
@@ -10716,9 +11041,10 @@
           const features = getFormulaFeedFeatures(lastRecord, referenceTime);
           elements.formulaLastFeedTitle.textContent = `${formatClock(lastRecord.at)} 母乳亲喂`;
           elements.formulaGapLabel.textContent = `已过 ${formatGapMinutes(features.sinceLastFeedMin)}`;
-          elements.formulaLastFeedDetails.textContent =
-            `有效吃奶 ${formatTime(features.effectiveSec)} · 共 ${formatTime(features.totalSec)}` +
-            `${lastRecord.cue && CUE_LABELS[lastRecord.cue] ? ` · 当时${CUE_LABELS[lastRecord.cue]}` : " · 当时状态未记录"}`;
+          elements.formulaLastFeedDetails.textContent = features.effectiveKnown
+            ? `有效吃奶 ${formatTime(features.effectiveSec)} · 共 ${formatTime(features.totalSec)}` +
+              `${lastRecord.cue && CUE_LABELS[lastRecord.cue] ? ` · 当时${CUE_LABELS[lastRecord.cue]}` : " · 当时状态未记录"}`
+            : `手动补记 · 共 ${formatTime(features.totalSec)} · 主要状态“${MANUAL_STATUS_LABELS[features.manualStatus] || "未记录"}”`;
         } else {
           elements.formulaLastFeedTitle.textContent = "还没有亲喂记录";
           elements.formulaGapLabel.textContent = "—";
@@ -10803,8 +11129,11 @@
           const strong = document.createElement("strong");
           strong.textContent = `实际喝 ${item.consumed} ml`;
           const detail = document.createElement("span");
+          const clock = Number.isFinite(Number(item.createdAt))
+            ? `${formatClock(item.createdAt)} · `
+            : "";
           detail.textContent =
-            `${formatTime(item.effectiveSec)} 有效 · ${item.sides === 2 ? "双侧" : "单侧"} · ${CUE_LABELS[item.cue]}`;
+            `${clock}${formatHistoryQualityDetail(item)} · ${CUE_LABELS[item.cue] || "状态未记录"}`;
           copy.append(strong, detail);
 
           const badge = document.createElement("em");
@@ -10913,9 +11242,14 @@
       function renderCalculator() {
         if (!state.summary) return;
         const sums = summarizeDurations(state.summary.durations);
+        const effectiveKnown = state.summary.sourceMode !== "manual" && state.summary.effectiveKnown !== false;
         renderBabyProfileCard();
-        elements.calcContextEffective.textContent = formatTime(sums.effective);
-        elements.calcContextExtra.textContent = "用亲喂质量 + 基础情况 + 历史补奶估算";
+        elements.calcContextEffective.textContent = effectiveKnown
+          ? formatTime(sums.effective)
+          : "未单独记录";
+        elements.calcContextExtra.textContent = effectiveKnown
+          ? "用亲喂质量 + 基础情况 + 历史补奶估算"
+          : `手动补记 · 主要状态 · ${MANUAL_STATUS_LABELS[state.summary.manualStatus] || "未记录"}`;
 
         elements.planModeButtons.forEach((button) => {
           const selected = state.calcPlanMode === button.dataset.planMode;
@@ -10975,19 +11309,25 @@
         const totalSec = usesEditedSides
           ? leftSec + rightSec
           : Number(record.totalSec) || leftSec + rightSec;
-        const effectiveMin = Number(elements.editDirectEffective.value);
-        const effectiveSec = Number.isFinite(effectiveMin)
-          ? Math.min(totalSec, Math.max(0, Math.round(effectiveMin * 60)))
-          : Math.min(totalSec, Number(record.effectiveSec) || 0);
-        const cryingSec = Math.min(
-          Math.max(0, totalSec - effectiveSec),
-          Math.max(0, Math.round(Number(record.cryingSec) || 0))
-        );
+        const effectiveKnown = record.effectiveKnown !== false && !record.manualStatus;
+        const effectiveMin = effectiveKnown ? Number(elements.editDirectEffective.value) : NaN;
+        const effectiveSec = effectiveKnown
+          ? (Number.isFinite(effectiveMin)
+            ? Math.min(totalSec, Math.max(0, Math.round(effectiveMin * 60)))
+            : Math.min(totalSec, Number(record.effectiveSec) || 0))
+          : 0;
+        const cryingSec = effectiveKnown
+          ? Math.min(
+            Math.max(0, totalSec - effectiveSec),
+            Math.max(0, Math.round(Number(record.cryingSec) || 0))
+          )
+          : 0;
         return {
           ...record,
           leftSec,
           rightSec,
           totalSec,
+          effectiveKnown,
           effectiveSec,
           cryingSec,
           cue: state.editFeedCue || null,
@@ -11000,11 +11340,16 @@
         const durations = emptyDurations();
         const sideTotal = snapshot.leftSec + snapshot.rightSec;
         const leftRatio = sideTotal > 0 ? snapshot.leftSec / sideTotal : 1;
-        const restingSec = Math.max(0, snapshot.totalSec - snapshot.effectiveSec - snapshot.cryingSec);
+        const restingSec = snapshot.effectiveKnown
+          ? Math.max(0, snapshot.totalSec - snapshot.effectiveSec - snapshot.cryingSec)
+          : snapshot.manualStatus === "resting" ? snapshot.totalSec : 0;
+        const cryingSec = snapshot.effectiveKnown
+          ? snapshot.cryingSec
+          : snapshot.manualStatus === "crying" ? snapshot.totalSec : 0;
         const statusTotals = {
-          effective: snapshot.effectiveSec,
+          effective: snapshot.effectiveKnown ? snapshot.effectiveSec : 0,
           resting: restingSec,
-          crying: snapshot.cryingSec
+          crying: cryingSec
         };
         STATUS.forEach((status) => {
           const leftPart = Math.round((statusTotals[status] || 0) * leftRatio);
@@ -11013,6 +11358,8 @@
         });
         return {
           sourceMode: "saved-record",
+          effectiveKnown: snapshot.effectiveKnown,
+          manualStatus: snapshot.effectiveKnown ? null : snapshot.manualStatus || null,
           lastSide: snapshot.lastSide || (snapshot.rightSec > 0 ? "right" : "left"),
           durations,
           segments: [],
@@ -11313,15 +11660,140 @@
         selectHomeDate(elements.homeDateInput.value);
       });
       let homeDateSwipe = null;
+      let homeDateSwipePreview = null;
+      let homeDateSwipePreviewLabel = null;
+      let homeDateSwipeTimer = 0;
       let suppressHomeDateClickUntil = 0;
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const clearHomeDateSwipeVisuals = () => {
+        window.clearTimeout(homeDateSwipeTimer);
+        homeDateSwipeTimer = 0;
+        if (homeDateSwipePreview) homeDateSwipePreview.remove();
+        homeDateSwipePreview = null;
+        if (homeDateSwipePreviewLabel) homeDateSwipePreviewLabel.remove();
+        homeDateSwipePreviewLabel = null;
+        elements.homeDayStage.style.minHeight = "";
+        elements.homeDayPaneCurrent.classList.remove("is-swiping");
+        elements.homeDayPaneCurrent.style.transform = "";
+        elements.homeDayPaneCurrent.style.opacity = "";
+        elements.homeDateLabel.style.transform = "";
+        elements.homeDateLabel.style.opacity = "";
+      };
+      const prepareHomeDateSwipePreview = (targetDate) => {
+        if (
+          homeDateSwipePreview &&
+          homeDateSwipe &&
+          homeDateSwipe.targetDate === targetDate
+        ) {
+          return;
+        }
+        if (homeDateSwipePreview) homeDateSwipePreview.remove();
+        homeDateSwipePreview = populateHomeDayPreview(targetDate);
+        elements.homeDayStage.appendChild(homeDateSwipePreview);
+        elements.homeDayStage.style.minHeight =
+          `${Math.max(elements.homeDayPaneCurrent.offsetHeight, homeDateSwipePreview.offsetHeight)}px`;
+        const pickerButton = $(".date-picker-button");
+        if (homeDateSwipePreviewLabel) homeDateSwipePreviewLabel.remove();
+        homeDateSwipePreviewLabel = document.createElement("span");
+        homeDateSwipePreviewLabel.className = "date-swipe-preview";
+        homeDateSwipePreviewLabel.textContent = formatSelectedDate(targetDate);
+        pickerButton.appendChild(homeDateSwipePreviewLabel);
+      };
+      const renderHomeDateSwipeProgress = (deltaX) => {
+        if (!homeDateSwipe) return;
+        const width = Math.max(280, elements.homeDayStage.clientWidth || 354);
+        const allowed = Boolean(homeDateSwipe.targetDate);
+        const offset = allowed
+          ? Math.max(-width, Math.min(width, deltaX))
+          : deltaX * 0.2;
+        const progress = Math.min(1, Math.abs(offset) / width);
+        elements.homeDayPaneCurrent.style.transform = `translate3d(${offset}px, 0, 0)`;
+        elements.homeDayPaneCurrent.style.opacity = String(1 - progress * 0.06);
+        if (homeDateSwipePreview) {
+          const side = deltaX > 0 ? -1 : 1;
+          homeDateSwipePreview.style.transform =
+            `translate3d(${offset + side * width}px, 0, 0)`;
+          homeDateSwipePreview.style.opacity = String(Math.min(1, progress * 1.2));
+        }
+        elements.homeDateLabel.style.transform =
+          `translate3d(${Math.max(-24, Math.min(24, offset * 0.14))}px, 0, 0)`;
+        elements.homeDateLabel.style.opacity = String(1 - progress * 0.8);
+        if (homeDateSwipePreviewLabel) {
+          const side = deltaX > 0 ? 1 : -1;
+          homeDateSwipePreviewLabel.style.transform =
+            `translate3d(${side * (1 - progress) * 18}px, 0, 0)`;
+          homeDateSwipePreviewLabel.style.opacity = String(progress);
+        }
+      };
+      const resetHomeDateSwipeVisual = () => {
+        const width = Math.max(280, elements.homeDayStage.clientWidth || 354);
+        const directionSide = homeDateSwipe && homeDateSwipe.lastDeltaX < 0 ? 1 : -1;
+        if (prefersReducedMotion()) {
+          clearHomeDateSwipeVisuals();
+          return;
+        }
+        elements.homeDayPaneCurrent.classList.add("is-swiping");
+        if (homeDateSwipePreview) homeDateSwipePreview.classList.add("is-swiping");
+        requestAnimationFrame(() => {
+          elements.homeDayPaneCurrent.style.transform = "translate3d(0, 0, 0)";
+          elements.homeDayPaneCurrent.style.opacity = "1";
+          if (homeDateSwipePreview) {
+            homeDateSwipePreview.style.transform =
+              `translate3d(${directionSide * width}px, 0, 0)`;
+            homeDateSwipePreview.style.opacity = "0";
+          }
+          elements.homeDateLabel.style.transform = "translate3d(0, 0, 0)";
+          elements.homeDateLabel.style.opacity = "1";
+          if (homeDateSwipePreviewLabel) {
+            homeDateSwipePreviewLabel.style.transform =
+              `translate3d(${directionSide * 18}px, 0, 0)`;
+            homeDateSwipePreviewLabel.style.opacity = "0";
+          }
+        });
+        homeDateSwipeTimer = window.setTimeout(clearHomeDateSwipeVisuals, 200);
+      };
+      const finishHomeDateSwipeWithMotion = (targetDate, deltaX) => {
+        const width = Math.max(280, elements.homeDayStage.clientWidth || 354);
+        const side = deltaX > 0 ? 1 : -1;
+        if (prefersReducedMotion() || !homeDateSwipePreview) {
+          clearHomeDateSwipeVisuals();
+          selectHomeDate(targetDate);
+          return;
+        }
+        elements.homeDayPaneCurrent.classList.add("is-swiping");
+        homeDateSwipePreview.classList.add("is-swiping");
+        requestAnimationFrame(() => {
+          elements.homeDayPaneCurrent.style.transform =
+            `translate3d(${side * width}px, 0, 0)`;
+          elements.homeDayPaneCurrent.style.opacity = "0.94";
+          homeDateSwipePreview.style.transform = "translate3d(0, 0, 0)";
+          homeDateSwipePreview.style.opacity = "1";
+          elements.homeDateLabel.style.transform =
+            `translate3d(${-side * 24}px, 0, 0)`;
+          elements.homeDateLabel.style.opacity = "0";
+          if (homeDateSwipePreviewLabel) {
+            homeDateSwipePreviewLabel.style.transform = "translate3d(0, 0, 0)";
+            homeDateSwipePreviewLabel.style.opacity = "1";
+          }
+        });
+        homeDateSwipeTimer = window.setTimeout(() => {
+          clearHomeDateSwipeVisuals();
+          selectHomeDate(targetDate);
+        }, 195);
+      };
       elements.homeScroll.addEventListener("pointerdown", (event) => {
         if (event.pointerType === "mouse" && event.button !== 0) return;
         if (event.target.closest("button, input, label, a, .date-switcher")) return;
+        if (homeDateSwipeTimer) return;
         homeDateSwipe = {
           pointerId: event.pointerId,
           startX: event.clientX,
           startY: event.clientY,
-          horizontal: false
+          horizontal: false,
+          targetDate: null,
+          lastDeltaX: 0,
+          samples: []
         };
       });
       elements.homeScroll.addEventListener("pointermove", (event) => {
@@ -11329,11 +11801,37 @@
         const deltaX = event.clientX - homeDateSwipe.startX;
         const deltaY = event.clientY - homeDateSwipe.startY;
         if (Math.abs(deltaY) > 10 && Math.abs(deltaY) > Math.abs(deltaX) * 1.1) {
+          resetHomeDateSwipeVisual();
           homeDateSwipe = null;
           return;
         }
         if (Math.abs(deltaX) >= 10 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
           homeDateSwipe.horizontal = true;
+          homeDateSwipe.lastDeltaX = deltaX;
+          const nowTime = performance.now();
+          homeDateSwipe.samples.push({ x: event.clientX, time: nowTime });
+          while (
+            homeDateSwipe.samples.length > 2 &&
+            nowTime - homeDateSwipe.samples[0].time > 90
+          ) {
+            homeDateSwipe.samples.shift();
+          }
+          const targetDate = shiftDateKey(state.selectedDate, deltaX > 0 ? -1 : 1);
+          const today = localDateKey(Date.now());
+          const allowedDate = targetDate <= today ? targetDate : null;
+          if (homeDateSwipe.targetDate !== allowedDate) {
+            homeDateSwipe.targetDate = allowedDate;
+            if (allowedDate) prepareHomeDateSwipePreview(allowedDate);
+            else if (homeDateSwipePreview) {
+              homeDateSwipePreview.remove();
+              homeDateSwipePreview = null;
+              if (homeDateSwipePreviewLabel) {
+                homeDateSwipePreviewLabel.remove();
+                homeDateSwipePreviewLabel = null;
+              }
+            }
+          }
+          renderHomeDateSwipeProgress(deltaX);
           event.preventDefault();
         }
       });
@@ -11341,15 +11839,44 @@
         if (!homeDateSwipe || event.pointerId !== homeDateSwipe.pointerId) return;
         const swipe = homeDateSwipe;
         homeDateSwipe = null;
-        if (!swipe.horizontal) return;
+        if (!swipe.horizontal) {
+          clearHomeDateSwipeVisuals();
+          return;
+        }
         const deltaX = event.clientX - swipe.startX;
         const deltaY = event.clientY - swipe.startY;
-        if (Math.abs(deltaX) < 56 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return;
-        suppressHomeDateClickUntil = performance.now() + 360;
-        shiftHomeDate(deltaX < 0 ? 1 : -1);
+        const nowTime = performance.now();
+        const firstSample = swipe.samples[0];
+        const lastSample = swipe.samples[swipe.samples.length - 1];
+        const velocity = firstSample && lastSample && nowTime - lastSample.time <= 90
+          ? (lastSample.x - firstSample.x) / Math.max(1, lastSample.time - firstSample.time)
+          : 0;
+        const commit = swipe.targetDate && (
+          Math.abs(deltaX) >= 56 ||
+          (Math.abs(velocity) >= 0.45 && Math.sign(velocity) === Math.sign(deltaX))
+        );
+        suppressHomeDateClickUntil = performance.now() + 420;
+        if (commit && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+          finishHomeDateSwipeWithMotion(swipe.targetDate, deltaX);
+        } else {
+          elements.homeDayPaneCurrent.classList.toggle(
+            "is-swiping",
+            Boolean(homeDateSwipePreview)
+          );
+          homeDateSwipe = swipe;
+          resetHomeDateSwipeVisual();
+          homeDateSwipe = null;
+        }
       };
       elements.homeScroll.addEventListener("pointerup", finishHomeDateSwipe);
       elements.homeScroll.addEventListener("pointercancel", () => {
+        if (homeDateSwipe) {
+          elements.homeDayPaneCurrent.classList.toggle(
+            "is-swiping",
+            Boolean(homeDateSwipePreview)
+          );
+          resetHomeDateSwipeVisual();
+        }
         homeDateSwipe = null;
       });
       elements.homeScroll.addEventListener("click", (event) => {
