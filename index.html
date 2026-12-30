@@ -2751,44 +2751,44 @@
     }
 
     .record-icon {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
       font-size: 13px;
       font-weight: 700;
     }
 
+    .record-icon svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
     .record-icon.breast-direct {
-      color: #d94373;
-      background: #ffe7f0;
+      background: #ffe5ee;
     }
 
     .record-icon.breast-bottle {
-      color: #a87928;
-      background: #fff1d1;
+      background: #ffe8f2;
     }
 
     .record-icon.formula {
-      color: #7167b2;
-      background: #ece8ff;
+      background: #ffedd3;
     }
 
     .record-icon.pee {
-      color: #4f8eb7;
-      background: #e6f4fb;
+      background: #e8f8ff;
     }
 
     .record-icon.poop {
-      color: #9a6a3c;
-      background: #ffefdc;
+      background: #e8f8ff;
     }
 
     .record-icon.diaper {
-      color: #a97831;
-      background: #fff2d7;
+      background: #e8f8ff;
     }
 
     .record-copy {
@@ -3473,13 +3473,9 @@
     }
 
     .record-icon svg {
-      width: 21px;
-      height: 21px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 28px;
+      height: 28px;
+      display: block;
     }
 
     .record-label {
@@ -7412,13 +7408,20 @@
         pee: { label: "尿尿", icon: "尿" },
         poop: { label: "便便", icon: "便" }
       };
+      const dockRecordIcon = (selector) => {
+        const source = $(`${selector} svg`);
+        const markup = source
+          ? source.innerHTML.replace(/<defs>[\s\S]*?<\/defs>/g, "")
+          : "";
+        return `<svg viewBox="0 0 64 64" aria-hidden="true">${markup}</svg>`;
+      };
       const RECORD_ICON_SVGS = {
-        "breast-direct": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.1-7.2-10.1A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.2 2.4C19.2 15.9 12 20 12 20Z"></path><path d="M8.7 12.2c.8.9 2 1.4 3.3 1.4s2.5-.5 3.3-1.4"></path></svg>',
-        "breast-bottle": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9z"></path><path d="M8 6h8l1 4v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9z"></path><path d="M8 12h8M11 15h2"></path></svg>',
-        formula: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12l-1 10H7L6 9Z"></path><path d="M8 9c0-3 1.7-5 4-5s4 2 4 5"></path><path d="M9 13h6M12 13v3"></path></svg>',
-        diaper: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 7c-2 0-3.4-1.2-4.2-3h-3.6C9.4 13.8 8 15 6 15L5 8Z"></path><path d="M7 8c0-2 1.5-3.5 3.5-3.5h3C15.5 4.5 17 6 17 8"></path></svg>',
-        pee: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.5 4.6 5.6 7.6 5.6 10.5a5.6 5.6 0 1 1-11.2 0c0-2.9 2.1-5.9 5.6-10.5Z"></path></svg>',
-        poop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5h9a3 3 0 0 0 .3-6 3.4 3.4 0 0 0-2.1-5.2A3.7 3.7 0 0 0 8 8.4a3.2 3.2 0 0 0-.5 6.3 2.7 2.7 0 0 0 0 3.8Z"></path><path d="M9 13.5c1 .7 2 1 3 1s2-.3 3-1"></path></svg>'
+        "breast-direct": dockRecordIcon(".home-dock .dock-icon.direct"),
+        "breast-bottle": dockRecordIcon(".home-dock .dock-icon.bottle"),
+        formula: dockRecordIcon(".home-dock .dock-icon.formula"),
+        diaper: dockRecordIcon(".home-dock .dock-icon.diaper"),
+        pee: dockRecordIcon(".home-dock .dock-icon.diaper"),
+        poop: dockRecordIcon(".home-dock .dock-icon.diaper")
       };
 
       function localDateKey(timestamp) {
