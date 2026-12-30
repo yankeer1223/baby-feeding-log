@@ -3755,11 +3755,7 @@
     .dock-icon svg {
       width: 27px;
       height: 27px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      display: block;
     }
 
     .dock-icon.direct {
@@ -3768,8 +3764,7 @@
     }
 
     .dock-icon.formula {
-      color: #8a6530;
-      background: #ffefd6;
+      background: #ffedd3;
     }
 
     .dock-icon.bottle {
@@ -3778,8 +3773,7 @@
     }
 
     .dock-icon.diaper {
-      color: #a97831;
-      background: #fff2d7;
+      background: #e8f8ff;
     }
 
     .dock-icon.analysis {
@@ -5683,38 +5677,116 @@
       <nav class="home-dock" aria-label="快速记录与功能入口">
         <button type="button" data-home-action="direct">
           <span class="dock-icon direct" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 20s-7.2-4.1-7.2-10.1A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.2 2.4C19.2 15.9 12 20 12 20Z"></path>
-              <path d="M8.7 12.2c.8.9 2 1.4 3.3 1.4s2.5-.5 3.3-1.4"></path>
+            <svg viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="dockHeartFill" x1="14" y1="12" x2="50" y2="55" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF9CBD"></stop>
+                  <stop offset=".55" stop-color="#F06A98"></stop>
+                  <stop offset="1" stop-color="#DB477B"></stop>
+                </linearGradient>
+                <linearGradient id="dockHeartSkin" x1="23" y1="25" x2="42" y2="43" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFFDFE"></stop>
+                  <stop offset="1" stop-color="#FFE7F0"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M32 54.5C27.6 51.8 11 42.2 11 25.7C11 17.8 17.2 12 24.7 12C28.2 12 31 13.4 32 16.1C33 13.4 35.8 12 39.3 12C46.8 12 53 17.8 53 25.7C53 42.2 36.4 51.8 32 54.5Z" fill="url(#dockHeartFill)"></path>
+              <path d="M18.6 23.7C19.8 18.9 23.6 15.9 28.1 15.5" fill="none" stroke="#FFF" stroke-width="3.2" stroke-linecap="round" opacity=".62"></path>
+              <circle cx="30.1" cy="28.6" r="5.2" fill="url(#dockHeartSkin)"></circle>
+              <circle cx="36.7" cy="34.1" r="4.1" fill="url(#dockHeartSkin)"></circle>
+              <path d="M23.8 34.8C27.3 39.2 33.8 42.1 41.6 40.6" fill="none" stroke="#FFF" stroke-width="4.6" stroke-linecap="round"></path>
+              <path d="M27.6 24.7C28.4 23.9 29.7 23.8 30.7 24.6" fill="none" stroke="#E9709B" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M35.1 30.6C35.8 30 36.8 30 37.5 30.6" fill="none" stroke="#E9709B" stroke-width="1.3" stroke-linecap="round"></path>
+              <circle cx="48.8" cy="15.4" r="2.2" fill="#FFD6E5"></circle>
             </svg>
           </span>
           <span>母乳亲喂</span>
         </button>
         <button type="button" data-home-action="formula">
           <span class="dock-icon formula" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M6 9h12l-1 10H7L6 9Z"></path>
-              <path d="M8 9c0-3 1.7-5 4-5s4 2 4 5"></path>
-              <path d="M9 13h6M12 13v3"></path>
+            <svg viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="dockFormulaCan" x1="16" y1="22" x2="44" y2="57" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFD06E"></stop>
+                  <stop offset=".55" stop-color="#F7A83F"></stop>
+                  <stop offset="1" stop-color="#E77D2D"></stop>
+                </linearGradient>
+                <linearGradient id="dockFormulaLid" x1="14" y1="14" x2="45" y2="29" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFF6D9"></stop>
+                  <stop offset="1" stop-color="#FFD98A"></stop>
+                </linearGradient>
+                <linearGradient id="dockFormulaScoop" x1="35" y1="10" x2="58" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFF"></stop>
+                  <stop offset="1" stop-color="#FFF0C8"></stop>
+                </linearGradient>
+              </defs>
+              <rect x="14.5" y="21.5" width="30" height="35" rx="11" fill="url(#dockFormulaCan)"></rect>
+              <rect x="13" y="15.5" width="33" height="12" rx="6" fill="url(#dockFormulaLid)"></rect>
+              <ellipse cx="29.5" cy="16.2" rx="10.5" ry="2.4" fill="#FFF9E9" opacity=".92"></ellipse>
+              <path d="M20.5 35.7C24.4 32.3 28.2 32.4 31.7 35.6C34.4 38.1 38.1 38.3 42.1 35.2" fill="none" stroke="#FFF7E3" stroke-width="3.4" stroke-linecap="round"></path>
+              <path d="M29.6 40.1C27.7 42.3 26.7 44 26.7 45.6C26.7 47.4 28 48.7 29.6 48.7C31.2 48.7 32.5 47.4 32.5 45.6C32.5 44 31.5 42.3 29.6 40.1Z" fill="#FFF8E8"></path>
+              <path d="M47.5 25.3L57.2 15.9" fill="none" stroke="#D97428" stroke-width="4.2" stroke-linecap="round"></path>
+              <path d="M37.4 24.7C38.5 18.8 43.8 15.7 49.5 17.6C49.8 23.4 46.1 27.8 40.2 28.1L37.4 24.7Z" fill="url(#dockFormulaScoop)"></path>
+              <path d="M40.2 20.4C41.9 18.3 44.5 17.3 46.8 17.5" fill="none" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"></path>
+              <path d="M52.3 31.5C53.8 30.2 55.5 29.8 57.2 30.3" fill="none" stroke="#FFD28B" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="10.7" cy="18" r="2.1" fill="#FFE4A8"></circle>
+              <circle cx="53.2" cy="42" r="1.8" fill="#FFD995"></circle>
             </svg>
           </span>
           <span>奶粉</span>
         </button>
         <button type="button" data-home-action="breast-bottle">
           <span class="dock-icon bottle" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M9 3h6v3H9z"></path>
-              <path d="M8 6h8l1 4v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9z"></path>
-              <path d="M8 12h8M11 15h2"></path>
+            <svg viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="dockBottleBody" x1="20" y1="24" x2="45" y2="55" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFD0E2"></stop>
+                  <stop offset="1" stop-color="#ED82AC"></stop>
+                </linearGradient>
+                <linearGradient id="dockBottleMilk" x1="24" y1="29" x2="42" y2="53" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFFAFC"></stop>
+                  <stop offset="1" stop-color="#FFD5E5"></stop>
+                </linearGradient>
+                <linearGradient id="dockBottleCap" x1="23" y1="14" x2="42" y2="25" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF9CBD"></stop>
+                  <stop offset="1" stop-color="#DE4D7F"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M28.3 11.4C29.2 8.6 31.1 7 33 7C34.9 7 36.5 8.5 37.1 10.8C40.1 12.3 41.7 15.3 41.7 19.2H24.3C24.3 15.6 25.7 12.9 28.3 11.4Z" fill="#FFE8F0"></path>
+              <rect x="21.5" y="16.5" width="22.5" height="10" rx="5" fill="url(#dockBottleCap)"></rect>
+              <rect x="18.5" y="24" width="29" height="32.5" rx="10.5" fill="url(#dockBottleBody)"></rect>
+              <path d="M22.2 31.3C24.6 28.6 27.2 27.8 30 27.8H40.8V50.5C40.8 53.2 38.7 55.4 36 55.4H30.2C25.7 55.4 22.2 52 22.2 47.5V31.3Z" fill="url(#dockBottleMilk)" opacity=".88"></path>
+              <rect x="20.5" y="31" width="5.1" height="12.5" rx="2.55" fill="#FFF" opacity=".58"></rect>
+              <path d="M32.2 43.5C30.4 42.1 25.8 39.1 25.8 34.8C25.8 32.6 27.4 31 29.5 31C30.7 31 31.6 31.5 32.2 32.4C32.8 31.5 33.7 31 34.9 31C37 31 38.6 32.6 38.6 34.8C38.6 39.1 34 42.1 32.2 43.5Z" fill="#E95484"></path>
+              <circle cx="49.3" cy="18.1" r="2.3" fill="#FFD2E3"></circle>
+              <circle cx="13.8" cy="33.6" r="1.9" fill="#F7B9D0"></circle>
+              <path d="M47.1 31.2C48.2 30.4 49.5 30.2 50.7 30.7" fill="none" stroke="#F2A9C4" stroke-width="2" stroke-linecap="round"></path>
             </svg>
           </span>
           <span>瓶喂母乳</span>
         </button>
         <button type="button" data-home-action="diaper">
           <span class="dock-icon diaper" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M5 8h14l-1 7c-2 0-3.4-1.2-4.2-3h-3.6C9.4 13.8 8 15 6 15L5 8Z"></path>
-              <path d="M7 8c0-2 1.5-3.5 3.5-3.5h3C15.5 4.5 17 6 17 8"></path>
+            <svg viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="dockDiaperBlue" x1="10" y1="20" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#9BE5FA"></stop>
+                  <stop offset=".55" stop-color="#69C9EF"></stop>
+                  <stop offset="1" stop-color="#3EA7DF"></stop>
+                </linearGradient>
+                <linearGradient id="dockDiaperWaist" x1="14" y1="13" x2="49" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFF"></stop>
+                  <stop offset="1" stop-color="#EAFBFF"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M11.5 21.3C17.3 13.8 24.2 10.5 32 10.5C39.8 10.5 46.7 13.8 52.5 21.3L48.2 38.4C47.1 44.5 42.1 49.1 35.8 50.4C34.7 48.7 33.9 46.7 33.5 44.5H30.5C30.1 46.7 29.3 48.7 28.2 50.4C21.9 49.1 16.9 44.5 15.8 38.4L11.5 21.3Z" fill="url(#dockDiaperBlue)"></path>
+              <path d="M12.8 21.5C18.4 27.5 24.6 30.1 32 30.1C39.4 30.1 45.6 27.5 51.2 21.5L49.1 15.4C44.2 12.6 38.3 11.1 32 11.1C25.7 11.1 19.8 12.6 14.9 15.4L12.8 21.5Z" fill="url(#dockDiaperWaist)"></path>
+              <path d="M16.8 32.8C20.2 36.1 24.2 37.7 28.2 37.7" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity=".72"></path>
+              <path d="M35.8 37.2C38.6 36.8 41.2 35.7 43.5 33.9" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" opacity=".64"></path>
+              <path d="M32 35.2C29.7 38.1 28.4 40.3 28.4 42.4C28.4 44.6 30 46.2 32 46.2C34 46.2 35.6 44.6 35.6 42.4C35.6 40.3 34.3 38.1 32 35.2Z" fill="#FFF" opacity=".92"></path>
+              <path d="M32 38.8C31.1 40.1 30.6 41.1 30.6 42.1C30.6 42.9 31.2 43.5 32 43.5C32.8 43.5 33.4 42.9 33.4 42.1C33.4 41.1 32.9 40.1 32 38.8Z" fill="#5AC0EA"></path>
+              <circle cx="54.1" cy="14" r="2.2" fill="#B9EDFA"></circle>
+              <circle cx="9.7" cy="32.2" r="1.8" fill="#B8ECF9"></circle>
+              <circle cx="55.6" cy="42.2" r="1.5" fill="#B8ECF9"></circle>
             </svg>
           </span>
           <span>换尿布</span>
