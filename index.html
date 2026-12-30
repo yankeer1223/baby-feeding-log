@@ -9569,7 +9569,9 @@
           node.classList.toggle("is-selected", isSelected);
           node.setAttribute("aria-selected", String(isSelected));
           node.style.transform = `translate3d(0, ${y}px, 0)`;
-          node.style.opacity = String(isSelected ? 1 : Math.max(0.16, 0.62 - distance * 0.13));
+          node.style.opacity = String(
+            isSelected ? 1 : Math.max(0.16, 0.62 - Math.abs(offset) * 0.13)
+          );
           node.style.zIndex = String(20 - Math.abs(offset));
         });
       }
