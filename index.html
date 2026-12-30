@@ -4043,35 +4043,62 @@
       line-height: 1.35;
     }
 
+    .interval-card .metric-comparison,
+    .today-stat-card .metric-comparison,
+    .analysis-long-gap .metric-comparison {
+      color: #aa4771;
+      font-size: 10px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .interval-card .metric-comparison,
+    .today-stat-card .metric-comparison {
+      margin-top: 7px;
+    }
+
     .analysis-long-gap {
       margin-top: 10px;
       padding: 14px 15px;
       border-radius: 18px;
       border: 1px solid rgba(255, 255, 255, 0.95);
       background: rgba(255, 255, 255, 0.82);
-      display: flex;
-      align-items: baseline;
-      gap: 9px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "label comparison"
+        "value range";
+      align-items: end;
+      gap: 5px 12px;
       box-shadow: 0 6px 20px rgba(107, 65, 84, 0.045);
     }
 
-    .analysis-long-gap span {
+    .analysis-long-gap > span {
+      grid-area: label;
       color: var(--muted);
       font-size: 10.5px;
       font-weight: 600;
     }
 
-    .analysis-long-gap strong {
+    .analysis-long-gap > strong {
+      grid-area: value;
       color: var(--ink);
-      font-size: 18px;
+      font-size: 27px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    .analysis-long-gap small {
-      margin-left: auto;
+    .analysis-long-gap > #analysisLongGapRange {
+      grid-area: range;
       color: var(--ink-soft);
       font-size: 9.5px;
+      text-align: right;
+    }
+
+    .analysis-long-gap > .metric-comparison {
+      grid-area: comparison;
+      margin: 0;
       text-align: right;
     }
 
@@ -4246,6 +4273,155 @@
       display: flex;
       align-items: flex-end;
       gap: 3px;
+    }
+
+    .analysis-trend-chart {
+      margin-top: 13px;
+    }
+
+    .trend-chart {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 6px;
+    }
+
+    .trend-axis {
+      height: 198px;
+      padding: 8px 0 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #8b7b84;
+      font-size: 9px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trend-plot {
+      position: relative;
+      height: 198px;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #fbf7fa;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .trend-gridlines {
+      position: absolute;
+      inset: 8px 0 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .trend-gridlines i {
+      height: 1px;
+      background: rgba(112, 82, 97, 0.09);
+    }
+
+    .trend-bars {
+      position: absolute;
+      inset: 0;
+      padding: 34px 5px 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 0;
+    }
+
+    .trend-column {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      position: relative;
+    }
+
+    .trend-stack {
+      width: 72%;
+      min-width: 3px;
+      max-width: 10px;
+      border-radius: 4px 4px 2px 2px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    .trend-stack.direct {
+      background: linear-gradient(180deg, #ef6b91, #db4b7d);
+    }
+
+    .trend-stack span {
+      display: block;
+      width: 100%;
+    }
+
+    .trend-stack .formula-part {
+      background: #8473c9;
+    }
+
+    .trend-stack .bottle-part {
+      background: #e7a13e;
+    }
+
+    .trend-column small {
+      height: 28px;
+      line-height: 28px;
+      color: #786972;
+      font-size: 8px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trend-crosshair {
+      position: absolute;
+      z-index: 2;
+      top: 8px;
+      bottom: 28px;
+      width: 1px;
+      background: rgba(185, 52, 108, 0.55);
+      pointer-events: none;
+    }
+
+    .trend-marker {
+      position: absolute;
+      z-index: 3;
+      width: 11px;
+      height: 11px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: #d84c7d;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 5px rgba(122, 48, 80, 0.25);
+      pointer-events: none;
+    }
+
+    .trend-tooltip {
+      position: absolute;
+      z-index: 4;
+      top: 8px;
+      padding: 7px 9px;
+      border-radius: 11px;
+      color: #5f505a;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 4px 14px rgba(100, 60, 82, 0.16);
+      font-size: 9px;
+      line-height: 1.35;
+      white-space: nowrap;
+      transform: translateX(-50%);
+      max-width: calc(100% - 12px);
+      pointer-events: none;
+    }
+
+    .trend-tooltip strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #b93473;
+      font-size: 10px;
     }
 
     .analysis-bar-column {
@@ -6426,26 +6602,24 @@
           <button type="button" data-analysis-range="30" aria-pressed="false">最近30天</button>
         </div>
 
-        <section class="analysis-note">
-          <strong>看规律，不做“达标”评判</strong>
-          <p>喂养会随月龄、生长和当天状态变化。回应式喂养强调观察饥饿与饱足信号；新生儿和小月龄宝宝昼夜频繁吃奶很常见，不建议为了拉长间隔而刻意少喂。</p>
-        </section>
-
         <div class="interval-grid">
           <div class="interval-card day">
             <span>白天平均间隔</span>
             <strong id="analysisDayInterval">—</strong>
-            <small id="analysisDayCount">记录不足</small>
+            <small id="analysisDayCount">白天 06:00–22:00</small>
+            <small class="metric-comparison" id="analysisDayCompare">较前一周期 —</small>
           </div>
           <div class="interval-card night">
             <span>夜间平均间隔</span>
             <strong id="analysisNightInterval">—</strong>
-            <small id="analysisNightCount">记录不足</small>
+            <small id="analysisNightCount">夜间 22:00–06:00</small>
+            <small class="metric-comparison" id="analysisNightCompare">较前一周期 —</small>
           </div>
         </div>
 
         <section class="analysis-long-gap" id="analysisLongGapCard">
           <span>最长连续间隔</span>
+          <small class="metric-comparison" id="analysisLongGapCompare">较前一周期 —</small>
           <strong id="analysisLongGap">—</strong>
           <small id="analysisLongGapRange">需要至少两次喂养记录</small>
         </section>
@@ -6455,21 +6629,25 @@
             <span>日均喂养</span>
             <strong id="analysisFeedAvg">—</strong>
             <small id="analysisActiveDays">按有记录天数</small>
+            <small class="metric-comparison" id="analysisFeedCompare">较前一周期 —</small>
           </div>
           <div class="today-stat-card">
             <span>日均可计量奶量</span>
             <strong id="analysisMilkAvg">—</strong>
             <small>瓶喂母乳 + 配方奶</small>
+            <small class="metric-comparison" id="analysisMilkCompare">较前一周期 —</small>
           </div>
           <div class="today-stat-card">
             <span>日均亲喂有效时长</span>
             <strong id="analysisDirectAvg">—</strong>
             <small>不换算成毫升</small>
+            <small class="metric-comparison" id="analysisDirectCompare">较前一周期 —</small>
           </div>
           <div class="today-stat-card">
             <span>日均换尿布</span>
             <strong id="analysisDiaperAvg">—</strong>
             <small id="analysisDiaperDetail">尿尿/便便</small>
+            <small class="metric-comparison" id="analysisDiaperCompare">较前一周期 —</small>
           </div>
         </div>
 
@@ -6500,44 +6678,24 @@
           <div class="analysis-card-head">
             <div>
               <h3>可计量奶量趋势</h3>
-              <p>仅统计瓶喂母乳和配方奶；亲喂量不可测，不混入这张图</p>
+              <p>仅统计瓶喂母乳和配方奶；在图表上左右拖动，查看每天的具体量级</p>
             </div>
           </div>
           <div class="analysis-legend">
             <span><i class="bottle"></i>瓶喂母乳</span>
             <span><i class="formula"></i>配方奶</span>
           </div>
-          <div class="analysis-bar-chart" id="analysisMilkChart"></div>
+          <div class="analysis-trend-chart" id="analysisMilkChart"></div>
         </section>
 
         <section class="analysis-card">
           <div class="analysis-card-head">
             <div>
               <h3>亲喂有效时长趋势</h3>
-              <p>只反映有效吃奶时间，不把分钟数换算成奶量</p>
+              <p>只反映有效吃奶时间；在图表上左右拖动，查看每天的具体时长</p>
             </div>
           </div>
-          <div class="analysis-bar-chart direct-bars" id="analysisDirectChart"></div>
-        </section>
-
-        <section class="analysis-card">
-          <div class="analysis-card-head">
-            <div>
-              <h3>喂养结构</h3>
-              <p>所选时间范围内的喂养次数和补奶情况</p>
-            </div>
-          </div>
-          <div class="analysis-structure" id="analysisStructure"></div>
-        </section>
-
-        <section class="analysis-card">
-          <div class="analysis-card-head">
-            <div>
-              <h3>换尿布与便便标签</h3>
-              <p>只汇总已记录的信息，不判断颜色或性状是否正常</p>
-            </div>
-          </div>
-          <div class="analysis-diaper" id="analysisDiaper"></div>
+          <div class="analysis-trend-chart" id="analysisDirectChart"></div>
         </section>
 
         <section class="analysis-sources">
@@ -7081,21 +7239,26 @@
         rhythmLegendItems: $$("[data-legend-type]"),
         analysisDayInterval: $("#analysisDayInterval"),
         analysisDayCount: $("#analysisDayCount"),
+        analysisDayCompare: $("#analysisDayCompare"),
         analysisNightInterval: $("#analysisNightInterval"),
         analysisNightCount: $("#analysisNightCount"),
+        analysisNightCompare: $("#analysisNightCompare"),
         analysisLongGap: $("#analysisLongGap"),
+        analysisLongGapCompare: $("#analysisLongGapCompare"),
         analysisLongGapRange: $("#analysisLongGapRange"),
         analysisFeedAvg: $("#analysisFeedAvg"),
+        analysisFeedCompare: $("#analysisFeedCompare"),
         analysisActiveDays: $("#analysisActiveDays"),
         analysisMilkAvg: $("#analysisMilkAvg"),
+        analysisMilkCompare: $("#analysisMilkCompare"),
         analysisDirectAvg: $("#analysisDirectAvg"),
+        analysisDirectCompare: $("#analysisDirectCompare"),
         analysisDiaperAvg: $("#analysisDiaperAvg"),
+        analysisDiaperCompare: $("#analysisDiaperCompare"),
         analysisDiaperDetail: $("#analysisDiaperDetail"),
         analysisRhythmChart: $("#analysisRhythmChart"),
         analysisMilkChart: $("#analysisMilkChart"),
         analysisDirectChart: $("#analysisDirectChart"),
-        analysisStructure: $("#analysisStructure"),
-        analysisDiaper: $("#analysisDiaper"),
         analysisRhythmTag: $("#analysisRhythmTag"),
         analysisPeakWindows: $("#analysisPeakWindows"),
         editRecordKicker: $("#editRecordKicker"),
@@ -7291,6 +7454,8 @@
         editPoopTags: [],
         analysisRange: 7,
         analysisTypeFilter: "all",
+        analysisMilkSelection: null,
+        analysisDirectSelection: null,
         history: loadRealTopUpHistory(),
         toastTimer: null
       };
@@ -8692,10 +8857,46 @@
           `<strong>较常重复${selectedType === "all" ? "" : `（仅${typeLabels[selectedType]}）`}：</strong>${peakText}。左侧热度看总体规律，右侧圆点看每天的具体发生时间和类型；它不是固定喂奶时间表。`;
       }
 
-      function renderBarChart(container, dateKeys, getValue, renderTitle, direct = false) {
+      function renderMetricComparison(element, current, previous, range, formatter) {
+        if (!Number.isFinite(current)) {
+          element.textContent = `较前${range}天 —`;
+          return;
+        }
+        if (!Number.isFinite(previous)) {
+          element.textContent = `前${range}天记录不足`;
+          return;
+        }
+        const delta = current - previous;
+        if (Math.abs(delta) < 0.0001) {
+          element.textContent = `较前${range}天 持平`;
+          return;
+        }
+        const sign = delta > 0 ? "+" : "-";
+        element.textContent = `较前${range}天 ${sign}${formatter(Math.abs(delta))}`;
+      }
+
+      function formatSignedRounded(delta, unit) {
+        const value = Math.round(delta * 10) / 10;
+        return `${Number.isInteger(value) ? value : value.toFixed(1)}${unit}`;
+      }
+
+      function getTrendScale(maxValue) {
+        if (!Number.isFinite(maxValue) || maxValue <= 0) {
+          return { max: 1, ticks: [1, 0.75, 0.5, 0.25, 0] };
+        }
+        const roughStep = maxValue / 4;
+        const magnitude = Math.pow(10, Math.floor(Math.log10(roughStep)));
+        const normalized = roughStep / magnitude;
+        const nice = normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10;
+        const step = nice * magnitude;
+        const max = step * 4;
+        return { max, ticks: [max, max * 0.75, max * 0.5, max * 0.25, 0] };
+      }
+
+      function renderTrendChart(container, dateKeys, values, options) {
         container.replaceChildren();
-        const values = dateKeys.map((dateKey) => getValue(getRecordsForDate(dateKey)));
-        const maxValue = Math.max(...values.map((item) => item.total || item.value || 0), 0);
+        const { unit, type, selectionKey, label } = options;
+        const maxValue = Math.max(...values.map((item) => item.total || 0), 0);
         if (maxValue <= 0) {
           const empty = document.createElement("div");
           empty.className = "analysis-empty-chart";
@@ -8704,38 +8905,161 @@
           return;
         }
 
+        const scale = getTrendScale(maxValue);
+        const chart = document.createElement("div");
+        chart.className = "trend-chart";
+        const axis = document.createElement("div");
+        axis.className = "trend-axis";
+        scale.ticks.forEach((tick) => {
+          const labelNode = document.createElement("span");
+          const rounded = Math.round(tick * 10) / 10;
+          labelNode.textContent = `${Number.isInteger(rounded) ? rounded : rounded.toFixed(1)}${unit === "ml" ? "ml" : "分"}`;
+          axis.appendChild(labelNode);
+        });
+
+        const plot = document.createElement("div");
+        plot.className = "trend-plot";
+        plot.setAttribute("role", "group");
+        plot.setAttribute("aria-label", `${label}，左右拖动查看每天数值`);
+        plot.innerHTML = '<div class="trend-gridlines"><i></i><i></i><i></i><i></i><i></i></div>';
+
+        const bars = document.createElement("div");
+        bars.className = "trend-bars";
         const labelEvery = dateKeys.length <= 7 ? 1 : Math.ceil(dateKeys.length / 5);
+        const baseline = 170;
+        const usableHeight = 136;
         values.forEach((item, index) => {
           const column = document.createElement("div");
-          column.className = `analysis-bar-column${direct ? " direct" : ""}`;
-          column.title = renderTitle(item, dateKeys[index]);
+          column.className = "trend-column";
           const stack = document.createElement("div");
-          stack.className = "analysis-bar-stack";
-
-          if (direct) {
-            const height = Math.max(2, ((item.value || 0) / maxValue) * 88);
-            stack.style.height = `${height}%`;
-          } else {
-            const total = item.total || 0;
-            stack.style.height = `${Math.max(2, (total / maxValue) * 88)}%`;
-            if (total > 0) {
-              const formula = document.createElement("span");
-              formula.className = "formula-part";
-              formula.style.height = `${(item.formula / total) * 100}%`;
-              const bottle = document.createElement("span");
-              bottle.className = "bottle-part";
-              bottle.style.height = `${(item.bottle / total) * 100}%`;
-              stack.append(formula, bottle);
-            }
+          stack.className = `trend-stack${type === "direct" ? " direct" : ""}`;
+          const stackHeight = Math.max(3, Math.round((item.total / scale.max) * usableHeight));
+          stack.style.height = `${stackHeight}px`;
+          if (type === "milk" && item.total > 0) {
+            const formula = document.createElement("span");
+            formula.className = "formula-part";
+            formula.style.height = `${(item.formula / item.total) * 100}%`;
+            const bottle = document.createElement("span");
+            bottle.className = "bottle-part";
+            bottle.style.height = `${(item.bottle / item.total) * 100}%`;
+            stack.append(formula, bottle);
           }
-          const label = document.createElement("small");
+          column.appendChild(stack);
+          const dateLabel = document.createElement("small");
           const date = parseDateKey(dateKeys[index]);
-          label.textContent = index === 0 || index === dateKeys.length - 1 || index % labelEvery === 0
-            ? `${date.getMonth() + 1}/${date.getDate()}`
-            : "";
-          column.append(stack, label);
-          container.appendChild(column);
+          dateLabel.textContent =
+            index === 0 || index === dateKeys.length - 1 || index % labelEvery === 0
+              ? `${date.getMonth() + 1}/${date.getDate()}`
+              : "";
+          column.appendChild(dateLabel);
+          bars.appendChild(column);
         });
+
+        const crosshair = document.createElement("i");
+        crosshair.className = "trend-crosshair";
+        const marker = document.createElement("i");
+        marker.className = "trend-marker";
+        const tooltip = document.createElement("div");
+        tooltip.className = "trend-tooltip";
+        plot.append(bars, crosshair, marker, tooltip);
+        chart.append(axis, plot);
+        container.appendChild(chart);
+
+        let latestWithData = dateKeys.length - 1;
+        for (let index = values.length - 1; index >= 0; index -= 1) {
+          if ((values[index].total || 0) > 0) {
+            latestWithData = index;
+            break;
+          }
+        }
+        let selectedIndex = Number.isInteger(state[selectionKey])
+          ? state[selectionKey]
+          : latestWithData;
+        selectedIndex = Math.max(0, Math.min(dateKeys.length - 1, selectedIndex));
+
+        const updateSelection = (index) => {
+          selectedIndex = Math.max(0, Math.min(dateKeys.length - 1, index));
+          state[selectionKey] = selectedIndex;
+          const ratio = (selectedIndex + 0.5) / values.length;
+          const x = `${ratio * 100}%`;
+          const item = values[selectedIndex];
+          const stackHeight = Math.max(3, Math.round((item.total / scale.max) * usableHeight));
+          crosshair.style.left = x;
+          marker.style.left = x;
+          marker.style.top = `${baseline - stackHeight}px`;
+          tooltip.style.left = x;
+          const date = parseDateKey(item.dateKey);
+          const dateText = `${date.getMonth() + 1}/${date.getDate()}`;
+          if (type === "milk") {
+            tooltip.innerHTML =
+              `<strong>${dateText} · ${Math.round(item.total)}ml</strong>` +
+              `配方奶 ${Math.round(item.formula)}ml · 瓶喂母乳 ${Math.round(item.bottle)}ml`;
+          } else {
+            tooltip.innerHTML =
+              `<strong>${dateText} · ${Math.round(item.total)}分钟</strong>亲喂有效时长`;
+          }
+          const plotWidth = plot.clientWidth;
+          if (plotWidth > 0) {
+            const tooltipWidth = tooltip.offsetWidth;
+            const centerX = ratio * plotWidth;
+            const clampedX = Math.max(
+              tooltipWidth / 2 + 4,
+              Math.min(plotWidth - tooltipWidth / 2 - 4, centerX)
+            );
+            tooltip.style.left = `${clampedX}px`;
+            tooltip.style.transform = "translateX(-50%)";
+          }
+        };
+
+        let drag = null;
+        const selectFromClientX = (clientX) => {
+          const rect = plot.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(0.999999, (clientX - rect.left) / Math.max(1, rect.width)));
+          updateSelection(Math.floor(ratio * values.length));
+        };
+        plot.addEventListener("pointerdown", (event) => {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          drag = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY
+          };
+          try {
+            plot.setPointerCapture(event.pointerId);
+          } catch (error) {
+            // 不支持指针捕获时仍可在图表内拖动。
+          }
+          selectFromClientX(event.clientX);
+        });
+        plot.addEventListener("pointermove", (event) => {
+          if (!drag || event.pointerId !== drag.pointerId) return;
+          const deltaX = event.clientX - drag.startX;
+          const deltaY = event.clientY - drag.startY;
+          if (Math.abs(deltaY) > 12 && Math.abs(deltaY) > Math.abs(deltaX) * 1.15) {
+            drag = null;
+            return;
+          }
+          selectFromClientX(event.clientX);
+          if (Math.abs(deltaX) >= 6 && Math.abs(deltaX) > Math.abs(deltaY)) {
+            event.preventDefault();
+          }
+        });
+        const finishDrag = (event) => {
+          if (!drag || event.pointerId !== drag.pointerId) return;
+          drag = null;
+          try {
+            if (plot.hasPointerCapture(event.pointerId)) {
+              plot.releasePointerCapture(event.pointerId);
+            }
+          } catch (error) {
+            // 忽略旧版 WebKit 的指针捕获释放差异。
+          }
+        };
+        plot.addEventListener("pointerup", finishDrag);
+        plot.addEventListener("pointercancel", () => {
+          drag = null;
+        });
+        updateSelection(selectedIndex);
       }
 
       function appendAnalysisRow(container, label, value, detail = "") {
@@ -8750,18 +9074,47 @@
         container.appendChild(row);
       }
 
+      function getAnalysisPeriodMetrics(records) {
+        const feeds = getFeedingRecords(records);
+        const activeDays = new Set(feeds.map((record) => localDateKey(record.at))).size;
+        const summary = getTodaySummary(records);
+        const intervals = calculateIntervalStats(records);
+        const measurableMl = summary.bottleMl + summary.formulaMl;
+        return {
+          feeds,
+          activeDays,
+          summary,
+          intervals,
+          feedAvg: activeDays && feeds.length ? feeds.length / activeDays : NaN,
+          milkAvg: activeDays && measurableMl > 0 ? measurableMl / activeDays : NaN,
+          directAvg: activeDays && summary.directEffectiveSec > 0
+            ? summary.directEffectiveSec / activeDays / 60
+            : NaN,
+          diaperAvg: activeDays && summary.diaperCount > 0
+            ? summary.diaperCount / activeDays
+            : NaN
+        };
+      }
+
       function renderAnalysis() {
         const range = state.analysisRange;
         const dateKeys = getLastDateKeys(range);
+        const previousDateKeys = getLastDateKeys(range * 2).slice(0, range);
         const startDate = parseDateKey(dateKeys[0]);
         startDate.setHours(0, 0, 0, 0);
+        const previousStart = parseDateKey(previousDateKeys[0]);
+        previousStart.setHours(0, 0, 0, 0);
+        const previousEnd = parseDateKey(previousDateKeys[previousDateKeys.length - 1]);
+        previousEnd.setHours(23, 59, 59, 999);
         const records = state.records.filter(
           (record) => record.at >= startDate.getTime() && record.at <= Date.now()
         );
-        const feeds = getFeedingRecords(records);
-        const intervals = calculateIntervalStats(records);
-        const activeDays = new Set(feeds.map((record) => localDateKey(record.at))).size || 1;
-        const summary = getTodaySummary(records);
+        const previousRecords = state.records.filter(
+          (record) => record.at >= previousStart.getTime() && record.at <= previousEnd.getTime()
+        );
+        const current = getAnalysisPeriodMetrics(records);
+        const previous = getAnalysisPeriodMetrics(previousRecords);
+        const { feeds, activeDays, intervals, summary } = current;
 
         elements.analysisRangeButtons.forEach((button) => {
           const selected = Number(button.dataset.analysisRange) === range;
@@ -8772,16 +9125,38 @@
         elements.analysisDayInterval.textContent = Number.isFinite(intervals.dayAvg)
           ? formatGapMinutes(intervals.dayAvg)
           : "—";
-        elements.analysisDayCount.textContent = intervals.day.length
-          ? `基于 ${intervals.day.length} 次间隔`
-          : "记录不足";
+        elements.analysisDayCount.textContent =
+          `白天 06:00–22:00 · ${intervals.day.length ? `${intervals.day.length}次间隔` : "记录不足"}`;
+        renderMetricComparison(
+          elements.analysisDayCompare,
+          intervals.dayAvg,
+          previous.intervals.dayAvg,
+          range,
+          (delta) => formatGapMinutes(delta)
+        );
+
         elements.analysisNightInterval.textContent = Number.isFinite(intervals.nightAvg)
           ? formatGapMinutes(intervals.nightAvg)
           : "—";
-        elements.analysisNightCount.textContent = intervals.night.length
-          ? `基于 ${intervals.night.length} 次间隔`
-          : "记录不足";
+        elements.analysisNightCount.textContent =
+          `夜间 22:00–06:00 · ${intervals.night.length ? `${intervals.night.length}次间隔` : "记录不足"}`;
+        renderMetricComparison(
+          elements.analysisNightCompare,
+          intervals.nightAvg,
+          previous.intervals.nightAvg,
+          range,
+          (delta) => formatGapMinutes(delta)
+        );
 
+        const currentLongest = intervals.longest ? intervals.longest.gapMin : NaN;
+        const previousLongest = previous.intervals.longest ? previous.intervals.longest.gapMin : NaN;
+        renderMetricComparison(
+          elements.analysisLongGapCompare,
+          currentLongest,
+          previousLongest,
+          range,
+          (delta) => formatGapMinutes(delta)
+        );
         if (intervals.longest) {
           elements.analysisLongGap.textContent = formatGapMinutes(intervals.longest.gapMin);
           const prev = new Date(intervals.longest.previous.at);
@@ -8795,104 +9170,93 @@
           elements.analysisLongGapRange.textContent = "需要至少两次喂养记录";
         }
 
-        const feedAvg = feeds.length / activeDays;
         const measurableMl = summary.bottleMl + summary.formulaMl;
-        elements.analysisFeedAvg.textContent = feeds.length ? `${feedAvg.toFixed(1)} 次` : "—";
-        elements.analysisActiveDays.textContent = feeds.length ? `按 ${activeDays} 个有记录日统计` : "还没有喂养记录";
-        elements.analysisMilkAvg.textContent = measurableMl > 0 ? `${Math.round(measurableMl / activeDays)} ml` : "—";
-        elements.analysisDirectAvg.textContent = summary.directEffectiveSec > 0
-          ? `${Math.round(summary.directEffectiveSec / activeDays / 60)} 分钟`
+        elements.analysisFeedAvg.textContent = Number.isFinite(current.feedAvg)
+          ? `${current.feedAvg.toFixed(1)} 次`
           : "—";
-        elements.analysisDiaperAvg.textContent = summary.diaperCount > 0
-          ? `${(summary.diaperCount / activeDays).toFixed(1)} 次`
+        elements.analysisActiveDays.textContent = feeds.length
+          ? `按 ${activeDays} 个有记录日统计`
+          : "还没有喂养记录";
+        elements.analysisMilkAvg.textContent = Number.isFinite(current.milkAvg)
+          ? `${Math.round(current.milkAvg)} ml`
+          : "—";
+        elements.analysisDirectAvg.textContent = Number.isFinite(current.directAvg)
+          ? `${Math.round(current.directAvg)} 分钟`
+          : "—";
+        elements.analysisDiaperAvg.textContent = Number.isFinite(current.diaperAvg)
+          ? `${current.diaperAvg.toFixed(1)} 次`
           : "—";
         elements.analysisDiaperDetail.textContent = summary.diaperCount > 0
           ? `尿尿 ${summary.peeCount} · 便便 ${summary.poopCount}`
           : "尿尿/便便";
 
+        renderMetricComparison(
+          elements.analysisFeedCompare,
+          current.feedAvg,
+          previous.feedAvg,
+          range,
+          (delta) => formatSignedRounded(delta, "次")
+        );
+        renderMetricComparison(
+          elements.analysisMilkCompare,
+          current.milkAvg,
+          previous.milkAvg,
+          range,
+          (delta) => `${Math.round(delta)}ml`
+        );
+        renderMetricComparison(
+          elements.analysisDirectCompare,
+          current.directAvg,
+          previous.directAvg,
+          range,
+          (delta) => `${Math.round(delta)}分钟`
+        );
+        renderMetricComparison(
+          elements.analysisDiaperCompare,
+          current.diaperAvg,
+          previous.diaperAvg,
+          range,
+          (delta) => formatSignedRounded(delta, "次")
+        );
+
         renderRhythmChart(records, range);
-        renderBarChart(
-          elements.analysisMilkChart,
-          dateKeys,
-          (dayRecords) => {
-            const daySummary = getTodaySummary(dayRecords);
-            return { bottle: daySummary.bottleMl, formula: daySummary.formulaMl, total: daySummary.bottleMl + daySummary.formulaMl };
-          },
-          (item, dateKey) => `${dateKey} 瓶喂母乳 ${Math.round(item.bottle)}ml，配方奶 ${Math.round(item.formula)}ml`
-        );
-        renderBarChart(
-          elements.analysisDirectChart,
-          dateKeys,
-          (dayRecords) => {
-            const daySummary = getTodaySummary(dayRecords);
-            return { value: daySummary.directEffectiveSec / 60 };
-          },
-          (item, dateKey) => `${dateKey} 亲喂有效时长 ${Math.round(item.value)}分钟`,
-          true
-        );
 
-        elements.analysisStructure.replaceChildren();
-        appendAnalysisRow(
-          elements.analysisStructure,
-          "喂养次数",
-          `亲喂 ${summary.direct.length} · 瓶喂母乳 ${summary.bottles.length} · 配方奶 ${summary.formulaFeedCount}`
-        );
-        const topUpRecords = summary.direct.filter((record) => Number(record.formulaTopUpMl) > 0);
-        const avgTopUp = topUpRecords.length
-          ? Math.round(topUpRecords.reduce((sum, record) => sum + Number(record.formulaTopUpMl), 0) / topUpRecords.length)
-          : 0;
-        appendAnalysisRow(
-          elements.analysisStructure,
-          "亲喂后补配方奶",
-          topUpRecords.length ? `${topUpRecords.length} 次 · 平均 ${avgTopUp} ml` : "暂无记录"
-        );
-        appendAnalysisRow(
-          elements.analysisStructure,
-          "亲喂左右侧",
-          summary.directLeftSec + summary.directRightSec > 0
-            ? `左 ${Math.round(summary.directLeftSec / 60)} 分钟 · 右 ${Math.round(summary.directRightSec / 60)} 分钟`
-            : "暂无左右侧记录"
-        );
-
-        elements.analysisDiaper.replaceChildren();
-        appendAnalysisRow(
-          elements.analysisDiaper,
-          "换尿布",
-          summary.diaperCount ? `${summary.diaperCount} 次` : "暂无记录"
-        );
-        appendAnalysisRow(
-          elements.analysisDiaper,
-          "尿尿 / 便便",
-          `${summary.peeCount} / ${summary.poopCount} 次`
-        );
-        const tagCounts = new Map();
-        records.filter((record) => record.type === "diaper" && record.dirty).forEach((record) => {
-          (record.poopTags || []).forEach((tag) => {
-            tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
-          });
+        const milkValues = dateKeys.map((dateKey) => {
+          const daySummary = getTodaySummary(getRecordsForDate(dateKey));
+          const bottle = daySummary.bottleMl;
+          const formula = daySummary.formulaMl;
+          return {
+            dateKey,
+            bottle,
+            formula,
+            total: bottle + formula
+          };
         });
-        if (tagCounts.size) {
-          const row = document.createElement("div");
-          row.className = "analysis-diaper-row";
-          const label = document.createElement("span");
-          label.textContent = "常见便便标签";
-          const cloud = document.createElement("div");
-          cloud.className = "analysis-tag-cloud";
-          [...tagCounts.entries()]
-            .sort((a, b) => b[1] - a[1])
-            .forEach(([tag, count]) => {
-              const chip = document.createElement("span");
-              chip.textContent = `${tag} ${count}`;
-              cloud.appendChild(chip);
-            });
-          row.append(label, cloud);
-          elements.analysisDiaper.appendChild(row);
-        }
+        renderTrendChart(elements.analysisMilkChart, dateKeys, milkValues, {
+          unit: "ml",
+          type: "milk",
+          selectionKey: "analysisMilkSelection",
+          label: "可计量奶量趋势"
+        });
+
+        const directValues = dateKeys.map((dateKey) => {
+          const daySummary = getTodaySummary(getRecordsForDate(dateKey));
+          return {
+            dateKey,
+            total: daySummary.directEffectiveSec / 60
+          };
+        });
+        renderTrendChart(elements.analysisDirectChart, dateKeys, directValues, {
+          unit: "分钟",
+          type: "direct",
+          selectionKey: "analysisDirectSelection",
+          label: "亲喂有效时长趋势"
+        });
       }
 
       function openAnalysis() {
-        renderAnalysis();
         showView("analysis");
+        renderAnalysis();
       }
 
       function now() {
@@ -11536,7 +11900,7 @@
         elements.topbarActions.hidden = view !== "home" && view !== "edit-record";
         elements.analysisEntryButton.hidden = view !== "home";
         elements.deleteRecordButton.hidden = view !== "edit-record";
-        elements.lastFeedText.hidden = view === "home" || view === "diaper";
+        elements.lastFeedText.hidden = view === "home" || view === "diaper" || view === "analysis";
 
         if (view === "home") {
           elements.pageTitle.textContent = "喂奶记录";
@@ -11566,7 +11930,7 @@
           elements.lastFeedText.textContent = "";
         } else if (view === "analysis") {
           elements.pageTitle.textContent = "喂养分析";
-          elements.lastFeedText.textContent = "按记录呈现规律，不作达标判断";
+          elements.lastFeedText.textContent = "";
         } else if (view === "edit-record") {
           elements.pageTitle.textContent = "记录详情";
           elements.lastFeedText.textContent = "";
@@ -12073,6 +12437,8 @@
       elements.analysisRangeButtons.forEach((button) => {
         button.addEventListener("click", () => {
           state.analysisRange = Number(button.dataset.analysisRange);
+          state.analysisMilkSelection = null;
+          state.analysisDirectSelection = null;
           renderAnalysis();
         });
       });
