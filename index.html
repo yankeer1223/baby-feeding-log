@@ -3501,7 +3501,7 @@
     .record-details {
       min-width: 0;
       flex: 1 1 auto;
-      padding-top: 9px;
+      padding-top: 12px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -5465,7 +5465,8 @@
     }
 
     .record-details {
-      padding-top: 9px;
+      padding-top: 12px;
+      padding-right: 8px;
     }
 
     .record-detail-main {
@@ -7675,11 +7676,6 @@
           row.tabIndex = 0;
           row.setAttribute("role", "button");
           row.setAttribute("aria-label", `编辑${formatClock(startTimestamp)}的${meta.label}记录`);
-          const arrow = document.createElement("span");
-          arrow.className = "record-edit-arrow";
-          arrow.textContent = "›";
-          arrow.setAttribute("aria-hidden", "true");
-          row.append(arrow);
           row.addEventListener("click", () => openRecordEditor(record.id));
           row.addEventListener("keydown", (event) => {
             if (event.key === "Enter" || event.key === " ") {
