@@ -2751,10 +2751,15 @@
     }
 
     .record-icon {
-      width: 38px;
-      height: 38px;
-      flex: 0 0 38px;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
       border-radius: 50%;
+      border: 1px solid rgba(95, 63, 80, 0.13);
+      box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.98),
+        0 3px 10px rgba(108, 55, 82, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.72);
       display: grid;
       place-items: center;
       font-size: 13px;
@@ -2762,9 +2767,10 @@
     }
 
     .record-icon svg {
-      width: 28px;
-      height: 28px;
+      width: 34px;
+      height: 34px;
       display: block;
+      filter: drop-shadow(0 1px 1.5px rgba(93, 54, 73, 0.16));
     }
 
     .record-icon.breast-direct {
@@ -3427,7 +3433,7 @@
     .day-timeline {
       position: relative;
       min-height: 70px;
-      padding: 10px 12px;
+      padding: 12px;
       border-radius: 24px;
       background: rgba(255, 255, 255, 0.74);
       box-shadow: 0 7px 24px rgba(107, 65, 84, 0.045);
@@ -3439,7 +3445,7 @@
     .day-timeline::before {
       content: "";
       position: absolute;
-      left: 78px;
+      left: 87.5px;
       top: 30px;
       bottom: 30px;
       width: 1px;
@@ -3449,7 +3455,7 @@
 
     .day-timeline .record-row {
       position: relative;
-      min-height: 74px;
+      min-height: 80px;
       padding: 0;
       border-radius: 0;
       background: transparent;
@@ -3460,7 +3466,7 @@
     .day-timeline .record-time {
       width: 42px;
       flex: 0 0 42px;
-      padding-top: 8px;
+      padding-top: 12px;
       color: var(--ink-soft);
       font-size: 11px;
       font-weight: 600;
@@ -3468,20 +3474,24 @@
 
     .day-timeline .record-icon {
       z-index: 1;
-      margin-top: 1px;
-      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.94);
+      margin-top: 0;
+      box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.98),
+        0 3px 10px rgba(108, 55, 82, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.72);
     }
 
     .record-icon svg {
-      width: 28px;
-      height: 28px;
+      width: 34px;
+      height: 34px;
       display: block;
+      filter: drop-shadow(0 1px 1.5px rgba(93, 54, 73, 0.16));
     }
 
     .record-label {
       width: 56px;
       flex: 0 0 56px;
-      padding-top: 7px;
+      padding-top: 12px;
       color: var(--ink);
       font-size: 13.5px;
       line-height: 1.35;
@@ -3491,7 +3501,7 @@
     .record-details {
       min-width: 0;
       flex: 1 1 auto;
-      padding-top: 4px;
+      padding-top: 9px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -5413,7 +5423,7 @@
     }
 
     .day-timeline .record-time {
-      padding-top: 4px;
+      padding-top: 12px;
       color: #5b5157;
       font-size: 12px;
       line-height: 20px;
@@ -5423,7 +5433,7 @@
     .record-label {
       width: 60px;
       flex-basis: 60px;
-      padding-top: 4px;
+      padding-top: 12px;
       color: #1f1a1f;
       font-size: 14px;
       line-height: 20px;
@@ -5431,7 +5441,7 @@
     }
 
     .record-details {
-      padding-top: 4px;
+      padding-top: 9px;
     }
 
     .record-detail-main {
@@ -5685,7 +5695,7 @@
                   <stop offset="1" stop-color="#FFE7F0"></stop>
                 </linearGradient>
               </defs>
-              <path d="M32 54.5C27.6 51.8 11 42.2 11 25.7C11 17.8 17.2 12 24.7 12C28.2 12 31 13.4 32 16.1C33 13.4 35.8 12 39.3 12C46.8 12 53 17.8 53 25.7C53 42.2 36.4 51.8 32 54.5Z" fill="url(#dockHeartFill)"></path>
+              <path data-outline="true" d="M32 54.5C27.6 51.8 11 42.2 11 25.7C11 17.8 17.2 12 24.7 12C28.2 12 31 13.4 32 16.1C33 13.4 35.8 12 39.3 12C46.8 12 53 17.8 53 25.7C53 42.2 36.4 51.8 32 54.5Z" fill="url(#dockHeartFill)"></path>
               <path d="M18.6 23.7C19.8 18.9 23.6 15.9 28.1 15.5" fill="none" stroke="#FFF" stroke-width="3.2" stroke-linecap="round" opacity=".62"></path>
               <circle cx="30.1" cy="28.6" r="5.2" fill="url(#dockHeartSkin)"></circle>
               <circle cx="36.7" cy="34.1" r="4.1" fill="url(#dockHeartSkin)"></circle>
@@ -5715,13 +5725,13 @@
                   <stop offset="1" stop-color="#FFF0C8"></stop>
                 </linearGradient>
               </defs>
-              <rect x="14.5" y="21.5" width="30" height="35" rx="11" fill="url(#dockFormulaCan)"></rect>
-              <rect x="13" y="15.5" width="33" height="12" rx="6" fill="url(#dockFormulaLid)"></rect>
+              <rect data-outline="true" x="14.5" y="21.5" width="30" height="35" rx="11" fill="url(#dockFormulaCan)"></rect>
+              <rect data-outline="true" x="13" y="15.5" width="33" height="12" rx="6" fill="url(#dockFormulaLid)"></rect>
               <ellipse cx="29.5" cy="16.2" rx="10.5" ry="2.4" fill="#FFF9E9" opacity=".92"></ellipse>
               <path d="M20.5 35.7C24.4 32.3 28.2 32.4 31.7 35.6C34.4 38.1 38.1 38.3 42.1 35.2" fill="none" stroke="#FFF7E3" stroke-width="3.4" stroke-linecap="round"></path>
               <path d="M29.6 40.1C27.7 42.3 26.7 44 26.7 45.6C26.7 47.4 28 48.7 29.6 48.7C31.2 48.7 32.5 47.4 32.5 45.6C32.5 44 31.5 42.3 29.6 40.1Z" fill="#FFF8E8"></path>
               <path d="M47.5 25.3L57.2 15.9" fill="none" stroke="#D97428" stroke-width="4.2" stroke-linecap="round"></path>
-              <path d="M37.4 24.7C38.5 18.8 43.8 15.7 49.5 17.6C49.8 23.4 46.1 27.8 40.2 28.1L37.4 24.7Z" fill="url(#dockFormulaScoop)"></path>
+              <path data-outline="true" d="M37.4 24.7C38.5 18.8 43.8 15.7 49.5 17.6C49.8 23.4 46.1 27.8 40.2 28.1L37.4 24.7Z" fill="url(#dockFormulaScoop)"></path>
               <path d="M40.2 20.4C41.9 18.3 44.5 17.3 46.8 17.5" fill="none" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"></path>
               <path d="M52.3 31.5C53.8 30.2 55.5 29.8 57.2 30.3" fill="none" stroke="#FFD28B" stroke-width="2" stroke-linecap="round"></path>
               <circle cx="10.7" cy="18" r="2.1" fill="#FFE4A8"></circle>
@@ -5747,9 +5757,9 @@
                   <stop offset="1" stop-color="#DE4D7F"></stop>
                 </linearGradient>
               </defs>
-              <path d="M28.3 11.4C29.2 8.6 31.1 7 33 7C34.9 7 36.5 8.5 37.1 10.8C40.1 12.3 41.7 15.3 41.7 19.2H24.3C24.3 15.6 25.7 12.9 28.3 11.4Z" fill="#FFE8F0"></path>
-              <rect x="21.5" y="16.5" width="22.5" height="10" rx="5" fill="url(#dockBottleCap)"></rect>
-              <rect x="18.5" y="24" width="29" height="32.5" rx="10.5" fill="url(#dockBottleBody)"></rect>
+              <path data-outline="true" d="M28.3 11.4C29.2 8.6 31.1 7 33 7C34.9 7 36.5 8.5 37.1 10.8C40.1 12.3 41.7 15.3 41.7 19.2H24.3C24.3 15.6 25.7 12.9 28.3 11.4Z" fill="#FFE8F0"></path>
+              <rect data-outline="true" x="21.5" y="16.5" width="22.5" height="10" rx="5" fill="url(#dockBottleCap)"></rect>
+              <rect data-outline="true" x="18.5" y="24" width="29" height="32.5" rx="10.5" fill="url(#dockBottleBody)"></rect>
               <path d="M22.2 31.3C24.6 28.6 27.2 27.8 30 27.8H40.8V50.5C40.8 53.2 38.7 55.4 36 55.4H30.2C25.7 55.4 22.2 52 22.2 47.5V31.3Z" fill="url(#dockBottleMilk)" opacity=".88"></path>
               <rect x="20.5" y="31" width="5.1" height="12.5" rx="2.55" fill="#FFF" opacity=".58"></rect>
               <path d="M32.2 43.5C30.4 42.1 25.8 39.1 25.8 34.8C25.8 32.6 27.4 31 29.5 31C30.7 31 31.6 31.5 32.2 32.4C32.8 31.5 33.7 31 34.9 31C37 31 38.6 32.6 38.6 34.8C38.6 39.1 34 42.1 32.2 43.5Z" fill="#E95484"></path>
@@ -5774,8 +5784,8 @@
                   <stop offset="1" stop-color="#EAFBFF"></stop>
                 </linearGradient>
               </defs>
-              <path d="M11.5 21.3C17.3 13.8 24.2 10.5 32 10.5C39.8 10.5 46.7 13.8 52.5 21.3L48.2 38.4C47.1 44.5 42.1 49.1 35.8 50.4C34.7 48.7 33.9 46.7 33.5 44.5H30.5C30.1 46.7 29.3 48.7 28.2 50.4C21.9 49.1 16.9 44.5 15.8 38.4L11.5 21.3Z" fill="url(#dockDiaperBlue)"></path>
-              <path d="M12.8 21.5C18.4 27.5 24.6 30.1 32 30.1C39.4 30.1 45.6 27.5 51.2 21.5L49.1 15.4C44.2 12.6 38.3 11.1 32 11.1C25.7 11.1 19.8 12.6 14.9 15.4L12.8 21.5Z" fill="url(#dockDiaperWaist)"></path>
+              <path data-outline="true" d="M11.5 21.3C17.3 13.8 24.2 10.5 32 10.5C39.8 10.5 46.7 13.8 52.5 21.3L48.2 38.4C47.1 44.5 42.1 49.1 35.8 50.4C34.7 48.7 33.9 46.7 33.5 44.5H30.5C30.1 46.7 29.3 48.7 28.2 50.4C21.9 49.1 16.9 44.5 15.8 38.4L11.5 21.3Z" fill="url(#dockDiaperBlue)"></path>
+              <path data-outline="true" d="M12.8 21.5C18.4 27.5 24.6 30.1 32 30.1C39.4 30.1 45.6 27.5 51.2 21.5L49.1 15.4C44.2 12.6 38.3 11.1 32 11.1C25.7 11.1 19.8 12.6 14.9 15.4L12.8 21.5Z" fill="url(#dockDiaperWaist)"></path>
               <path d="M16.8 32.8C20.2 36.1 24.2 37.7 28.2 37.7" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity=".72"></path>
               <path d="M35.8 37.2C38.6 36.8 41.2 35.7 43.5 33.9" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" opacity=".64"></path>
               <path d="M32 35.2C29.7 38.1 28.4 40.3 28.4 42.4C28.4 44.6 30 46.2 32 46.2C34 46.2 35.6 44.6 35.6 42.4C35.6 40.3 34.3 38.1 32 35.2Z" fill="#FFF" opacity=".92"></path>
@@ -7408,20 +7418,27 @@
         pee: { label: "尿尿", icon: "尿" },
         poop: { label: "便便", icon: "便" }
       };
-      const dockRecordIcon = (selector) => {
+      const dockRecordIcon = (selector, outline = {}) => {
         const source = $(`${selector} svg`);
-        const markup = source
-          ? source.innerHTML.replace(/<defs>[\s\S]*?<\/defs>/g, "")
-          : "";
-        return `<svg viewBox="0 0 64 64" aria-hidden="true">${markup}</svg>`;
+        if (!source) return "";
+        const clone = source.cloneNode(true);
+        clone.querySelectorAll("defs").forEach((node) => node.remove());
+        if (outline.stroke) {
+          clone.querySelectorAll("[data-outline]").forEach((node) => {
+            node.setAttribute("stroke", outline.stroke);
+            node.setAttribute("stroke-width", String(outline.width || 2.2));
+            node.setAttribute("stroke-linejoin", "round");
+          });
+        }
+        return `<svg viewBox="0 0 64 64" aria-hidden="true">${clone.innerHTML}</svg>`;
       };
       const RECORD_ICON_SVGS = {
-        "breast-direct": dockRecordIcon(".home-dock .dock-icon.direct"),
-        "breast-bottle": dockRecordIcon(".home-dock .dock-icon.bottle"),
-        formula: dockRecordIcon(".home-dock .dock-icon.formula"),
-        diaper: dockRecordIcon(".home-dock .dock-icon.diaper"),
-        pee: dockRecordIcon(".home-dock .dock-icon.diaper"),
-        poop: dockRecordIcon(".home-dock .dock-icon.diaper")
+        "breast-direct": dockRecordIcon(".home-dock .dock-icon.direct", { stroke: "#BD3F70", width: 2.3 }),
+        "breast-bottle": dockRecordIcon(".home-dock .dock-icon.bottle", { stroke: "#B83F6C", width: 2.1 }),
+        formula: dockRecordIcon(".home-dock .dock-icon.formula", { stroke: "#B86224", width: 2.2 }),
+        diaper: dockRecordIcon(".home-dock .dock-icon.diaper", { stroke: "#2E8BBC", width: 2.2 }),
+        pee: dockRecordIcon(".home-dock .dock-icon.diaper", { stroke: "#2E8BBC", width: 2.2 }),
+        poop: dockRecordIcon(".home-dock .dock-icon.diaper", { stroke: "#2E8BBC", width: 2.2 })
       };
 
       function localDateKey(timestamp) {
