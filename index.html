@@ -3782,6 +3782,30 @@
       background: #e8f8ff;
     }
 
+    .dock-icon.direct [data-outline] {
+      stroke: #bd3f70;
+      stroke-width: 2.3;
+      stroke-linejoin: round;
+    }
+
+    .dock-icon.formula [data-outline] {
+      stroke: #b86224;
+      stroke-width: 2.2;
+      stroke-linejoin: round;
+    }
+
+    .dock-icon.bottle [data-outline] {
+      stroke: #b83f6c;
+      stroke-width: 2.1;
+      stroke-linejoin: round;
+    }
+
+    .dock-icon.diaper [data-outline] {
+      stroke: #2e8bbc;
+      stroke-width: 2.2;
+      stroke-linejoin: round;
+    }
+
     .dock-icon.analysis {
       color: #6f67ae;
       background: #ede9ff;
@@ -7412,8 +7436,8 @@
 
       const RECORD_META = {
         "breast-direct": { label: "母乳亲喂", icon: "亲" },
-        "breast-bottle": { label: "母乳瓶喂", icon: "瓶" },
-        formula: { label: "奶粉喂养", icon: "奶" },
+        "breast-bottle": { label: "瓶喂母乳", icon: "瓶" },
+        formula: { label: "奶粉", icon: "奶" },
         diaper: { label: "换尿布", icon: "布" },
         pee: { label: "尿尿", icon: "尿" },
         poop: { label: "便便", icon: "便" }
