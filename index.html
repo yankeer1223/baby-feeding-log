@@ -2801,6 +2801,10 @@
       background: #ece8ff;
     }
 
+    .record-icon.supplement {
+      background: #e6f8f1;
+    }
+
     .record-copy {
       min-width: 0;
       flex: 1 1 auto;
@@ -3350,6 +3354,64 @@
       overflow: hidden;
     }
 
+    .supplement-reminder-banner {
+      min-height: 60px;
+      margin-bottom: 9px;
+      padding: 9px 10px;
+      border-radius: 17px;
+      border: 1px solid rgba(42, 157, 132, 0.18);
+      background: linear-gradient(135deg, #ecfbf6, #fff);
+      box-shadow: 0 6px 18px rgba(48, 142, 119, 0.08);
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .supplement-reminder-banner > span {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      color: #258f79;
+      background: #d9f5ec;
+      display: grid;
+      place-items: center;
+    }
+
+    .supplement-reminder-banner svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .supplement-reminder-banner strong {
+      display: block;
+      font-size: 11.5px;
+    }
+
+    .supplement-reminder-banner small {
+      display: block;
+      margin-top: 2px;
+      color: #6f807a;
+      font-size: 9.5px;
+    }
+
+    .supplement-reminder-banner button {
+      height: 32px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: #2aa18a;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .home-day-pane {
       position: relative;
       z-index: 1;
@@ -3872,13 +3934,13 @@
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 9px 10px var(--safe-bottom);
+      padding: 9px 6px var(--safe-bottom);
       border-top: 1px solid rgba(110, 72, 91, 0.07);
       background: rgba(255, 255, 255, 0.94);
       box-shadow: 0 -10px 30px rgba(102, 61, 81, 0.08);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 3px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1px;
       backdrop-filter: blur(20px);
     }
 
@@ -3931,6 +3993,10 @@
 
     .dock-icon.sleep {
       background: #ece8ff;
+    }
+
+    .dock-icon.supplement {
+      background: #e6f8f1;
     }
 
     .home-dock button.has-active .dock-icon {
@@ -4579,6 +4645,332 @@
 
     .edit-sleep-overview .sleep-summary-grid b {
       font-size: 15px;
+    }
+
+    /* 营养补剂 */
+    .supplement-time-card {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 14px;
+      border: 1px solid rgba(116, 78, 96, 0.09);
+      border-radius: 17px;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 5px 16px rgba(105, 64, 84, 0.05);
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .supplement-time-card strong {
+      color: var(--ink);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .supplement-time-card em {
+      color: #c7b9c1;
+      font-size: 21px;
+      font-style: normal;
+    }
+
+    .supplement-form-card,
+    .supplement-reminder-card {
+      margin-top: 12px;
+      padding: 15px;
+      border-radius: 21px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .supplement-section-title {
+      margin-bottom: 9px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .supplement-type-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .supplement-type-grid button {
+      min-height: 42px;
+      padding: 4px;
+      border: 1px solid #e7e3e6;
+      border-radius: 13px;
+      color: #685a62;
+      background: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .supplement-type-grid button.is-selected {
+      color: #1f8a74;
+      background: #e6f8f1;
+      border-color: #42b89c;
+      font-weight: 720;
+    }
+
+    .supplement-custom-field {
+      display: block;
+      margin-top: 12px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .supplement-custom-field input {
+      width: 100%;
+      height: 44px;
+      margin-top: 7px;
+      padding: 0 12px;
+      border: 1px solid #dbece7;
+      border-radius: 13px;
+      outline: 0;
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .supplement-dose-section {
+      margin-top: 13px;
+      padding: 13px;
+      border: 1px solid #d8efe9;
+      border-radius: 17px;
+      background: #f7fbfa;
+    }
+
+    .supplement-dose-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #5f716b;
+      font-size: 11px;
+    }
+
+    .supplement-dose-head small {
+      color: #208a75;
+      font-size: 9.5px;
+      font-weight: 650;
+    }
+
+    .supplement-dose-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .supplement-dose-row > input {
+      width: 64px;
+      height: 42px;
+      flex: 0 0 64px;
+      padding: 0 8px;
+      border: 1px solid #dbece7;
+      border-radius: 12px;
+      outline: 0;
+      background: #fff;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .supplement-unit-chips {
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .supplement-unit-chips button {
+      min-width: 43px;
+      height: 42px;
+      padding: 0 10px;
+      border: 1px solid #e2e8e6;
+      border-radius: 12px;
+      color: #665b61;
+      background: #fff;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .supplement-unit-chips button.is-selected {
+      color: #208a75;
+      background: #dff6ef;
+      border-color: #43b99d;
+      font-weight: 700;
+    }
+
+    .supplement-note-field {
+      display: block;
+      margin-top: 13px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .supplement-note-field textarea {
+      width: 100%;
+      min-height: 66px;
+      margin-top: 7px;
+      padding: 9px 11px;
+      border: 1px solid #e5e1e4;
+      border-radius: 14px;
+      outline: 0;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .supplement-reminder-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .supplement-reminder-head strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .supplement-reminder-head small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .supplement-toggle {
+      position: relative;
+      width: 46px;
+      height: 27px;
+      flex: 0 0 46px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #d9cfd5;
+      cursor: pointer;
+    }
+
+    .supplement-toggle:after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(77, 47, 63, 0.16);
+      transition: transform 160ms ease;
+    }
+
+    .supplement-toggle[aria-pressed="true"] {
+      background: #44b99e;
+    }
+
+    .supplement-toggle[aria-pressed="true"]:after {
+      transform: translateX(19px);
+    }
+
+    .supplement-reminder-row {
+      width: 100%;
+      min-height: 42px;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid #f0e7eb;
+      color: #685a62;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      text-align: left;
+    }
+
+    .supplement-reminder-row b {
+      color: var(--ink);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .supplement-calendar-button {
+      width: 100%;
+      height: 40px;
+      margin-top: 11px;
+      border: 0;
+      border-radius: 13px;
+      color: #208a75;
+      background: #f2fbf8;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .supplement-reminder-note {
+      display: block;
+      margin-top: 8px;
+      color: #85767e;
+      font-size: 9px;
+      line-height: 1.45;
+    }
+
+    .supplement-save-button {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 14px;
+      border: 0;
+      border-radius: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, #49c5a8, #22967f);
+      box-shadow: 0 8px 20px rgba(34, 150, 127, 0.22);
+      font-size: 14px;
+      font-weight: 720;
+      cursor: pointer;
+    }
+
+    .edit-supplement-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      padding: 14px;
+      border-radius: 18px;
+      background: #f4fbf8;
+      border: 1px solid #dcefe9;
+    }
+
+    .edit-supplement-summary div {
+      padding: 10px;
+      border-radius: 13px;
+      background: #fff;
+    }
+
+    .edit-supplement-summary span {
+      display: block;
+      color: var(--muted);
+      font-size: 9.5px;
+    }
+
+    .edit-supplement-summary strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
     }
 
     /* 喂养分析 */
@@ -6444,6 +6836,17 @@
           <button id="homeNextDateButton" type="button" aria-label="后一天">›</button>
         </div>
 
+        <section class="supplement-reminder-banner" id="supplementReminderBanner" hidden>
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 9V7a4 4 0 0 1 8 0v2M6 9h12v10H6z"></path><path d="M10 14h4"></path></svg>
+          </span>
+          <div>
+            <strong id="supplementReminderTitle">今天还没记录补剂</strong>
+            <small id="supplementReminderDetail">已到最晚提醒时间</small>
+          </div>
+          <button id="openSupplementReminderButton" type="button">去记录</button>
+        </section>
+
         <div class="home-day-stage" id="homeDayStage">
           <div class="home-day-pane" id="homeDayPaneCurrent">
         <section class="daily-summary-card">
@@ -6671,6 +7074,32 @@
             </svg>
           </span>
           <span>睡眠</span>
+        </button>
+        <button type="button" data-home-action="supplement" id="homeSupplementButton">
+          <span class="dock-icon supplement" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="dockSupplementOne" x1="13" y1="18" x2="38" y2="49" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8EE7CF"></stop>
+                  <stop offset="1" stop-color="#39B99C"></stop>
+                </linearGradient>
+                <linearGradient id="dockSupplementTwo" x1="30" y1="15" x2="52" y2="43" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFF6CA"></stop>
+                  <stop offset="1" stop-color="#FFD56F"></stop>
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-38 32 32)">
+                <rect x="14" y="18" width="36" height="28" rx="14" fill="url(#dockSupplementTwo)" stroke="#B8872E" stroke-width="2.2"></rect>
+                <path d="M14 32C14 24.3 20.3 18 28 18H32V46H28C20.3 46 14 39.7 14 32Z" fill="url(#dockSupplementOne)" stroke="#248B75" stroke-width="2.2" stroke-linejoin="round"></path>
+                <path d="M32 18V46" stroke="#248B75" stroke-width="2"></path>
+                <path d="M19.5 25.3C21.2 22.2 24.1 20.5 27.4 20.4" stroke="#FFF" stroke-width="2.3" stroke-linecap="round" opacity=".7"></path>
+              </g>
+              <path d="M50.2 13.5C50.2 17.8 48.2 20.1 45.7 20.1C43.2 20.1 41.2 17.9 41.2 14.9C41.2 11.9 44.4 8.8 47.2 6.5C47.7 10.1 50.2 10.9 50.2 13.5Z" fill="#69D5BC" stroke="#278E79" stroke-width="1.8" stroke-linejoin="round"></path>
+              <circle cx="52.1" cy="45.6" r="2.1" fill="#FFE29A"></circle>
+              <circle cx="11.6" cy="43.3" r="1.8" fill="#9AE8D5"></circle>
+            </svg>
+          </span>
+          <span>营养补剂</span>
         </button>
       </nav>
     </section>
@@ -7367,6 +7796,79 @@
       </div>
     </section>
 
+    <section class="view" id="supplementView" hidden>
+      <div class="scroll">
+        <button class="supplement-time-card" id="supplementTimeButton" type="button">
+          <span>补充时间</span>
+          <strong id="supplementTimeText"></strong>
+          <em aria-hidden="true">›</em>
+        </button>
+
+        <section class="supplement-form-card">
+          <div class="supplement-section-title">补剂类型</div>
+          <div class="supplement-type-grid" id="supplementTypeGrid" aria-label="补剂类型">
+            <button type="button" data-supplement-type="vitamin-ad">维生素AD</button>
+            <button type="button" data-supplement-type="vitamin-d3">维生素D3</button>
+            <button type="button" data-supplement-type="probiotic">益生菌</button>
+            <button type="button" data-supplement-type="calcium">钙</button>
+            <button type="button" data-supplement-type="zinc">锌</button>
+            <button type="button" data-supplement-type="iron">铁</button>
+            <button type="button" data-supplement-type="dha">DHA</button>
+            <button type="button" data-supplement-type="other">＋其他</button>
+          </div>
+
+          <label class="supplement-custom-field" id="supplementCustomField" hidden>
+            其他补剂名称
+            <input id="supplementCustomInput" type="text" maxlength="30" placeholder="例如：复合维生素">
+          </label>
+
+          <div class="supplement-dose-section" id="supplementDoseSection" hidden>
+            <div class="supplement-dose-head">
+              <span>剂量（可选）</span>
+              <small id="supplementUnitHint">常见单位</small>
+            </div>
+            <div class="supplement-dose-row">
+              <input id="supplementDoseInput" type="number" inputmode="decimal" min="0" max="999" step="0.1" placeholder="—" aria-label="补剂剂量">
+              <div class="supplement-unit-chips" id="supplementUnitChips"></div>
+            </div>
+          </div>
+
+          <label class="supplement-note-field">
+            备注（可选）
+            <textarea id="supplementNote" rows="2" maxlength="200" placeholder="品牌、剂型或宝宝反应"></textarea>
+          </label>
+        </section>
+
+        <section class="supplement-reminder-card">
+          <div class="supplement-reminder-head">
+            <div>
+              <strong>每日提醒</strong>
+              <small>到最晚时间还没记录时提醒</small>
+            </div>
+            <button class="supplement-toggle" id="supplementReminderToggle" type="button" aria-pressed="false"></button>
+          </div>
+          <div id="supplementReminderFields" hidden>
+            <div class="supplement-reminder-row">
+              <span>频率</span>
+              <b>每天一次</b>
+            </div>
+            <button class="supplement-reminder-row" id="supplementPlanTimeButton" type="button">
+              <span>计划服用时间</span>
+              <b id="supplementPlanTimeText">20:00 ›</b>
+            </button>
+            <button class="supplement-reminder-row" id="supplementDeadlineTimeButton" type="button">
+              <span>到几点还没吃就提醒</span>
+              <b id="supplementDeadlineTimeText">21:00 ›</b>
+            </button>
+            <button class="supplement-calendar-button" id="addSupplementCalendarButton" type="button">添加到系统日历</button>
+            <small class="supplement-reminder-note">应用关闭时不能可靠触发网页通知；添加到系统日历后由系统负责提醒。</small>
+          </div>
+        </section>
+
+        <button class="supplement-save-button" id="saveSupplementButton" type="button">保存补剂记录</button>
+      </div>
+    </section>
+
     <section class="view" id="analysisView" hidden>
       <div class="scroll">
         <div class="mini-segmented analysis-range" aria-label="分析时间范围">
@@ -7596,6 +8098,23 @@
             </label>
           </div>
 
+          <div id="editSupplementSection" hidden>
+            <div class="edit-supplement-summary">
+              <div>
+                <span>补剂类型</span>
+                <strong id="editSupplementType">—</strong>
+              </div>
+              <div>
+                <span>剂量</span>
+                <strong id="editSupplementDose">未填写</strong>
+              </div>
+            </div>
+            <label class="supplement-note-field">
+              备注（可选）
+              <textarea id="editSupplementNote" rows="3" maxlength="200" placeholder="品牌、剂型或宝宝反应"></textarea>
+            </label>
+          </div>
+
           <div id="editDiaperSection" hidden>
             <div class="diaper-type-grid edit-diaper-types">
               <button class="diaper-type-button" type="button" data-edit-diaper="wet" aria-pressed="false">
@@ -7718,6 +8237,16 @@
         resting: "安抚 / 睡着",
         crying: "哭闹较多"
       };
+      const SUPPLEMENT_TYPES = {
+        "vitamin-ad": { label: "维生素AD", units: ["滴", "粒", "IU"] },
+        "vitamin-d3": { label: "维生素D3", units: ["滴", "粒", "IU"] },
+        probiotic: { label: "益生菌", units: ["袋", "滴", "ml"] },
+        calcium: { label: "钙", units: ["ml", "mg", "袋"] },
+        zinc: { label: "锌", units: ["ml", "mg", "支"] },
+        iron: { label: "铁", units: ["ml", "mg", "滴"] },
+        dha: { label: "DHA", units: ["粒", "滴", "mg"] },
+        other: { label: "其他", units: ["粒", "滴", "袋", "ml", "mg", "g", "IU"] }
+      };
       const SIDE_LABELS = { left: "左侧", right: "右侧" };
       const CUE_LABELS = {
         satisfied: "满足放松",
@@ -7730,6 +8259,7 @@
       const DAILY_RECORDS_STORAGE_KEY = "feeding-record-daily-events-v1";
       const ACTIVE_SESSION_STORAGE_KEY = "feeding-record-active-session-v1";
       const SLEEP_SESSION_STORAGE_KEY = "feeding-record-sleep-session-v1";
+      const SUPPLEMENT_REMINDERS_STORAGE_KEY = "feeding-record-supplement-reminders-v1";
 
       function loadRealTopUpHistory() {
         try {
@@ -7880,6 +8410,35 @@
           );
         } catch (error) {
           // 本地存储不可用时，当前页面内仍可继续记录。
+        }
+      }
+
+      function loadSupplementReminders() {
+        try {
+          const raw = window.localStorage.getItem(SUPPLEMENT_REMINDERS_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed)
+            ? parsed.filter((item) =>
+              item &&
+              typeof item.type === "string" &&
+              /^\d{2}:\d{2}$/.test(item.planTime || "") &&
+              /^\d{2}:\d{2}$/.test(item.deadlineTime || "")
+            )
+            : [];
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function persistSupplementReminders() {
+        try {
+          window.localStorage.setItem(
+            SUPPLEMENT_REMINDERS_STORAGE_KEY,
+            JSON.stringify(state.supplementReminders || [])
+          );
+        } catch (error) {
+          // 本地存储不可用时，当前页面仍保留提醒设置。
         }
       }
 
@@ -8092,6 +8651,29 @@
         sleepSummaryBar: $("#sleepSummaryBar"),
         sleepSummaryEvents: $("#sleepSummaryEvents"),
         saveSleepSummaryButton: $("#saveSleepSummaryButton"),
+        supplementView: $("#supplementView"),
+        supplementTimeButton: $("#supplementTimeButton"),
+        supplementTimeText: $("#supplementTimeText"),
+        supplementTypeButtons: $$("[data-supplement-type]"),
+        supplementCustomField: $("#supplementCustomField"),
+        supplementCustomInput: $("#supplementCustomInput"),
+        supplementDoseSection: $("#supplementDoseSection"),
+        supplementUnitHint: $("#supplementUnitHint"),
+        supplementDoseInput: $("#supplementDoseInput"),
+        supplementUnitChips: $("#supplementUnitChips"),
+        supplementNote: $("#supplementNote"),
+        supplementReminderToggle: $("#supplementReminderToggle"),
+        supplementReminderFields: $("#supplementReminderFields"),
+        supplementPlanTimeButton: $("#supplementPlanTimeButton"),
+        supplementPlanTimeText: $("#supplementPlanTimeText"),
+        supplementDeadlineTimeButton: $("#supplementDeadlineTimeButton"),
+        supplementDeadlineTimeText: $("#supplementDeadlineTimeText"),
+        addSupplementCalendarButton: $("#addSupplementCalendarButton"),
+        saveSupplementButton: $("#saveSupplementButton"),
+        supplementReminderBanner: $("#supplementReminderBanner"),
+        supplementReminderTitle: $("#supplementReminderTitle"),
+        supplementReminderDetail: $("#supplementReminderDetail"),
+        openSupplementReminderButton: $("#openSupplementReminderButton"),
         bottlePageHeading: $("#bottlePageHeading"),
         bottlePageSubtitle: $("#bottlePageSubtitle"),
         formulaEstimateEntry: $("#formulaEstimateEntry"),
@@ -8181,6 +8763,10 @@
         editSleepBar: $("#editSleepBar"),
         editSleepEvents: $("#editSleepEvents"),
         editSleepNote: $("#editSleepNote"),
+        editSupplementSection: $("#editSupplementSection"),
+        editSupplementType: $("#editSupplementType"),
+        editSupplementDose: $("#editSupplementDose"),
+        editSupplementNote: $("#editSupplementNote"),
         editDiaperSection: $("#editDiaperSection"),
         editDiaperButtons: $$("[data-edit-diaper]"),
         editPoopTagSection: $("#editPoopTagSection"),
@@ -8364,6 +8950,18 @@
         sleepManualEndAt: null,
         sleepManualNote: "",
         sleepSummary: null,
+        supplementType: null,
+        supplementCustomType: "",
+        supplementDose: "",
+        supplementUnit: null,
+        supplementAt: Date.now(),
+        supplementNote: "",
+        supplementReminderEnabled: false,
+        supplementPlanTime: "20:00",
+        supplementDeadlineTime: "21:00",
+        supplementReminders: loadSupplementReminders(),
+        supplementReminderPrefill: null,
+        lastSupplementReminderCheck: 0,
         history: loadRealTopUpHistory(),
         toastTimer: null
       };
@@ -8514,6 +9112,7 @@
         formula: { label: "奶粉", icon: "奶" },
         diaper: { label: "换尿布", icon: "布" },
         sleep: { label: "睡眠", icon: "眠" },
+        supplement: { label: "营养补剂", icon: "补" },
         pee: { label: "尿尿", icon: "尿" },
         poop: { label: "便便", icon: "便" }
       };
@@ -8537,6 +9136,7 @@
         formula: dockRecordIcon(".home-dock .dock-icon.formula", { stroke: "#B86224", width: 2.2 }),
         diaper: dockRecordIcon(".home-dock .dock-icon.diaper", { stroke: "#2E8BBC", width: 2.2 }),
         sleep: dockRecordIcon(".home-dock .dock-icon.sleep"),
+        supplement: dockRecordIcon(".home-dock .dock-icon.supplement"),
         pee: dockRecordIcon(".home-dock .dock-icon.diaper", { stroke: "#2E8BBC", width: 2.2 }),
         poop: dockRecordIcon(".home-dock .dock-icon.diaper", { stroke: "#2E8BBC", width: 2.2 })
       };
@@ -8603,6 +9203,9 @@
       }
 
       function describeRecord(record) {
+        if (record.type === "supplement") {
+          return recordPrimaryDetail(record);
+        }
         if (record.type === "sleep") {
           const sleepSec = Number(record.sleepSec) || 0;
           const sootheSec = Number(record.sootheSec) || 0;
@@ -8651,6 +9254,15 @@
       }
 
       function recordPrimaryDetail(record) {
+        if (record.type === "supplement") {
+          const label = record.supplementType === "other"
+            ? record.supplementCustomType || "其他补剂"
+            : (SUPPLEMENT_TYPES[record.supplementType]?.label || "营养补剂");
+          const dose = Number(record.dose);
+          return Number.isFinite(dose) && dose > 0 && record.unit
+            ? `${label} · ${dose}${record.unit}`
+            : label;
+        }
         if (record.type === "sleep") {
           const sleepSec = Number(record.sleepSec) || 0;
           const sootheSec = Number(record.sootheSec) || 0;
@@ -8715,6 +9327,7 @@
           parts.push(`${formatClock(record.at)}–${formatClock(endedAt)}`);
           if (record.note) parts.push(`备注：${record.note}`);
         }
+        if (record.type === "supplement" && record.note) parts.push(`备注：${record.note}`);
         return parts.join(" · ");
       }
 
@@ -9068,6 +9681,7 @@
         elements.homeNextDateButton.disabled = state.selectedDate >= todayKey;
         elements.homeSleepButton.classList.toggle("has-active", Boolean(state.sleepSession));
         elements.homeView.classList.toggle("has-active-feed", Boolean(state.activeSide));
+        renderSupplementReminderBanner();
         renderActiveFeedFloat();
         renderActiveSleepFloat();
 
@@ -9610,6 +10224,281 @@
         showToast("已保存睡眠记录");
       }
 
+      function getSupplementTypeLabel(type, custom = "") {
+        if (type === "other") return custom.trim() || "其他补剂";
+        return SUPPLEMENT_TYPES[type]?.label || "营养补剂";
+      }
+
+      function getSupplementReminderKey(type, custom = "") {
+        return type === "other"
+          ? `other:${custom.trim().toLowerCase()}`
+          : type;
+      }
+
+      function getSupplementReminder(type, custom = "") {
+        const key = getSupplementReminderKey(type, custom);
+        return state.supplementReminders.find((item) =>
+          getSupplementReminderKey(item.type, item.customType || "") === key
+        ) || null;
+      }
+
+      function formatSupplementClock(timestamp) {
+        const date = new Date(timestamp);
+        return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+      }
+
+      function parseSupplementTimeToday(value) {
+        const [hours, minutes] = String(value || "20:00").split(":").map(Number);
+        const date = new Date();
+        date.setHours(hours, minutes, 0, 0);
+        return date.getTime();
+      }
+
+      function renderSupplementUnits() {
+        elements.supplementUnitChips.replaceChildren();
+        if (!state.supplementType) return;
+        const units = SUPPLEMENT_TYPES[state.supplementType]?.units || [];
+        if (!units.includes(state.supplementUnit)) state.supplementUnit = units[0] || null;
+        units.forEach((unit) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = unit;
+          button.classList.toggle("is-selected", unit === state.supplementUnit);
+          button.addEventListener("click", () => {
+            state.supplementUnit = unit;
+            renderSupplementForm();
+          });
+          elements.supplementUnitChips.appendChild(button);
+        });
+      }
+
+      function renderSupplementForm() {
+        elements.supplementTimeText.textContent = formatPickerButtonTime(state.supplementAt);
+        elements.supplementTypeButtons.forEach((button) => {
+          const selected = button.dataset.supplementType === state.supplementType;
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        elements.supplementCustomField.hidden = state.supplementType !== "other";
+        elements.supplementCustomInput.value = state.supplementCustomType;
+        elements.supplementDoseSection.hidden = !state.supplementType;
+        elements.supplementDoseInput.value = state.supplementDose;
+        elements.supplementNote.value = state.supplementNote;
+        if (state.supplementType) {
+          elements.supplementUnitHint.textContent =
+            `${getSupplementTypeLabel(state.supplementType, state.supplementCustomType)}常见单位`;
+          renderSupplementUnits();
+        } else {
+          elements.supplementUnitChips.replaceChildren();
+        }
+        elements.supplementReminderToggle.setAttribute(
+          "aria-pressed",
+          String(state.supplementReminderEnabled)
+        );
+        elements.supplementReminderFields.hidden = !state.supplementReminderEnabled;
+        elements.supplementPlanTimeText.textContent = `${state.supplementPlanTime} ›`;
+        elements.supplementDeadlineTimeText.textContent = `${state.supplementDeadlineTime} ›`;
+      }
+
+      function applySupplementReminderFields(type, custom = "") {
+        const reminder = type ? getSupplementReminder(type, custom) : null;
+        state.supplementReminderEnabled = Boolean(reminder);
+        state.supplementPlanTime = reminder?.planTime || "20:00";
+        state.supplementDeadlineTime = reminder?.deadlineTime || "21:00";
+      }
+
+      function selectSupplementType(type) {
+        state.supplementType = type;
+        if (type !== "other") state.supplementCustomType = "";
+        state.supplementUnit = SUPPLEMENT_TYPES[type]?.units?.[0] || null;
+        applySupplementReminderFields(type, state.supplementCustomType);
+        renderSupplementForm();
+      }
+
+      function initializeSupplementForm(prefillType = null) {
+        state.supplementAt = roundToMinute(Date.now());
+        state.supplementType = null;
+        state.supplementCustomType = "";
+        state.supplementDose = "";
+        state.supplementUnit = null;
+        state.supplementNote = "";
+        if (prefillType && SUPPLEMENT_TYPES[prefillType]) {
+          selectSupplementType(prefillType);
+        } else {
+          applySupplementReminderFields(null);
+          renderSupplementForm();
+        }
+      }
+
+      function openSupplement(prefillType = null) {
+        initializeSupplementForm(prefillType);
+        renderSupplementForm();
+        showView("supplement");
+      }
+
+      function openSupplementTimeOfDayPicker(title, currentValue, callback) {
+        const date = new Date();
+        const [hours, minutes] = currentValue.split(":").map(Number);
+        date.setHours(hours, minutes, 0, 0);
+        const min = new Date(date);
+        min.setHours(0, 0, 0, 0);
+        const max = new Date(date);
+        max.setHours(23, 59, 0, 0);
+        openTimePicker(
+          title,
+          date.getTime(),
+          (timestamp) => callback(formatSupplementClock(timestamp)),
+          {
+            minTimestamp: min.getTime(),
+            maxTimestamp: max.getTime()
+          }
+        );
+      }
+
+      function saveSupplementReminderFromForm() {
+        if (!state.supplementType) return;
+        const custom = state.supplementCustomType.trim();
+        const key = getSupplementReminderKey(state.supplementType, custom);
+        const rest = state.supplementReminders.filter((item) =>
+          getSupplementReminderKey(item.type, item.customType || "") !== key
+        );
+        if (state.supplementReminderEnabled) {
+          rest.push({
+            id: `supplement-reminder-${Date.now()}`,
+            type: state.supplementType,
+            customType: custom,
+            label: getSupplementTypeLabel(state.supplementType, custom),
+            planTime: state.supplementPlanTime,
+            deadlineTime: state.supplementDeadlineTime,
+            enabled: true
+          });
+        }
+        state.supplementReminders = rest;
+        persistSupplementReminders();
+      }
+
+      function saveSupplementRecord() {
+        if (!state.supplementType) {
+          showToast("请选择补剂类型");
+          return;
+        }
+        const custom = state.supplementCustomType.trim();
+        if (state.supplementType === "other" && !custom) {
+          showToast("请填写其他补剂名称");
+          elements.supplementCustomInput.focus();
+          return;
+        }
+        const doseRaw = String(state.supplementDose || "").trim();
+        const dose = doseRaw === "" ? null : Number(doseRaw);
+        if (doseRaw !== "" && (!Number.isFinite(dose) || dose <= 0 || dose > 999)) {
+          showToast("剂量请填写 0–999 之间的数值");
+          return;
+        }
+        const timestamp = state.supplementAt || roundToMinute(Date.now());
+        addDailyRecord({
+          type: "supplement",
+          at: timestamp,
+          supplementType: state.supplementType,
+          supplementCustomType: custom,
+          dose: dose !== null ? Math.round(dose * 10) / 10 : null,
+          unit: dose !== null ? state.supplementUnit : null,
+          note: state.supplementNote.trim()
+        });
+        saveSupplementReminderFromForm();
+        renderHome();
+        showView("home");
+        showToast(`已记录${getSupplementTypeLabel(state.supplementType, custom)}`);
+      }
+
+      function isSupplementTakenToday(reminder, nowTimestamp = Date.now()) {
+        const today = localDateKey(nowTimestamp);
+        const key = getSupplementReminderKey(reminder.type, reminder.customType || "");
+        return state.records.some((record) =>
+          record.type === "supplement" &&
+          localDateKey(record.at) === today &&
+          getSupplementReminderKey(record.supplementType, record.supplementCustomType || "") === key
+        );
+      }
+
+      function getDueSupplementReminders(nowTimestamp = Date.now()) {
+        const date = new Date(nowTimestamp);
+        const minutes = date.getHours() * 60 + date.getMinutes();
+        return state.supplementReminders
+          .filter((reminder) => {
+            const [hours, mins] = reminder.deadlineTime.split(":").map(Number);
+            return reminder.enabled !== false &&
+              minutes >= hours * 60 + mins &&
+              !isSupplementTakenToday(reminder, nowTimestamp);
+          })
+          .sort((a, b) => a.deadlineTime.localeCompare(b.deadlineTime));
+      }
+
+      function renderSupplementReminderBanner() {
+        const today = localDateKey(Date.now());
+        const due = state.selectedDate === today ? getDueSupplementReminders() : [];
+        const reminder = due[0];
+        elements.supplementReminderBanner.hidden = !reminder;
+        if (!reminder) {
+          state.supplementReminderPrefill = null;
+          return;
+        }
+        state.supplementReminderPrefill = reminder.type;
+        elements.supplementReminderTitle.textContent = `${reminder.label} 今天还没记录`;
+        elements.supplementReminderDetail.textContent =
+          `最晚提醒时间 ${reminder.deadlineTime}` +
+          (due.length > 1 ? ` · 另有 ${due.length - 1} 项` : "");
+      }
+
+      function downloadSupplementCalendarReminder() {
+        if (!state.supplementReminderEnabled || !state.supplementType) {
+          showToast("请先开启每日提醒");
+          return;
+        }
+        const custom = state.supplementCustomType.trim();
+        if (state.supplementType === "other" && !custom) {
+          showToast("请先填写其他补剂名称");
+          return;
+        }
+        const label = getSupplementTypeLabel(state.supplementType, custom);
+        const now = new Date();
+        const [hours, minutes] = state.supplementDeadlineTime.split(":").map(Number);
+        const start = new Date(now);
+        start.setHours(hours, minutes, 0, 0);
+        if (start <= now) start.setDate(start.getDate() + 1);
+        const pad = (value) => String(value).padStart(2, "0");
+        const stamp = `${start.getFullYear()}${pad(start.getMonth() + 1)}${pad(start.getDate())}T${pad(start.getHours())}${pad(start.getMinutes())}00`;
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Baby Feeding Log//Supplement Reminder//CN",
+          "CALSCALE:GREGORIAN",
+          "BEGIN:VEVENT",
+          `UID:${Date.now()}@baby-feeding-log`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART:${stamp}`,
+          "RRULE:FREQ=DAILY",
+          `SUMMARY:服用${label}`,
+          "DESCRIPTION:如果今天已经服用，请忽略这条提醒。",
+          "BEGIN:VALARM",
+          "ACTION:DISPLAY",
+          `DESCRIPTION:今天还没有记录${label}`,
+          "TRIGGER:PT0M",
+          "END:VALARM",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${label}-每日提醒.ics`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("已生成系统日历提醒");
+      }
+
       function formatDateTimeLocal(timestamp) {
         const date = new Date(timestamp);
         const pad = (value) => String(value).padStart(2, "0");
@@ -9769,11 +10658,13 @@
         const isDirect = record.type === "breast-direct";
         const isDiaper = record.type === "diaper" || record.type === "pee" || record.type === "poop";
         const isSleep = record.type === "sleep";
+        const isSupplement = record.type === "supplement";
         const detailTitle = isDiaper ? "换尿布" : meta.label;
-        elements.editRecordTimeField.hidden = isSleep;
+        elements.editRecordTimeField.hidden = isSleep || isSupplement;
         elements.editAmountSection.hidden = !isAmount;
         elements.editDirectSection.hidden = !isDirect;
         elements.editSleepSection.hidden = !isSleep;
+        elements.editSupplementSection.hidden = !isSupplement;
         elements.editDiaperSection.hidden = !isDiaper;
 
         if (isAmount) {
@@ -9829,6 +10720,18 @@
           );
           elements.editSleepNote.value = record.note || "";
         }
+        if (isSupplement) {
+          elements.editSupplementType.textContent = getSupplementTypeLabel(
+            record.supplementType,
+            record.supplementCustomType || ""
+          );
+          const dose = Number(record.dose);
+          elements.editSupplementDose.textContent =
+            Number.isFinite(dose) && dose > 0 && record.unit
+              ? `${dose}${record.unit}`
+              : "未填写";
+          elements.editSupplementNote.value = record.note || "";
+        }
         showView("edit-record");
         elements.pageTitle.textContent = detailTitle;
         if (isDirect) syncEditDurationWheels();
@@ -9853,6 +10756,15 @@
           renderHome();
           showView("home");
           showToast("睡眠记录已更新");
+          return;
+        }
+
+        if (record.type === "supplement") {
+          record.note = elements.editSupplementNote.value.trim();
+          persistDailyRecords();
+          renderHome();
+          showView("home");
+          showToast("补剂记录已更新");
           return;
         }
 
@@ -13202,6 +14114,7 @@
         elements.diaperView.hidden = view !== "diaper";
         elements.sleepView.hidden = view !== "sleep";
         elements.sleepSummaryView.hidden = view !== "sleep-summary";
+        elements.supplementView.hidden = view !== "supplement";
         elements.analysisView.hidden = view !== "analysis";
         elements.editRecordView.hidden = view !== "edit-record";
         elements.todayView.hidden = view !== "today";
@@ -13213,7 +14126,7 @@
         elements.deleteRecordButton.hidden = view !== "edit-record";
         elements.lastFeedText.hidden =
           view === "home" || view === "diaper" || view === "analysis" ||
-          view === "sleep" || view === "sleep-summary";
+          view === "sleep" || view === "sleep-summary" || view === "supplement";
 
         if (view === "home") {
           elements.pageTitle.textContent = "喂奶记录";
@@ -13247,6 +14160,9 @@
         } else if (view === "sleep-summary") {
           elements.pageTitle.textContent = "睡眠总结";
           elements.lastFeedText.textContent = "";
+        } else if (view === "supplement") {
+          elements.pageTitle.textContent = "营养补剂";
+          elements.lastFeedText.textContent = "";
         } else if (view === "analysis") {
           elements.pageTitle.textContent = "喂养分析";
           elements.lastFeedText.textContent = "";
@@ -13271,6 +14187,7 @@
           diaper: elements.diaperView,
           sleep: elements.sleepView,
           "sleep-summary": elements.sleepSummaryView,
+          supplement: elements.supplementView,
           analysis: elements.analysisView,
           "edit-record": elements.editRecordView,
           today: elements.todayView,
@@ -13422,6 +14339,8 @@
             openDiaperEntry();
           } else if (action === "sleep") {
             openSleep();
+          } else if (action === "supplement") {
+            openSupplement();
           } else if (action === "analysis") {
             openAnalysis();
           }
@@ -13871,6 +14790,73 @@
         showView("home");
         showToast("睡眠记录已保存");
       });
+      elements.supplementTypeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          selectSupplementType(button.dataset.supplementType);
+        });
+      });
+      elements.supplementCustomInput.addEventListener("input", () => {
+        state.supplementCustomType = elements.supplementCustomInput.value;
+        if (state.supplementType === "other") {
+          applySupplementReminderFields("other", state.supplementCustomType);
+          renderSupplementForm();
+          elements.supplementCustomInput.focus();
+        }
+      });
+      elements.supplementDoseInput.addEventListener("input", () => {
+        state.supplementDose = elements.supplementDoseInput.value;
+      });
+      elements.supplementNote.addEventListener("input", () => {
+        state.supplementNote = elements.supplementNote.value;
+      });
+      elements.supplementTimeButton.addEventListener("click", () => {
+        const nowMax = roundToMinute(Date.now());
+        openTimePicker(
+          "补剂补充时间",
+          state.supplementAt || nowMax,
+          (timestamp) => {
+            state.supplementAt = timestamp;
+            renderSupplementForm();
+          },
+          { maxTimestamp: nowMax }
+        );
+      });
+      elements.supplementReminderToggle.addEventListener("click", () => {
+        if (!state.supplementType) {
+          showToast("请先选择补剂类型");
+          return;
+        }
+        state.supplementReminderEnabled = !state.supplementReminderEnabled;
+        renderSupplementForm();
+      });
+      elements.supplementPlanTimeButton.addEventListener("click", () => {
+        openSupplementTimeOfDayPicker(
+          "计划服用时间",
+          state.supplementPlanTime,
+          (value) => {
+            state.supplementPlanTime = value;
+            renderSupplementForm();
+          }
+        );
+      });
+      elements.supplementDeadlineTimeButton.addEventListener("click", () => {
+        openSupplementTimeOfDayPicker(
+          "最晚提醒时间",
+          state.supplementDeadlineTime,
+          (value) => {
+            state.supplementDeadlineTime = value;
+            renderSupplementForm();
+          }
+        );
+      });
+      elements.addSupplementCalendarButton.addEventListener(
+        "click",
+        downloadSupplementCalendarReminder
+      );
+      elements.saveSupplementButton.addEventListener("click", saveSupplementRecord);
+      elements.openSupplementReminderButton.addEventListener("click", () => {
+        openSupplement(state.supplementReminderPrefill);
+      });
       bindAmountSlider(elements.editAmountInput, elements.editAmountSlider);
       elements.editFeedStateButtons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -13934,7 +14920,8 @@
         } else if (
           state.view === "timer" || state.view === "bottle" || state.view === "diaper" ||
           state.view === "sleep" || state.view === "sleep-summary" ||
-          state.view === "analysis" || state.view === "edit-record" || state.view === "today"
+          state.view === "supplement" || state.view === "analysis" ||
+          state.view === "edit-record" || state.view === "today"
         ) {
           if (state.view === "sleep-summary") state.sleepSummary = null;
           renderHome();
@@ -14088,6 +15075,14 @@
         }
         if (state.view === "home" && state.sleepSession) {
           renderActiveSleepFloat();
+        }
+        if (
+          state.view === "home" &&
+          state.supplementReminders.length &&
+          Date.now() - state.lastSupplementReminderCheck >= 30000
+        ) {
+          state.lastSupplementReminderCheck = Date.now();
+          renderSupplementReminderBanner();
         }
         if (state.activeSide && !state.paused) {
           accumulateCurrent();
