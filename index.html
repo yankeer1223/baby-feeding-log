@@ -4490,6 +4490,67 @@
       font-size: 9.5px;
     }
 
+    #editSleepEvents {
+      position: static;
+      margin-top: 10px;
+      padding-left: 0;
+    }
+
+    #editSleepEvents:before {
+      display: none;
+    }
+
+    .edit-sleep-time-row {
+      min-height: 45px;
+      border-bottom: 1px solid #eee6f1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .edit-sleep-time-row:last-child {
+      border-bottom: 0;
+    }
+
+    .edit-sleep-time-row strong {
+      color: #322b35;
+      font-size: 11.5px;
+      font-weight: 680;
+    }
+
+    .edit-sleep-time-pick {
+      min-width: 82px;
+      height: 34px;
+      padding: 0 10px 0 12px;
+      border: 1px solid #e4dce9;
+      border-radius: 11px;
+      color: #302933;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .edit-sleep-time-pick:focus-visible {
+      outline: 2px solid rgba(111, 90, 190, 0.26);
+      outline-offset: 2px;
+    }
+
+    .edit-sleep-time-pick b {
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edit-sleep-time-pick em {
+      color: #bfb3ba;
+      font-size: 18px;
+      font-style: normal;
+      line-height: 1;
+    }
+
     .sleep-manual-card {
       padding: 6px 15px;
       border-radius: 22px;
@@ -7948,7 +8009,7 @@
           </label>
         </section>
 
-        <section class="supplement-reminder-card">
+        <section class="supplement-reminder-card" id="supplementReminderCard">
           <div class="supplement-reminder-head">
             <div>
               <strong>每日提醒</strong>
@@ -7975,6 +8036,9 @@
         </section>
 
         <button class="supplement-save-button" id="saveSupplementButton" type="button">保存补剂记录</button>
+      </div>
+      <div class="cta-dock" id="supplementEditDock" hidden>
+        <button class="primary-button" id="saveSupplementEditButton" type="button">保存修改</button>
       </div>
     </section>
 
@@ -8784,6 +8848,7 @@
         supplementDoseScroll: $("#supplementDoseScroll"),
         supplementUnitChips: $("#supplementUnitChips"),
         supplementNote: $("#supplementNote"),
+        supplementReminderCard: $("#supplementReminderCard"),
         supplementReminderToggle: $("#supplementReminderToggle"),
         supplementReminderFields: $("#supplementReminderFields"),
         supplementPlanTimeButton: $("#supplementPlanTimeButton"),
@@ -8792,6 +8857,8 @@
         supplementDeadlineTimeText: $("#supplementDeadlineTimeText"),
         addSupplementCalendarButton: $("#addSupplementCalendarButton"),
         saveSupplementButton: $("#saveSupplementButton"),
+        supplementEditDock: $("#supplementEditDock"),
+        saveSupplementEditButton: $("#saveSupplementEditButton"),
         supplementReminderBanner: $("#supplementReminderBanner"),
         supplementReminderTitle: $("#supplementReminderTitle"),
         supplementReminderDetail: $("#supplementReminderDetail"),
@@ -9057,6 +9124,7 @@
         editDirectLeftMin: 0,
         editDirectRightMin: 0,
         editSideDurationsDirty: false,
+        editSleepEvents: [],
         editFeedCue: null,
         editDiaperWet: false,
         editDiaperDirty: false,
@@ -10722,6 +10790,7 @@
       }
 
       function initializeSupplementForm(prefillType = null) {
+        state.editingRecordId = null;
         state.supplementAt = roundToMinute(Date.now());
         state.supplementType = null;
         state.supplementCustomType = "";
@@ -10740,8 +10809,27 @@
 
       function openSupplement(prefillType = null) {
         initializeSupplementForm(prefillType);
-        renderSupplementForm();
         showView("supplement");
+        renderSupplementForm();
+      }
+
+      function openSupplementEditor(record) {
+        initializeSupplementForm();
+        const type = SUPPLEMENT_TYPES[record.supplementType] ? record.supplementType : "other";
+        const units = SUPPLEMENT_TYPES[type]?.units || [];
+        const dose = normalizeSupplementDose(record.dose);
+        const unit = units.includes(record.unit) ? record.unit : units[0] || null;
+        state.editingRecordId = record.id;
+        state.supplementAt = Number(record.at) || roundToMinute(Date.now());
+        state.supplementType = type;
+        state.supplementCustomType = type === "other" ? record.supplementCustomType || "" : "";
+        state.supplementUnit = unit;
+        state.supplementDose = dose ?? SUPPLEMENT_DOSE_DEFAULT;
+        state.supplementDoseEnabled = dose !== null;
+        state.supplementDoseHistoryKey = getSupplementReminderKey(type, state.supplementCustomType);
+        state.supplementNote = record.note || "";
+        showView("supplement");
+        renderSupplementForm();
       }
 
       function openSupplementTimeOfDayPicker(title, currentValue, callback) {
@@ -10786,6 +10874,7 @@
       }
 
       function saveSupplementRecord() {
+        syncDailyRecordsFromStorage({ render: false });
         if (!state.supplementType) {
           showToast("请选择补剂类型");
           return;
@@ -10805,15 +10894,30 @@
           }
         }
         const timestamp = state.supplementAt || roundToMinute(Date.now());
-        addDailyRecord({
-          type: "supplement",
+        const payload = {
           at: timestamp,
           supplementType: state.supplementType,
           supplementCustomType: custom,
           dose,
           unit: dose !== null ? state.supplementUnit : null,
           note: state.supplementNote.trim()
-        });
+        };
+        if (state.editingRecordId) {
+          const record = state.records.find((item) => item.id === state.editingRecordId);
+          if (!record || record.type !== "supplement") {
+            showToast("这条记录已不存在");
+            return;
+          }
+          Object.assign(record, payload);
+          state.editingRecordId = null;
+          state.selectedDate = localDateKey(timestamp);
+          persistDailyRecords();
+          renderHome();
+          showView("home");
+          showToast("补剂记录已更新");
+          return;
+        }
+        addDailyRecord({ type: "supplement", ...payload });
         saveSupplementReminderFromForm();
         renderHome();
         showView("home");
@@ -11051,12 +11155,115 @@
         });
       }
 
+      function getEditableSleepEvents(record) {
+        const allowed = new Set(["soothe", "sleep", "wake-resume", "end"]);
+        const events = (record.events || [])
+          .filter((event) =>
+            event &&
+            allowed.has(event.state) &&
+            Number.isFinite(Number(event.at))
+          )
+          .map((event) => ({ state: event.state, at: Number(event.at) }))
+          .sort((a, b) => a.at - b.at);
+        if (events.length) return events;
+        const startedAt = Number(record.at) || Date.now();
+        const endedAt = Number(record.endedAt) || startedAt + Math.max(0, Number(record.totalSec) || 0) * 1000;
+        const fallback = [{ state: "soothe", at: startedAt }];
+        if (Number(record.sleepSec) > 0) {
+          fallback.push({
+            state: "sleep",
+            at: Math.min(
+              endedAt,
+              startedAt + Math.max(0, Number(record.sootheSec) || 0) * 1000
+            )
+          });
+        }
+        fallback.push({ state: "end", at: Math.max(startedAt, endedAt) });
+        return fallback;
+      }
+
+      function openEditSleepEventPicker(index) {
+        const events = state.editSleepEvents;
+        const event = events[index];
+        if (!event) return;
+        const previous = events[index - 1] || null;
+        const next = events[index + 1] || null;
+        const nowMax = roundToMinute(Date.now());
+        openTimePicker(
+          `${sleepEventLabel(event.state)}时间`,
+          event.at,
+          (timestamp) => {
+            const current = state.editSleepEvents[index];
+            if (!current) return;
+            current.at = timestamp;
+            renderEditSleepForm();
+          },
+          {
+            minTimestamp: previous ? previous.at : undefined,
+            maxTimestamp: next ? next.at : nowMax
+          }
+        );
+      }
+
+      function renderEditSleepForm() {
+        const events = state.editSleepEvents;
+        if (!events.length) return;
+        const startedAt = events[0].at;
+        const endedAt = events[events.length - 1].at;
+        const stats = calculateSleepStats({ events }, endedAt);
+        elements.editSleepRange.textContent =
+          `${formatClock(startedAt)}–${formatClock(endedAt)}`;
+        elements.editSleepSootheValue.textContent =
+          formatSleepPreciseDuration(stats.sootheSec);
+        elements.editSleepAsleepValue.textContent =
+          formatSleepPreciseDuration(stats.sleepSec);
+        elements.editSleepDurationValue.textContent =
+          formatSleepPreciseDuration(getSleepDisplayTotal(stats));
+        elements.editSleepOutcome.textContent =
+          stats.sleepSec > 0 ? "已睡着" : "未睡着";
+        renderSleepProcess(
+          elements.editSleepBar,
+          document.createElement("div"),
+          elements.editSleepTotal,
+          events,
+          endedAt
+        );
+        elements.editSleepEvents.replaceChildren();
+        events.forEach((event, index) => {
+          const row = document.createElement("div");
+          row.className = "edit-sleep-time-row";
+          const label = document.createElement("strong");
+          label.textContent = sleepEventLabel(event.state);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "edit-sleep-time-pick";
+          button.setAttribute(
+            "aria-label",
+            `${sleepEventLabel(event.state)}，当前 ${formatClock(event.at)}，点击修改`
+          );
+          const time = document.createElement("b");
+          time.textContent = formatClock(event.at);
+          const chevron = document.createElement("em");
+          chevron.textContent = "›";
+          chevron.setAttribute("aria-hidden", "true");
+          button.append(time, chevron);
+          button.addEventListener("click", () => openEditSleepEventPicker(index));
+          row.append(label, button);
+          elements.editSleepEvents.appendChild(row);
+        });
+      }
+
       function openRecordEditor(recordId) {
         const record = state.records.find((item) => item.id === recordId);
         if (!record) {
           showToast("没有找到这条记录");
           return;
         }
+        if (record.type === "supplement") {
+          openSupplementEditor(record);
+          return;
+        }
+        state.editSleepEvents = [];
         state.editingRecordId = recordId;
         const meta = RECORD_META[record.type] || { label: "记录" };
         elements.editRecordKicker.textContent = meta.label;
@@ -11068,13 +11275,12 @@
         const isDirect = record.type === "breast-direct";
         const isDiaper = record.type === "diaper" || record.type === "pee" || record.type === "poop";
         const isSleep = record.type === "sleep";
-        const isSupplement = record.type === "supplement";
         const detailTitle = isDiaper ? "换尿布" : meta.label;
-        elements.editRecordTimeField.hidden = isSleep || isSupplement;
+        elements.editRecordTimeField.hidden = isSleep;
         elements.editAmountSection.hidden = !isAmount;
         elements.editDirectSection.hidden = !isDirect;
         elements.editSleepSection.hidden = !isSleep;
-        elements.editSupplementSection.hidden = !isSupplement;
+        elements.editSupplementSection.hidden = true;
         elements.editDiaperSection.hidden = !isDiaper;
 
         if (isAmount) {
@@ -11109,38 +11315,9 @@
           renderEditDiaperForm();
         }
         if (isSleep) {
-          const endedAt = Number(record.endedAt) || record.at;
-          const stats = calculateSleepStats({ events: record.events || [] }, endedAt);
-          elements.editSleepRange.textContent =
-            `${formatClock(record.at)}–${formatClock(endedAt)}`;
-          elements.editSleepSootheValue.textContent =
-            formatSleepPreciseDuration(stats.sootheSec);
-          elements.editSleepAsleepValue.textContent =
-            formatSleepPreciseDuration(stats.sleepSec);
-          elements.editSleepDurationValue.textContent =
-            formatSleepPreciseDuration(getSleepDisplayTotal(stats));
-          elements.editSleepOutcome.textContent =
-            stats.sleepSec > 0 ? "已睡着" : "未睡着";
-          renderSleepProcess(
-            elements.editSleepBar,
-            elements.editSleepEvents,
-            elements.editSleepTotal,
-            record.events || [],
-            endedAt
-          );
+          state.editSleepEvents = getEditableSleepEvents(record);
+          renderEditSleepForm();
           elements.editSleepNote.value = record.note || "";
-        }
-        if (isSupplement) {
-          elements.editSupplementType.textContent = getSupplementTypeLabel(
-            record.supplementType,
-            record.supplementCustomType || ""
-          );
-          const dose = Number(record.dose);
-          elements.editSupplementDose.textContent =
-            Number.isFinite(dose) && dose > 0 && record.unit
-              ? `${dose}${record.unit}`
-              : "未填写";
-          elements.editSupplementNote.value = record.note || "";
         }
         showView("edit-record");
         elements.pageTitle.textContent = detailTitle;
@@ -11161,8 +11338,37 @@
         }
 
         if (record.type === "sleep") {
+          const events = state.editSleepEvents
+            .map((event) => ({ state: event.state, at: Number(event.at) }))
+            .filter((event) =>
+              event &&
+              ["soothe", "sleep", "wake-resume", "end"].includes(event.state) &&
+              Number.isFinite(event.at)
+            );
+          if (events.length < 2 || events[events.length - 1].state !== "end") {
+            showToast("睡眠记录缺少开始或结束时间");
+            return;
+          }
+          for (let index = 1; index < events.length; index += 1) {
+            if (events[index].at < events[index - 1].at) {
+              showToast("请让每个状态按时间先后排列");
+              return;
+            }
+          }
+          const endedAt = events[events.length - 1].at;
+          const stats = calculateSleepStats({ events }, endedAt);
+          record.at = events[0].at;
+          record.endedAt = endedAt;
+          record.events = events;
+          record.sleepSec = stats.sleepSec;
+          record.sootheSec = stats.sootheSec;
+          record.totalSec = stats.totalSec;
+          record.outcome = stats.slept ? "slept" : "not-slept";
           record.note = elements.editSleepNote.value.trim();
           persistDailyRecords();
+          state.editingRecordId = null;
+          state.editSleepEvents = [];
+          state.selectedDate = localDateKey(record.at);
           renderHome();
           showView("home");
           showToast("睡眠记录已更新");
@@ -11295,6 +11501,7 @@
         state.records = state.records.filter((item) => item.id !== state.editingRecordId);
         persistDailyRecords({ allowRemoval: true });
         state.editingRecordId = null;
+        state.editSleepEvents = [];
         renderHome();
         showView("home");
         showToast("已删除这条记录");
@@ -14513,8 +14720,14 @@
       function showView(view) {
         hideToast();
         state.view = view;
+        const editingSupplement = view === "supplement" && Boolean(
+          state.records.find((record) =>
+            record.id === state.editingRecordId && record.type === "supplement"
+          )
+        );
+        const editingDetail = view === "edit-record" || editingSupplement;
         elements.topbar.classList.toggle("is-home", view === "home");
-        elements.topbar.classList.toggle("is-detail", view === "edit-record");
+        elements.topbar.classList.toggle("is-detail", editingDetail);
         elements.homeView.hidden = view !== "home";
         elements.timerView.hidden = view !== "timer";
         elements.summaryView.hidden = view !== "summary";
@@ -14531,9 +14744,12 @@
         elements.profileView.hidden = view !== "profile";
         elements.backButton.hidden = view === "home";
         elements.profileEntryButton.hidden = view !== "home";
-        elements.topbarActions.hidden = view !== "home" && view !== "edit-record";
+        elements.topbarActions.hidden = view !== "home" && !editingDetail;
         elements.analysisEntryButton.hidden = view !== "home";
-        elements.deleteRecordButton.hidden = view !== "edit-record";
+        elements.deleteRecordButton.hidden = !editingDetail;
+        elements.supplementEditDock.hidden = !editingSupplement;
+        elements.supplementReminderCard.hidden = editingSupplement;
+        elements.saveSupplementButton.hidden = editingSupplement;
         elements.lastFeedText.hidden =
           view === "home" || view === "diaper" || view === "analysis" ||
           view === "sleep" || view === "sleep-summary" || view === "supplement";
@@ -15270,6 +15486,7 @@
         downloadSupplementCalendarReminder
       );
       elements.saveSupplementButton.addEventListener("click", saveSupplementRecord);
+      elements.saveSupplementEditButton.addEventListener("click", saveSupplementRecord);
       elements.openSupplementReminderButton.addEventListener("click", () => {
         openSupplement(state.supplementReminderPrefill);
       });
@@ -15340,6 +15557,10 @@
           state.view === "edit-record" || state.view === "today"
         ) {
           if (state.view === "sleep-summary") state.sleepSummary = null;
+          if (state.view === "supplement" || state.view === "edit-record") {
+            state.editingRecordId = null;
+            state.editSleepEvents = [];
+          }
           renderHome();
           showView("home");
         } else if (state.view === "summary") {
