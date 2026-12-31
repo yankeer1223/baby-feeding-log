@@ -4777,7 +4777,7 @@
 
     .supplement-dose-row {
       display: grid;
-      grid-template-columns: 132px minmax(0, 1fr);
+      grid-template-columns: 116px minmax(0, 1fr);
       align-items: center;
       gap: 12px;
       margin-top: 9px;
@@ -4785,10 +4785,10 @@
 
     .supplement-dose-wheel {
       position: relative;
-      height: 148px;
+      height: 128px;
       overflow: hidden;
       border: 1px solid #dbece7;
-      border-radius: 16px;
+      border-radius: 15px;
       background: #fff;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
       text-align: center;
@@ -4800,10 +4800,10 @@
       z-index: 0;
       left: 10px;
       right: 10px;
-      top: 56px;
-      height: 36px;
+      top: 48px;
+      height: 32px;
       border: 1px solid rgba(67, 185, 157, 0.18);
-      border-radius: 11px;
+      border-radius: 10px;
       background: #e5f7f1;
       pointer-events: none;
     }
@@ -4811,8 +4811,8 @@
     .supplement-dose-scroll {
       position: relative;
       z-index: 1;
-      height: 148px;
-      padding: 56px 0;
+      height: 128px;
+      padding: 48px 0;
       overflow-y: auto;
       overscroll-behavior: contain;
       scroll-snap-type: y mandatory;
@@ -4828,14 +4828,14 @@
     }
 
     .supplement-dose-number {
-      height: 36px;
+      height: 32px;
       display: grid;
       place-items: center;
       scroll-snap-align: center;
       color: #b8aaa2;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 650;
-      line-height: 36px;
+      line-height: 32px;
       font-variant-numeric: tabular-nums;
       transition: color 100ms ease;
     }
@@ -8345,7 +8345,7 @@
         other: { label: "其他", units: ["粒", "滴", "袋", "ml", "mg", "g", "IU"] }
       };
       const SUPPLEMENT_DOSE_DEFAULT = 1;
-      const SUPPLEMENT_DOSE_WHEEL_HEIGHT = 36;
+      const SUPPLEMENT_DOSE_WHEEL_HEIGHT = 32;
       const SUPPLEMENT_DOSE_STEPS = {
         滴: [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10],
         粒: [0.5, 1, 1.5, 2, 2.5, 3],
