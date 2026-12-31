@@ -3979,6 +3979,8 @@
 
     .sleep-timer-hero,
     .sleep-summary-hero {
+      position: relative;
+      overflow: hidden;
       padding: 20px 16px 17px;
       border-radius: 24px;
       border: 1px solid rgba(120, 100, 200, 0.12);
@@ -3986,6 +3988,47 @@
         radial-gradient(circle at 82% 0%, rgba(213, 203, 255, 0.86), transparent 44%),
         #f8f6ff;
       text-align: center;
+    }
+
+    .sleep-timer-hero::before {
+      content: "";
+      position: absolute;
+      inset: -35% -20%;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 80%, rgba(138, 117, 215, 0.13), transparent 45%);
+      animation: sleep-breathe 2.2s ease-in-out infinite;
+    }
+
+    .sleep-timer-hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .sleep-timer-statusline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .sleep-live-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: #7c68ca;
+      animation: sleep-pulse 1.4s ease-out infinite;
+    }
+
+    @keyframes sleep-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(124, 104, 202, 0.36); }
+      70% { box-shadow: 0 0 0 7px rgba(124, 104, 202, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(124, 104, 202, 0); }
+    }
+
+    @keyframes sleep-breathe {
+      0%, 100% { transform: scale(0.94); opacity: 0.55; }
+      50% { transform: scale(1.05); opacity: 1; }
     }
 
     .sleep-timer-icon {
@@ -4344,6 +4387,24 @@
 
     #sleepSummaryView .sleep-primary-button {
       margin-top: 14px;
+    }
+
+    .edit-sleep-overview {
+      padding: 16px 14px 14px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #f5f1ff, #fff);
+      border: 1px solid rgba(123, 103, 199, 0.13);
+    }
+
+    .edit-sleep-range {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 730;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edit-sleep-overview .sleep-summary-grid b {
+      font-size: 15px;
     }
 
     /* 喂养分析 */
@@ -7018,9 +7079,12 @@
                 <path d="M17.6 46.8C18.8 42.2 22.6 39.4 27.2 39.4C29.1 35.9 32.8 33.9 36.7 34.4C41.7 35 45.5 39 45.9 44C49.4 44.7 52 47.7 52 51.3C52 53.2 50.5 54.5 48.6 54.5H18.9C15.6 54.5 13 51.8 13 48.5C13 45.4 15.4 42.8 18.5 42.5" fill="#F8F5FF" stroke="#7463B9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
             </div>
-            <h2 id="sleepTimerStatus">准备记录宝宝睡眠</h2>
-            <span>累计睡着</span>
-            <strong id="sleepCumulativeValue">0分钟</strong>
+            <div class="sleep-timer-statusline">
+              <i class="sleep-live-dot" id="sleepLiveDot" hidden aria-hidden="true"></i>
+              <h2 id="sleepTimerStatus">准备记录宝宝睡眠</h2>
+            </div>
+            <span id="sleepPhaseLabel">当前状态</span>
+            <strong id="sleepCurrentPhaseValue">0:00:00</strong>
             <p id="sleepTimerDetail">从开始哄睡到醒来的过程会完整记录</p>
           </section>
 
@@ -7079,7 +7143,7 @@
           <p>累计真正睡着的时间</p>
           <div class="sleep-summary-grid">
             <div><span>哄睡时长</span><b id="sleepSummarySootheValue">0分钟</b></div>
-            <div><span>睡着时长</span><b id="sleepSummaryAsleepValue">0分钟</b></div>
+            <div><span>本次总时长</span><b id="sleepSummaryAsleepValue">0分钟</b></div>
           </div>
         </section>
         <section class="sleep-process-card">
@@ -7300,6 +7364,15 @@
           </div>
 
           <div id="editSleepSection" hidden>
+            <div class="edit-sleep-overview">
+              <div class="edit-sleep-range" id="editSleepRange">00:00–00:00</div>
+              <div class="sleep-summary-grid">
+                <div><span>哄睡时长</span><b id="editSleepSootheValue">0秒</b></div>
+                <div><span>睡着时长</span><b id="editSleepAsleepValue">0秒</b></div>
+                <div><span>总时长</span><b id="editSleepDurationValue">0秒</b></div>
+                <div><span>状态</span><b id="editSleepOutcome">—</b></div>
+              </div>
+            </div>
             <section class="sleep-process-card">
               <div class="sleep-process-head">
                 <strong>本次睡眠过程</strong>
@@ -7769,7 +7842,9 @@
         sleepTimerPanel: $("#sleepTimerPanel"),
         sleepManualPanel: $("#sleepManualPanel"),
         sleepTimerStatus: $("#sleepTimerStatus"),
-        sleepCumulativeValue: $("#sleepCumulativeValue"),
+        sleepLiveDot: $("#sleepLiveDot"),
+        sleepPhaseLabel: $("#sleepPhaseLabel"),
+        sleepCurrentPhaseValue: $("#sleepCurrentPhaseValue"),
         sleepTimerDetail: $("#sleepTimerDetail"),
         sleepPrimaryButton: $("#sleepPrimaryButton"),
         sleepSecondaryButton: $("#sleepSecondaryButton"),
@@ -7875,6 +7950,11 @@
         editFeedStateButtons: $$("[data-edit-feed-state]"),
         editOpenCalculatorButton: $("#editOpenCalculatorButton"),
         editSleepSection: $("#editSleepSection"),
+        editSleepRange: $("#editSleepRange"),
+        editSleepSootheValue: $("#editSleepSootheValue"),
+        editSleepAsleepValue: $("#editSleepAsleepValue"),
+        editSleepDurationValue: $("#editSleepDurationValue"),
+        editSleepOutcome: $("#editSleepOutcome"),
         editSleepTotal: $("#editSleepTotal"),
         editSleepBar: $("#editSleepBar"),
         editSleepEvents: $("#editSleepEvents"),
@@ -8974,6 +9054,28 @@
         return minutes > 0 ? `${hours}小时${minutes}分钟` : `${hours}小时`;
       }
 
+      function formatSleepClock(seconds) {
+        const total = Math.max(0, Math.floor(Number(seconds) || 0));
+        const hours = Math.floor(total / 3600);
+        const minutes = Math.floor((total % 3600) / 60);
+        const secs = total % 60;
+        return `${hours}:${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+
+      function formatSleepPreciseDuration(seconds) {
+        const total = Math.max(0, Math.round(Number(seconds) || 0));
+        const hours = Math.floor(total / 3600);
+        const minutes = Math.floor((total % 3600) / 60);
+        const secs = total % 60;
+        if (hours > 0) return `${hours}小时${minutes}分钟${secs}秒`;
+        if (minutes > 0) return `${minutes}分钟${secs}秒`;
+        return `${secs}秒`;
+      }
+
+      function getSleepDisplayTotal(stats) {
+        return Math.round(stats.sleepSec) + Math.round(stats.sootheSec);
+      }
+
       function calculateSleepStats(session, endAt = Date.now()) {
         const events = [...(session.events || [])].sort((a, b) => a.at - b.at);
         if (!events.length) {
@@ -9028,7 +9130,7 @@
           ? sorted[sorted.length - 1].at
           : endAt;
         const totalSec = Math.max(1, (effectiveEnd - sorted[0].at) / 1000);
-        if (totalTarget) totalTarget.textContent = `总计 ${formatSleepDuration(totalSec)}`;
+        if (totalTarget) totalTarget.textContent = `总计 ${formatSleepPreciseDuration(totalSec)}`;
 
         sorted.forEach((event, index) => {
           if (event.state === "end") return;
@@ -9053,8 +9155,8 @@
             const durationSec = Math.max(0, (event.at - previous.at) / 1000);
             const detail = document.createElement("span");
             detail.textContent = previous.state === "sleep"
-              ? `已睡 ${formatSleepDuration(durationSec)}`
-              : `哄睡 ${formatSleepDuration(durationSec)}`;
+              ? `已睡 ${formatSleepPreciseDuration(durationSec)}`
+              : `哄睡 ${formatSleepPreciseDuration(durationSec)}`;
             row.appendChild(detail);
           }
           listTarget.appendChild(row);
@@ -9088,7 +9190,9 @@
         const session = state.sleepSession;
         if (!session) {
           elements.sleepTimerStatus.textContent = "准备记录宝宝睡眠";
-          elements.sleepCumulativeValue.textContent = "0分钟";
+          elements.sleepLiveDot.hidden = true;
+          elements.sleepPhaseLabel.textContent = "当前状态";
+          elements.sleepCurrentPhaseValue.textContent = "0:00:00";
           elements.sleepTimerDetail.textContent = "从开始哄睡到醒来的过程会完整记录";
           elements.sleepPrimaryButton.textContent = "开始哄睡";
           elements.sleepSecondaryButton.hidden = true;
@@ -9101,9 +9205,11 @@
         elements.sleepTimerStatus.textContent = sleeping
           ? "宝宝睡着了"
           : resumed ? "正在重新哄睡" : "正在哄睡";
-        elements.sleepCumulativeValue.textContent = formatSleepDuration(stats.sleepSec);
+        elements.sleepLiveDot.hidden = false;
+        elements.sleepPhaseLabel.textContent = sleeping ? "当前已睡" : "当前哄睡";
+        elements.sleepCurrentPhaseValue.textContent = formatSleepClock(stats.currentPhaseSec);
         elements.sleepTimerDetail.textContent =
-          `本次共 ${formatSleepDuration(stats.totalSec)} · 当前${sleeping ? "已睡" : "哄睡"} ${formatSleepDuration(stats.currentPhaseSec)}`;
+          `本次共 ${formatSleepClock(stats.totalSec)} · 累计睡着 ${formatSleepClock(stats.sleepSec)}`;
         elements.sleepPrimaryButton.textContent = sleeping ? "结束睡眠" : "宝宝睡着了";
         elements.sleepSecondaryButton.hidden = false;
         elements.sleepSecondaryButton.textContent = sleeping
@@ -9218,9 +9324,10 @@
               : "本次睡眠已结束";
         elements.sleepSummaryRange.textContent =
           `${formatClock(summary.startedAt)}–${formatClock(summary.endedAt)}`;
-        elements.sleepSummarySleepValue.textContent = formatSleepDuration(stats.sleepSec);
-        elements.sleepSummarySootheValue.textContent = formatSleepDuration(stats.sootheSec);
-        elements.sleepSummaryAsleepValue.textContent = formatSleepDuration(stats.sleepSec);
+        elements.sleepSummarySleepValue.textContent = formatSleepPreciseDuration(stats.sleepSec);
+        elements.sleepSummarySootheValue.textContent = formatSleepPreciseDuration(stats.sootheSec);
+        elements.sleepSummaryAsleepValue.textContent =
+          formatSleepPreciseDuration(getSleepDisplayTotal(stats));
         renderSleepProcess(
           elements.sleepSummaryBar,
           elements.sleepSummaryEvents,
@@ -9453,6 +9560,17 @@
         }
         if (isSleep) {
           const endedAt = Number(record.endedAt) || record.at;
+          const stats = calculateSleepStats({ events: record.events || [] }, endedAt);
+          elements.editSleepRange.textContent =
+            `${formatClock(record.at)}–${formatClock(endedAt)}`;
+          elements.editSleepSootheValue.textContent =
+            formatSleepPreciseDuration(stats.sootheSec);
+          elements.editSleepAsleepValue.textContent =
+            formatSleepPreciseDuration(stats.sleepSec);
+          elements.editSleepDurationValue.textContent =
+            formatSleepPreciseDuration(getSleepDisplayTotal(stats));
+          elements.editSleepOutcome.textContent =
+            stats.sleepSec > 0 ? "已睡着" : "未睡着";
           renderSleepProcess(
             elements.editSleepBar,
             elements.editSleepEvents,
