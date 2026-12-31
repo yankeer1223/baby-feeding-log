@@ -4758,50 +4758,127 @@
       font-size: 11px;
     }
 
-    .supplement-dose-head small {
+    .supplement-dose-skip {
+      padding: 4px 0 4px 8px;
+      border: 0;
       color: #208a75;
-      font-size: 9.5px;
+      background: transparent;
+      font: inherit;
+      font-size: 10px;
       font-weight: 650;
+      cursor: pointer;
+    }
+
+    .supplement-dose-skip:focus-visible {
+      outline: 2px solid rgba(32, 138, 117, 0.36);
+      outline-offset: 2px;
+      border-radius: 6px;
     }
 
     .supplement-dose-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
       align-items: center;
-      gap: 7px;
-      margin-top: 10px;
+      gap: 12px;
+      margin-top: 9px;
     }
 
-    .supplement-dose-row > input {
-      width: 64px;
-      height: 42px;
-      flex: 0 0 64px;
-      padding: 0 8px;
+    .supplement-dose-wheel {
+      position: relative;
+      height: 148px;
+      overflow: hidden;
       border: 1px solid #dbece7;
-      border-radius: 12px;
-      outline: 0;
+      border-radius: 16px;
       background: #fff;
-      color: var(--ink);
-      font-size: 17px;
-      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
       text-align: center;
+      user-select: none;
+    }
+
+    .supplement-dose-wheel-highlight {
+      position: absolute;
+      z-index: 0;
+      left: 10px;
+      right: 10px;
+      top: 56px;
+      height: 36px;
+      border: 1px solid rgba(67, 185, 157, 0.18);
+      border-radius: 11px;
+      background: #e5f7f1;
+      pointer-events: none;
+    }
+
+    .supplement-dose-scroll {
+      position: relative;
+      z-index: 1;
+      height: 148px;
+      padding: 56px 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 72%, transparent 100%);
+    }
+
+    .supplement-dose-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .supplement-dose-number {
+      height: 36px;
+      display: grid;
+      place-items: center;
+      scroll-snap-align: center;
+      color: #b8aaa2;
+      font-size: 18px;
+      font-weight: 650;
+      line-height: 36px;
+      font-variant-numeric: tabular-nums;
+      transition: color 100ms ease;
+    }
+
+    .supplement-dose-number.is-current {
+      color: #27302d;
+      font-weight: 760;
+    }
+
+    .supplement-dose-wheel:focus-visible {
+      outline: 2px solid rgba(32, 138, 117, 0.36);
+      outline-offset: 2px;
+    }
+
+    .supplement-unit-panel {
+      min-width: 0;
+      text-align: left;
+    }
+
+    .supplement-unit-panel > small {
+      display: block;
+      margin: 0 0 7px 2px;
+      color: #667770;
+      font-size: 10px;
+      font-weight: 650;
     }
 
     .supplement-unit-chips {
       min-width: 0;
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
     }
 
     .supplement-unit-chips button {
-      min-width: 43px;
-      height: 42px;
-      padding: 0 10px;
+      min-width: 0;
+      height: 39px;
+      padding: 0 6px;
       border: 1px solid #e2e8e6;
-      border-radius: 12px;
+      border-radius: 11px;
       color: #665b61;
       background: #fff;
-      font-size: 11px;
+      font-size: 10.5px;
       cursor: pointer;
     }
 
@@ -4810,6 +4887,20 @@
       background: #dff6ef;
       border-color: #43b99d;
       font-weight: 700;
+    }
+
+    .supplement-unit-chips button:focus-visible {
+      outline: 2px solid rgba(32, 138, 117, 0.36);
+      outline-offset: 2px;
+    }
+
+    .supplement-unit-chips button:disabled {
+      cursor: default;
+    }
+
+    .supplement-dose-section.is-skipped .supplement-dose-row {
+      opacity: 0.36;
+      pointer-events: none;
     }
 
     .supplement-note-field {
@@ -7824,12 +7915,18 @@
 
           <div class="supplement-dose-section" id="supplementDoseSection" hidden>
             <div class="supplement-dose-head">
-              <span>剂量（可选）</span>
-              <small id="supplementUnitHint">常见单位</small>
+              <span id="supplementDoseLabel">剂量（可选）</span>
+              <button class="supplement-dose-skip" id="supplementDoseSkipButton" type="button" aria-pressed="false">暂不记录</button>
             </div>
             <div class="supplement-dose-row">
-              <input id="supplementDoseInput" type="number" inputmode="decimal" min="0" max="999" step="0.1" placeholder="—" aria-label="补剂剂量">
-              <div class="supplement-unit-chips" id="supplementUnitChips"></div>
+              <div class="supplement-dose-wheel" id="supplementDoseWheel" role="slider" tabindex="0" aria-labelledby="supplementDoseLabel" aria-orientation="vertical">
+                <div class="supplement-dose-wheel-highlight" aria-hidden="true"></div>
+                <div class="supplement-dose-scroll" id="supplementDoseScroll"></div>
+              </div>
+              <div class="supplement-unit-panel">
+                <small>单位</small>
+                <div class="supplement-unit-chips" id="supplementUnitChips" aria-label="补剂单位"></div>
+              </div>
             </div>
           </div>
 
@@ -8247,6 +8344,18 @@
         dha: { label: "DHA", units: ["粒", "滴", "mg"] },
         other: { label: "其他", units: ["粒", "滴", "袋", "ml", "mg", "g", "IU"] }
       };
+      const SUPPLEMENT_DOSE_DEFAULT = 1;
+      const SUPPLEMENT_DOSE_WHEEL_HEIGHT = 36;
+      const SUPPLEMENT_DOSE_STEPS = {
+        滴: [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10],
+        粒: [0.5, 1, 1.5, 2, 2.5, 3],
+        袋: [0.5, 1, 1.5, 2, 3, 4, 5],
+        支: [0.5, 1, 1.5, 2],
+        ml: [0.1, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 7.5, 10, 15, 20, 30],
+        mg: [1, 5, 10, 20, 25, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 600, 800, 1000],
+        g: [0.5, 1, 2, 3, 5, 10],
+        IU: [100, 200, 400, 600, 800, 1000, 1200, 1600, 2000]
+      };
       const SIDE_LABELS = { left: "左侧", right: "右侧" };
       const CUE_LABELS = {
         satisfied: "满足放松",
@@ -8658,8 +8767,9 @@
         supplementCustomField: $("#supplementCustomField"),
         supplementCustomInput: $("#supplementCustomInput"),
         supplementDoseSection: $("#supplementDoseSection"),
-        supplementUnitHint: $("#supplementUnitHint"),
-        supplementDoseInput: $("#supplementDoseInput"),
+        supplementDoseSkipButton: $("#supplementDoseSkipButton"),
+        supplementDoseWheel: $("#supplementDoseWheel"),
+        supplementDoseScroll: $("#supplementDoseScroll"),
         supplementUnitChips: $("#supplementUnitChips"),
         supplementNote: $("#supplementNote"),
         supplementReminderToggle: $("#supplementReminderToggle"),
@@ -8952,8 +9062,10 @@
         sleepSummary: null,
         supplementType: null,
         supplementCustomType: "",
-        supplementDose: "",
+        supplementDose: SUPPLEMENT_DOSE_DEFAULT,
+        supplementDoseEnabled: true,
         supplementUnit: null,
+        supplementDoseHistoryKey: "",
         supplementAt: Date.now(),
         supplementNote: "",
         supplementReminderEnabled: false,
@@ -10254,6 +10366,272 @@
         return date.getTime();
       }
 
+      function normalizeSupplementDose(value) {
+        const dose = Number(value);
+        if (!Number.isFinite(dose) || dose <= 0) return null;
+        return Math.round(dose * 100) / 100;
+      }
+
+      function getLatestSupplementDose(type, custom = "") {
+        if (!type || !SUPPLEMENT_TYPES[type]) return null;
+        const key = getSupplementReminderKey(type, custom);
+        const allowedUnits = SUPPLEMENT_TYPES[type]?.units || [];
+        let latest = null;
+        state.records.forEach((record) => {
+          if (
+            record.type !== "supplement" ||
+            getSupplementReminderKey(record.supplementType, record.supplementCustomType || "") !== key ||
+            !allowedUnits.includes(record.unit)
+          ) {
+            return;
+          }
+          const dose = normalizeSupplementDose(record.dose);
+          if (dose === null) return;
+          const at = Number(record.at) || 0;
+          if (!latest || at > latest.at) latest = { dose, unit: record.unit, at };
+        });
+        return latest;
+      }
+
+      function getSupplementDoseValues(unit, currentDose) {
+        const values = (SUPPLEMENT_DOSE_STEPS[unit] || [0.5, 1, 2, 3, 5, 10]).slice();
+        const dose = normalizeSupplementDose(currentDose);
+        if (dose !== null && !values.some((value) => Math.abs(value - dose) < 0.0001)) {
+          values.push(dose);
+        }
+        if (!values.length) values.push(SUPPLEMENT_DOSE_DEFAULT);
+        return values.sort((a, b) => a - b);
+      }
+
+      function applySupplementDoseDefaults(type, custom = "") {
+        const units = SUPPLEMENT_TYPES[type]?.units || [];
+        const latest = getLatestSupplementDose(type, custom);
+        state.supplementDoseEnabled = true;
+        state.supplementUnit = latest?.unit || units[0] || null;
+        state.supplementDose = latest?.dose ?? SUPPLEMENT_DOSE_DEFAULT;
+        state.supplementDoseHistoryKey = getSupplementReminderKey(type, custom);
+      }
+
+      function restoreSupplementDoseForCustomName() {
+        if (state.supplementType !== "other") return false;
+        const key = getSupplementReminderKey("other", state.supplementCustomType);
+        if (key === state.supplementDoseHistoryKey) return false;
+        applySupplementDoseDefaults("other", state.supplementCustomType);
+        return true;
+      }
+
+      function commitSupplementDoseIndex(index) {
+        const wheel = elements.supplementDoseWheel;
+        const values = wheel._doseValues || [];
+        if (!values.length) return;
+        const selectedIndex = Math.max(0, Math.min(values.length - 1, index));
+        state.supplementDose = values[selectedIndex];
+        (wheel._doseNumbers || []).forEach((number, numberIndex) => {
+          number.classList.toggle("is-current", numberIndex === selectedIndex);
+        });
+        wheel.setAttribute("aria-valuenow", String(state.supplementDose));
+        wheel.setAttribute("aria-valuetext", `${state.supplementDose} ${state.supplementUnit || ""}`.trim());
+      }
+
+      function setupSupplementDoseWheel() {
+        const wheel = elements.supplementDoseWheel;
+        const scroller = elements.supplementDoseScroll;
+        if (wheel._wheelReady) return;
+        wheel._wheelReady = true;
+        wheel._doseValues = [];
+        wheel._doseNumbers = [];
+        wheel._syncing = false;
+        wheel._dragging = false;
+        wheel._programmaticSnap = false;
+        wheel._wheelSnapFrame = 0;
+        let snapTimer = 0;
+        let drag = null;
+        const wheelHeight = SUPPLEMENT_DOSE_WHEEL_HEIGHT;
+        const maxWheelTop = () => Math.max(0, (wheel._doseValues.length - 1) * wheelHeight);
+        const clampWheelTop = (top) => Math.max(0, Math.min(maxWheelTop(), top));
+
+        const cancelSnapAnimation = () => {
+          window.cancelAnimationFrame(wheel._wheelSnapFrame);
+          wheel._wheelSnapFrame = 0;
+          wheel._programmaticSnap = false;
+          scroller.style.scrollSnapType = "";
+        };
+        wheel._cancelSupplementDoseAnimation = cancelSnapAnimation;
+
+        const snapWheelTo = (index, duration = 180) => {
+          if (!wheel._doseValues.length) return;
+          const targetIndex = Math.max(0, Math.min(wheel._doseValues.length - 1, index));
+          const targetTop = targetIndex * wheelHeight;
+          cancelSnapAnimation();
+          const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const actualDuration = reduceMotion ? 0 : duration;
+          if (actualDuration <= 0) {
+            scroller.scrollTop = targetTop;
+            commitSupplementDoseIndex(targetIndex);
+            return;
+          }
+          const startTop = scroller.scrollTop;
+          const startedAt = performance.now();
+          wheel._programmaticSnap = true;
+          scroller.style.scrollSnapType = "none";
+          const animate = (now) => {
+            const progress = Math.min(1, (now - startedAt) / actualDuration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            scroller.scrollTop = startTop + (targetTop - startTop) * eased;
+            if (progress < 1) {
+              wheel._wheelSnapFrame = window.requestAnimationFrame(animate);
+              return;
+            }
+            wheel._wheelSnapFrame = 0;
+            wheel._programmaticSnap = false;
+            scroller.style.scrollSnapType = "";
+            scroller.scrollTop = targetTop;
+            commitSupplementDoseIndex(targetIndex);
+          };
+          wheel._wheelSnapFrame = window.requestAnimationFrame(animate);
+        };
+
+        const updateFromScroll = () => {
+          if (wheel._syncing || wheel._programmaticSnap || !wheel._doseValues.length) return;
+          const index = Math.max(
+            0,
+            Math.min(wheel._doseValues.length - 1, Math.round(scroller.scrollTop / wheelHeight))
+          );
+          commitSupplementDoseIndex(index);
+          if (wheel._dragging) return;
+          window.clearTimeout(snapTimer);
+          snapTimer = window.setTimeout(() => snapWheelTo(index, 150), 90);
+        };
+
+        const finishWheelDrag = (event, cancelled = false) => {
+          if (!drag || event.pointerId !== drag.pointerId) return;
+          const activeDrag = drag;
+          drag = null;
+          wheel._dragging = false;
+          try {
+            if (wheel.hasPointerCapture(event.pointerId)) wheel.releasePointerCapture(event.pointerId);
+          } catch (error) {
+            // 松手后仍按当前滚动位置吸附。
+          }
+          let targetIndex = activeDrag.startIndex;
+          if (activeDrag.moved) {
+            const projectedTop = clampWheelTop(
+              scroller.scrollTop + (
+                cancelled || performance.now() - activeDrag.lastTime > 90
+                  ? 0
+                  : activeDrag.velocity * 220
+              )
+            );
+            targetIndex = Math.round(projectedTop / wheelHeight);
+          }
+          snapWheelTo(targetIndex, activeDrag.moved ? 190 : 140);
+        };
+
+        wheel.addEventListener("pointerdown", (event) => {
+          if (!state.supplementDoseEnabled) return;
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          const number = event.target.closest(".supplement-dose-number");
+          if (!number) return;
+          event.preventDefault();
+          window.clearTimeout(snapTimer);
+          cancelSnapAnimation();
+          wheel._dragging = true;
+          scroller.style.scrollSnapType = "none";
+          try {
+            wheel.setPointerCapture(event.pointerId);
+          } catch (error) {
+            // 未捕获时仍会处理留在滚轮区域内的 pointermove。
+          }
+          drag = {
+            pointerId: event.pointerId,
+            startY: event.clientY,
+            startTop: scroller.scrollTop,
+            startIndex: Number(number.dataset.index),
+            lastY: event.clientY,
+            lastTime: performance.now(),
+            velocity: 0,
+            moved: false
+          };
+        });
+        wheel.addEventListener("pointermove", (event) => {
+          if (!drag || event.pointerId !== drag.pointerId) return;
+          event.preventDefault();
+          const now = performance.now();
+          const elapsed = Math.max(1, now - drag.lastTime);
+          const moved = drag.lastY - event.clientY;
+          if (Math.abs(event.clientY - drag.startY) > 2) drag.moved = true;
+          drag.velocity = drag.velocity * 0.45 + (moved / elapsed) * 0.55;
+          drag.lastY = event.clientY;
+          drag.lastTime = now;
+          scroller.scrollTop = clampWheelTop(
+            drag.startTop + drag.startY - event.clientY
+          );
+        });
+        wheel.addEventListener("pointerup", (event) => finishWheelDrag(event));
+        wheel.addEventListener("pointercancel", (event) => finishWheelDrag(event, true));
+        scroller.addEventListener("scroll", updateFromScroll, { passive: true });
+        wheel.addEventListener("wheel", (event) => {
+          if (!state.supplementDoseEnabled || !wheel._doseValues.length) return;
+          event.preventDefault();
+          const current = Math.round(scroller.scrollTop / wheelHeight);
+          const direction = event.deltaY > 0 ? 1 : -1;
+          snapWheelTo(current + direction, 130);
+        }, { passive: false });
+        wheel.addEventListener("keydown", (event) => {
+          if (!state.supplementDoseEnabled || !wheel._doseValues.length) return;
+          if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const current = Math.max(
+            0,
+            Math.min(wheel._doseValues.length - 1, Math.round(scroller.scrollTop / wheelHeight))
+          );
+          let next = current;
+          if (event.key === "ArrowUp") next -= 1;
+          if (event.key === "ArrowDown") next += 1;
+          if (event.key === "PageUp") next -= 5;
+          if (event.key === "PageDown") next += 5;
+          if (event.key === "Home") next = 0;
+          if (event.key === "End") next = wheel._doseValues.length - 1;
+          snapWheelTo(next, 150);
+        });
+      }
+
+      function renderSupplementDoseWheel() {
+        setupSupplementDoseWheel();
+        const wheel = elements.supplementDoseWheel;
+        if (!state.supplementType || !state.supplementUnit) return;
+        const values = getSupplementDoseValues(state.supplementUnit, state.supplementDose);
+        const optionsKey = `${state.supplementUnit}|${values.join(",")}`;
+        if (wheel._optionsKey !== optionsKey) {
+          wheel._cancelSupplementDoseAnimation();
+          elements.supplementDoseScroll.replaceChildren();
+          wheel._doseValues = values;
+          wheel._doseNumbers = values.map((value, index) => {
+            const number = document.createElement("div");
+            number.className = "supplement-dose-number";
+            number.textContent = String(value);
+            number.dataset.index = String(index);
+            number.dataset.value = String(value);
+            elements.supplementDoseScroll.appendChild(number);
+            return number;
+          });
+          wheel._optionsKey = optionsKey;
+        }
+        const selectedIndex = Math.max(
+          0,
+          values.findIndex((value) => Math.abs(value - Number(state.supplementDose)) < 0.0001)
+        );
+        wheel._syncing = true;
+        wheel._cancelSupplementDoseAnimation();
+        elements.supplementDoseScroll.scrollTop = selectedIndex * SUPPLEMENT_DOSE_WHEEL_HEIGHT;
+        wheel.setAttribute("aria-valuemin", String(values[0]));
+        wheel.setAttribute("aria-valuemax", String(values[values.length - 1]));
+        commitSupplementDoseIndex(selectedIndex);
+        window.setTimeout(() => {
+          wheel._syncing = false;
+        }, 80);
+      }
+
       function renderSupplementUnits() {
         elements.supplementUnitChips.replaceChildren();
         if (!state.supplementType) return;
@@ -10263,9 +10641,15 @@
           const button = document.createElement("button");
           button.type = "button";
           button.textContent = unit;
+          button.disabled = !state.supplementDoseEnabled;
           button.classList.toggle("is-selected", unit === state.supplementUnit);
+          button.setAttribute("aria-pressed", String(unit === state.supplementUnit));
           button.addEventListener("click", () => {
+            if (!state.supplementDoseEnabled || unit === state.supplementUnit) return;
             state.supplementUnit = unit;
+            if (normalizeSupplementDose(state.supplementDose) === null) {
+              state.supplementDose = SUPPLEMENT_DOSE_DEFAULT;
+            }
             renderSupplementForm();
           });
           elements.supplementUnitChips.appendChild(button);
@@ -10282,12 +10666,22 @@
         elements.supplementCustomField.hidden = state.supplementType !== "other";
         elements.supplementCustomInput.value = state.supplementCustomType;
         elements.supplementDoseSection.hidden = !state.supplementType;
-        elements.supplementDoseInput.value = state.supplementDose;
+        elements.supplementDoseSection.classList.toggle("is-skipped", !state.supplementDoseEnabled);
+        elements.supplementDoseSkipButton.textContent =
+          state.supplementDoseEnabled ? "暂不记录" : "记录剂量";
+        elements.supplementDoseSkipButton.setAttribute(
+          "aria-pressed",
+          String(!state.supplementDoseEnabled)
+        );
+        elements.supplementDoseWheel.tabIndex = state.supplementDoseEnabled ? 0 : -1;
+        elements.supplementDoseWheel.setAttribute(
+          "aria-disabled",
+          String(!state.supplementDoseEnabled)
+        );
         elements.supplementNote.value = state.supplementNote;
         if (state.supplementType) {
-          elements.supplementUnitHint.textContent =
-            `${getSupplementTypeLabel(state.supplementType, state.supplementCustomType)}常见单位`;
           renderSupplementUnits();
+          renderSupplementDoseWheel();
         } else {
           elements.supplementUnitChips.replaceChildren();
         }
@@ -10310,7 +10704,7 @@
       function selectSupplementType(type) {
         state.supplementType = type;
         if (type !== "other") state.supplementCustomType = "";
-        state.supplementUnit = SUPPLEMENT_TYPES[type]?.units?.[0] || null;
+        applySupplementDoseDefaults(type, state.supplementCustomType);
         applySupplementReminderFields(type, state.supplementCustomType);
         renderSupplementForm();
       }
@@ -10319,8 +10713,10 @@
         state.supplementAt = roundToMinute(Date.now());
         state.supplementType = null;
         state.supplementCustomType = "";
-        state.supplementDose = "";
+        state.supplementDose = SUPPLEMENT_DOSE_DEFAULT;
+        state.supplementDoseEnabled = true;
         state.supplementUnit = null;
+        state.supplementDoseHistoryKey = "";
         state.supplementNote = "";
         if (prefillType && SUPPLEMENT_TYPES[prefillType]) {
           selectSupplementType(prefillType);
@@ -10388,11 +10784,13 @@
           elements.supplementCustomInput.focus();
           return;
         }
-        const doseRaw = String(state.supplementDose || "").trim();
-        const dose = doseRaw === "" ? null : Number(doseRaw);
-        if (doseRaw !== "" && (!Number.isFinite(dose) || dose <= 0 || dose > 999)) {
-          showToast("剂量请填写 0–999 之间的数值");
-          return;
+        let dose = null;
+        if (state.supplementDoseEnabled) {
+          dose = normalizeSupplementDose(state.supplementDose);
+          if (dose === null || dose > 5000) {
+            showToast("请重新选择剂量");
+            return;
+          }
         }
         const timestamp = state.supplementAt || roundToMinute(Date.now());
         addDailyRecord({
@@ -10400,7 +10798,7 @@
           at: timestamp,
           supplementType: state.supplementType,
           supplementCustomType: custom,
-          dose: dose !== null ? Math.round(dose * 10) / 10 : null,
+          dose,
           unit: dose !== null ? state.supplementUnit : null,
           note: state.supplementNote.trim()
         });
@@ -14798,13 +15196,20 @@
       elements.supplementCustomInput.addEventListener("input", () => {
         state.supplementCustomType = elements.supplementCustomInput.value;
         if (state.supplementType === "other") {
+          restoreSupplementDoseForCustomName();
           applySupplementReminderFields("other", state.supplementCustomType);
           renderSupplementForm();
           elements.supplementCustomInput.focus();
         }
       });
-      elements.supplementDoseInput.addEventListener("input", () => {
-        state.supplementDose = elements.supplementDoseInput.value;
+      elements.supplementDoseSkipButton.addEventListener("click", () => {
+        state.supplementDoseEnabled = !state.supplementDoseEnabled;
+        if (state.supplementDoseEnabled && normalizeSupplementDose(state.supplementDose) === null) {
+          state.supplementDose = SUPPLEMENT_DOSE_DEFAULT;
+          const units = SUPPLEMENT_TYPES[state.supplementType]?.units || [];
+          if (!units.includes(state.supplementUnit)) state.supplementUnit = units[0] || null;
+        }
+        renderSupplementForm();
       });
       elements.supplementNote.addEventListener("input", () => {
         state.supplementNote = elements.supplementNote.value;
