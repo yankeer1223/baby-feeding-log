@@ -3723,6 +3723,149 @@
       background: #fff2f3;
     }
 
+    .active-sleep-float {
+      position: absolute;
+      z-index: 14;
+      left: 14px;
+      right: 14px;
+      bottom: calc(102px + env(safe-area-inset-bottom));
+      min-height: 64px;
+      padding: 7px 8px 7px 0;
+      border: 1px solid rgba(117, 99, 196, 0.25);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(250, 248, 255, 0.97);
+      box-shadow: 0 14px 32px rgba(103, 81, 176, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+    }
+
+    #homeView.has-active-feed .active-sleep-float {
+      bottom: calc(170px + env(safe-area-inset-bottom));
+    }
+
+    .active-sleep-badge {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 0 18px 18px 0;
+      color: #fff;
+      background: linear-gradient(145deg, #9d8ae8, #735fc4);
+      display: grid;
+      place-items: center;
+      box-shadow: 4px 0 12px rgba(103, 81, 176, 0.16);
+    }
+
+    .active-sleep-badge svg {
+      width: 29px;
+      height: 29px;
+    }
+
+    .active-sleep-main {
+      min-width: 0;
+      flex: 1 1 auto;
+      padding: 0;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .active-sleep-copy {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .active-sleep-copy strong {
+      display: block;
+      font-size: 11.5px;
+      line-height: 1.25;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .active-sleep-copy > span {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .active-sleep-copy b {
+      color: #6f5abe;
+      font-size: 15px;
+      font-weight: 760;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .active-sleep-copy small {
+      min-width: 0;
+      color: #85767e;
+      font-size: 8.5px;
+      white-space: nowrap;
+    }
+
+    .active-sleep-chevron {
+      flex: 0 0 auto;
+      color: #ad9ea6;
+      font-size: 22px;
+    }
+
+    .active-sleep-actions {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .active-sleep-actions button {
+      height: 34px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 7px rgba(108, 68, 89, 0.07);
+    }
+
+    .active-sleep-actions button[data-sleep-float-action="state"] {
+      color: #654fb4;
+      background: #ebe6ff;
+    }
+
+    .active-sleep-actions button[data-sleep-float-action="stop"] {
+      color: #8c5560;
+      background: #fff1f3;
+    }
+
+    .active-sleep-actions svg {
+      width: 13px;
+      height: 13px;
+      flex: 0 0 13px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .active-sleep-actions .sleep-state-moon {
+      fill: currentColor;
+      stroke: none;
+    }
+
     .home-dock {
       position: absolute;
       z-index: 12;
@@ -3975,6 +4118,37 @@
     .sleep-mode-tabs {
       width: 210px;
       margin: 6px auto 14px;
+    }
+
+    .sleep-start-time-card {
+      width: 100%;
+      min-height: 44px;
+      margin-bottom: 11px;
+      padding: 0 13px;
+      border: 1px solid rgba(116, 78, 96, 0.1);
+      border-radius: 15px;
+      color: #72646c;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 4px 14px rgba(105, 64, 84, 0.05);
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .sleep-start-time-card strong {
+      color: var(--ink);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sleep-start-time-card em {
+      color: #c7b9c1;
+      font-size: 20px;
+      font-style: normal;
     }
 
     .sleep-timer-hero,
@@ -6329,6 +6503,36 @@
         </div>
       </div>
 
+      <div class="active-sleep-float" id="activeSleepFloat" hidden>
+        <button class="active-sleep-main" id="activeSleepFloatMain" type="button" aria-label="返回睡眠计时">
+          <span class="active-sleep-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <path d="M42.6 11.8C34.2 11.4 26.7 16.9 24.9 25C23 33.7 28.3 42.1 36.8 44.6C39.4 45.4 42.1 45.3 44.6 44.5C39.4 42.2 35.8 37.1 36.1 31.1C36.4 23.6 41.5 17.6 48.7 15.8C47.1 13.5 45.1 12.2 42.6 11.8Z" fill="currentColor"></path>
+              <path d="M17.6 46.8C18.8 42.2 22.6 39.4 27.2 39.4C29.1 35.9 32.8 33.9 36.7 34.4C41.7 35 45.5 39 45.9 44C49.4 44.7 52 47.7 52 51.3C52 53.2 50.5 54.5 48.6 54.5H18.9C15.6 54.5 13 51.8 13 48.5C13 45.4 15.4 42.8 18.5 42.5" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="active-sleep-copy">
+            <strong id="activeSleepFloatTitle">正在哄睡</strong>
+            <span>
+              <b id="activeSleepFloatTime">0:00:00</b>
+              <small id="activeSleepFloatCumulative">累计睡着 0:00:00</small>
+            </span>
+          </span>
+          <span class="active-sleep-chevron" aria-hidden="true">›</span>
+        </button>
+        <div class="active-sleep-actions">
+          <button id="activeSleepStateButton" type="button" data-sleep-float-action="state">
+            <svg class="sleep-state-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15.2A7.8 7.8 0 0 1 8.8 6a7.8 7.8 0 1 0 9.2 9.2Z"></path></svg>
+            <svg class="sleep-state-sun" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path></svg>
+            <span id="activeSleepStateLabel">睡着了</span>
+          </button>
+          <button id="activeSleepStopButton" type="button" data-sleep-float-action="stop">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"></rect></svg>
+            <span id="activeSleepStopLabel">结束记录</span>
+          </button>
+        </div>
+      </div>
+
       <nav class="home-dock" aria-label="快速记录与功能入口">
         <button type="button" data-home-action="direct">
           <span class="dock-icon direct" aria-hidden="true">
@@ -7072,6 +7276,11 @@
         </div>
 
         <div id="sleepTimerPanel">
+          <button class="sleep-start-time-card" id="sleepStartTimeButton" type="button" hidden>
+            <span>本次哄睡开始于</span>
+            <strong id="sleepStartTimeText"></strong>
+            <em aria-hidden="true">›</em>
+          </button>
           <section class="sleep-timer-hero">
             <div class="sleep-timer-icon" aria-hidden="true">
               <svg viewBox="0 0 64 64">
@@ -7835,8 +8044,21 @@
         activeFeedFloatTime: $("#activeFeedFloatTime"),
         activeFeedSideArrow: $("#activeFeedSideArrow"),
         activeFeedSideText: $("#activeFeedSideText"),
+        activeSleepFloat: $("#activeSleepFloat"),
+        activeSleepFloatMain: $("#activeSleepFloatMain"),
+        activeSleepFloatTitle: $("#activeSleepFloatTitle"),
+        activeSleepFloatTime: $("#activeSleepFloatTime"),
+        activeSleepFloatCumulative: $("#activeSleepFloatCumulative"),
+        activeSleepStateButton: $("#activeSleepStateButton"),
+        activeSleepStateLabel: $("#activeSleepStateLabel"),
+        activeSleepStateMoon: $(".sleep-state-moon", $("#activeSleepStateButton")),
+        activeSleepStateSun: $(".sleep-state-sun", $("#activeSleepStateButton")),
+        activeSleepStopButton: $("#activeSleepStopButton"),
+        activeSleepStopLabel: $("#activeSleepStopLabel"),
         homeActionButtons: $$("[data-home-action]"),
         homeSleepButton: $("#homeSleepButton"),
+        sleepStartTimeButton: $("#sleepStartTimeButton"),
+        sleepStartTimeText: $("#sleepStartTimeText"),
         sleepTimerTab: $("#sleepTimerTab"),
         sleepManualTab: $("#sleepManualTab"),
         sleepTimerPanel: $("#sleepTimerPanel"),
@@ -8723,6 +8945,26 @@
         elements.activeFeedPlayIcon.hidden = !state.paused;
       }
 
+      function renderActiveSleepFloat() {
+        const session = state.sleepSession;
+        const active = Boolean(session);
+        elements.activeSleepFloat.hidden = !active;
+        if (!active) return;
+        const stats = calculateSleepStats(session);
+        const sleeping = stats.currentState === "sleeping";
+        const resumed = stats.lastActiveState === "wake-resume";
+        elements.activeSleepFloatTitle.textContent = sleeping
+          ? "宝宝睡着了"
+          : resumed ? "正在重新哄睡" : "正在哄睡";
+        elements.activeSleepFloatTime.textContent = formatSleepClock(stats.currentPhaseSec);
+        elements.activeSleepFloatCumulative.textContent =
+          `累计睡着 ${formatSleepClock(stats.sleepSec)}`;
+        elements.activeSleepStateLabel.textContent = sleeping ? "醒来继续哄" : "睡着了";
+        elements.activeSleepStopLabel.textContent = sleeping ? "结束睡眠" : "结束记录";
+        elements.activeSleepStateMoon.hidden = sleeping;
+        elements.activeSleepStateSun.hidden = !sleeping;
+      }
+
       function selectHomeDate(dateKey) {
         const today = localDateKey(Date.now());
         const target = dateKey && dateKey <= today ? dateKey : today;
@@ -8825,7 +9067,9 @@
         elements.homeDateLabel.textContent = dateLabel;
         elements.homeNextDateButton.disabled = state.selectedDate >= todayKey;
         elements.homeSleepButton.classList.toggle("has-active", Boolean(state.sleepSession));
+        elements.homeView.classList.toggle("has-active-feed", Boolean(state.activeSide));
         renderActiveFeedFloat();
+        renderActiveSleepFloat();
 
         let directText = `母乳亲喂 ${summary.direct.length}次`;
         if (summary.direct.length) {
@@ -9189,6 +9433,7 @@
       function renderSleepTimer() {
         const session = state.sleepSession;
         if (!session) {
+          elements.sleepStartTimeButton.hidden = true;
           elements.sleepTimerStatus.textContent = "准备记录宝宝睡眠";
           elements.sleepLiveDot.hidden = true;
           elements.sleepPhaseLabel.textContent = "当前状态";
@@ -9202,6 +9447,8 @@
         const stats = calculateSleepStats(session);
         const sleeping = stats.currentState === "sleeping";
         const resumed = stats.lastActiveState === "wake-resume";
+        elements.sleepStartTimeButton.hidden = false;
+        elements.sleepStartTimeText.textContent = formatPickerButtonTime(session.events[0].at);
         elements.sleepTimerStatus.textContent = sleeping
           ? "宝宝睡着了"
           : resumed ? "正在重新哄睡" : "正在哄睡";
@@ -9295,6 +9542,7 @@
         }
         persistSleepSession();
         renderSleepView();
+        renderActiveSleepFloat();
       }
 
       function finishSleepSession() {
@@ -9305,6 +9553,7 @@
         const note = state.sleepSession.note || "";
         state.sleepSession = null;
         persistSleepSession();
+        renderActiveSleepFloat();
         createSleepRecord(events, startedAt, endedAt, note);
         renderSleepSummary();
         showView("sleep-summary");
@@ -13477,6 +13726,28 @@
       elements.saveDiaperButton.addEventListener("click", saveDiaperRecord);
       elements.sleepTimerTab.addEventListener("click", () => setSleepMode("timer"));
       elements.sleepManualTab.addEventListener("click", () => setSleepMode("manual"));
+      elements.sleepStartTimeButton.addEventListener("click", () => {
+        if (!state.sleepSession) return;
+        const events = [...state.sleepSession.events].sort((a, b) => a.at - b.at);
+        const nowMax = roundToMinute(Date.now());
+        const maxTimestamp = events[1]
+          ? Math.min(nowMax, roundToMinute(events[1].at - 60000))
+          : nowMax;
+        openTimePicker(
+          "本次哄睡开始时间",
+          events[0].at,
+          (timestamp) => {
+            if (!state.sleepSession) return;
+            state.sleepSession.startedAt = timestamp;
+            state.sleepSession.events[0].at = timestamp;
+            persistSleepSession();
+            renderSleepView();
+            renderActiveSleepFloat();
+            showToast("开始时间已更新，睡眠时长已重新计算");
+          },
+          { maxTimestamp }
+        );
+      });
       elements.sleepPrimaryButton.addEventListener("click", () => {
         if (!state.sleepSession) {
           appendSleepState("soothe");
@@ -13496,6 +13767,16 @@
           finishSleepSession();
         }
       });
+      elements.activeSleepFloatMain.addEventListener("click", () => openSleep());
+      elements.activeSleepStateButton.addEventListener("click", () => {
+        if (!state.sleepSession) return;
+        if (state.sleepSession.currentState === "sleeping") {
+          appendSleepState("wake-resume");
+        } else {
+          appendSleepState("sleep");
+        }
+      });
+      elements.activeSleepStopButton.addEventListener("click", () => finishSleepSession());
       elements.sleepManualStartButton.addEventListener("click", () => {
         const nowMax = roundToMinute(Date.now());
         openTimePicker(
@@ -13804,6 +14085,9 @@
           state.sleepSession
         ) {
           renderSleepTimer();
+        }
+        if (state.view === "home" && state.sleepSession) {
+          renderActiveSleepFloat();
         }
         if (state.activeSide && !state.paused) {
           accumulateCurrent();
