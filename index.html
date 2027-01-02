@@ -10754,7 +10754,7 @@
         practiceCompleted: false,
         practiceStepIndex: 0,
         practiceStepRemainingMs: 5000,
-        practiceLastTickAt: 0,
+        practicePhaseEndsAt: 0,
         practiceSoundEnabled: false,
         practiceAnimationVersion: 0,
         practiceRecentModes: loadNursingPracticeRecents(),
@@ -14194,7 +14194,7 @@
         state.practiceCompleted = false;
         state.practiceStepIndex = 0;
         state.practiceStepRemainingMs = config.phases[0].seconds * 1000;
-        state.practiceLastTickAt = 0;
+        state.practicePhaseEndsAt = 0;
         state.practiceAnimationVersion += 1;
       }
 
@@ -14590,14 +14590,17 @@
         state.practiceStarting = false;
         if (!state.practiceSessionActive) return;
         state.practiceRunning = true;
-        state.practiceLastTickAt = performance.now();
+        state.practicePhaseEndsAt = performance.now() + state.practiceStepRemainingMs;
         renderNursingPractice();
       }
 
       function pauseNursingPractice() {
         if (!state.practiceRunning) return;
+        if (state.practicePhaseEndsAt) {
+          state.practiceStepRemainingMs = Math.max(0, state.practicePhaseEndsAt - performance.now());
+        }
         state.practiceRunning = false;
-        state.practiceLastTickAt = 0;
+        state.practicePhaseEndsAt = 0;
         stopNursingPracticeVoice();
         renderNursingPractice();
       }
@@ -14625,13 +14628,12 @@
           return;
         }
         const nowTime = performance.now();
-        const delta = state.practiceLastTickAt
-          ? Math.max(0, Math.min(1000, nowTime - state.practiceLastTickAt))
-          : 0;
-        state.practiceLastTickAt = nowTime;
-        if (delta <= 0) return;
-        state.practiceStepRemainingMs -= delta;
+        if (!state.practicePhaseEndsAt) {
+          state.practicePhaseEndsAt = nowTime + state.practiceStepRemainingMs;
+        }
+        state.practiceStepRemainingMs = state.practicePhaseEndsAt - nowTime;
         const config = getNursingPracticeConfig();
+        let cueToPlay = null;
         while (state.practiceStepRemainingMs <= 0) {
           const totalPhases = config.repeatCount
             ? config.repeatCount * config.phases.length
@@ -14640,7 +14642,7 @@
             state.practiceStepRemainingMs = 0;
             state.practiceRunning = false;
             state.practiceCompleted = true;
-            state.practiceLastTickAt = 0;
+            state.practicePhaseEndsAt = 0;
             state.practiceAnimationVersion += 1;
             stopNursingPracticeVoice();
             renderNursingPractice();
@@ -14650,8 +14652,12 @@
           state.practiceStepIndex += 1;
           const nextCue = getNursingPracticeCue();
           state.practiceStepRemainingMs = nextCue.phase.seconds * 1000 + overflow;
+          cueToPlay = nextCue.audio;
+        }
+        if (cueToPlay) {
+          state.practicePhaseEndsAt = nowTime + state.practiceStepRemainingMs;
           state.practiceAnimationVersion += 1;
-          playNursingPracticeAudio(nextCue.audio);
+          playNursingPracticeAudio(cueToPlay);
         }
         renderNursingPractice();
       }
