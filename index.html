@@ -10099,29 +10099,29 @@
       const NURSING_PRACTICES = {
         breathing: {
           label: "腹式呼吸",
-          shortDescription: "慢吸慢呼，让肩膀放松",
+          shortDescription: "慢慢吸气，慢慢呼气",
           guidanceLabel: "轻柔跟练",
           icon: "🌸",
           iconBackground: "#ffe8e3",
           progressNoun: "轮",
           repeatCount: null,
           fullCueCycles: FULL_CUE_CYCLES,
+          cycleAudio: {
+            full: "breathing-full-cycle",
+            short: "breathing-short-cycle"
+          },
           phases: [
             {
               seconds: 5,
               motion: "expanding",
-              fullText: "鼻子慢慢吸气，腹部轻轻鼓起。",
-              shortText: "慢吸",
-              fullAudio: "breathing-full-in",
-              shortAudio: "breathing-in"
+              fullText: "鼻子慢慢吸气，感觉腹部轻轻鼓起。",
+              shortText: "慢慢吸气"
             },
             {
               seconds: 6,
               motion: "contracting",
-              fullText: "嘴巴慢慢呼气，腹部轻轻收回。",
-              shortText: "慢呼",
-              fullAudio: "breathing-full-out",
-              shortAudio: "breathing-out"
+              fullText: "嘴巴慢慢呼气，感觉腹部轻轻收回。",
+              shortText: "慢慢呼气"
             }
           ],
           safety: "自然呼吸，不需要憋气；如有不适请随时停下。",
@@ -10148,16 +10148,16 @@
             {
               seconds: 5,
               motion: "contracting",
-              fullText: "向内收紧、向上提，别屏气。",
-              shortText: "收紧",
+              fullText: "轻轻收紧并上提盆底肌，保持呼吸。",
+              shortText: "收紧上提",
               fullAudio: "kegel-full-tighten",
               shortAudio: "kegel-tighten"
             },
             {
               seconds: 5,
               motion: "expanding",
-              fullText: "慢慢放松盆底肌，不要向下用力。",
-              shortText: "放松",
+              fullText: "慢慢松开盆底肌，让它自然放松。",
+              shortText: "慢慢放松",
               fullAudio: "kegel-full-relax",
               shortAudio: "kegel-relax"
             }
@@ -14257,11 +14257,16 @@
 
       let activeNursingPracticeAudio = null;
       const nursingPracticeAudioCache = new Map();
+      if ("audioSession" in navigator) {
+        try {
+          navigator.audioSession.type = "transient";
+        } catch (error) {
+          // iOS 不支持或限制音频会话类型时，继续使用普通短音频播放。
+        }
+      }
       const NURSING_PRACTICE_AUDIO_KEYS = [
-        "breathing-full-in",
-        "breathing-full-out",
-        "breathing-in",
-        "breathing-out",
+        "breathing-full-cycle",
+        "breathing-short-cycle",
         "kegel-full-tighten",
         "kegel-full-relax",
         "kegel-tighten",
@@ -14287,10 +14292,15 @@
         const config = getNursingPracticeConfig(mode);
         const stepState = getNursingPracticeStepState(mode, stepIndex);
         const useFullCue = stepState.cycleIndex <= config.fullCueCycles;
+        const audio = config.cycleAudio
+          ? stepState.phaseIndex === 0
+            ? useFullCue ? config.cycleAudio.full : config.cycleAudio.short
+            : null
+          : useFullCue ? stepState.phase.fullAudio : stepState.phase.shortAudio;
         return {
           ...stepState,
           text: useFullCue ? stepState.phase.fullText : stepState.phase.shortText,
-          audio: useFullCue ? stepState.phase.fullAudio : stepState.phase.shortAudio
+          audio
         };
       }
 
@@ -14806,6 +14816,7 @@
         state.practiceStepRemainingMs = state.practicePhaseEndsAt - nowTime;
         const config = getNursingPracticeConfig();
         let cueToPlay = null;
+        let transitioned = false;
         while (state.practiceStepRemainingMs <= 0) {
           const totalPhases = config.repeatCount
             ? config.repeatCount * config.phases.length
@@ -14825,11 +14836,12 @@
           const nextCue = getNursingPracticeCue();
           state.practiceStepRemainingMs = nextCue.phase.seconds * 1000 + overflow;
           cueToPlay = nextCue.audio;
+          transitioned = true;
         }
-        if (cueToPlay) {
+        if (transitioned) {
           state.practicePhaseEndsAt = nowTime + state.practiceStepRemainingMs;
           state.practiceAnimationVersion += 1;
-          playNursingPracticeAudio(cueToPlay);
+          if (cueToPlay) playNursingPracticeAudio(cueToPlay);
         }
         renderNursingPractice();
       }
