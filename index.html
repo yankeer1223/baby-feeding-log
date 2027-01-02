@@ -10265,13 +10265,13 @@
             {
               seconds: 5,
               motion: "expanding",
-              fullText: "鼻子慢慢吸气，感觉腹部轻轻鼓起。",
+              fullText: "鼻子慢慢吸气，腹部轻轻鼓起。",
               shortText: "慢慢吸气"
             },
             {
               seconds: 6,
               motion: "contracting",
-              fullText: "嘴巴慢慢呼气，感觉腹部轻轻收回。",
+              fullText: "嘴巴慢慢呼气，腹部轻轻收回。",
               shortText: "慢慢呼气"
             }
           ],
@@ -14407,7 +14407,6 @@
       }
 
       let activeNursingPracticeAudio = null;
-      const nursingPracticeAudioCache = new Map();
       if ("audioSession" in navigator) {
         try {
           navigator.audioSession.type = "transient";
@@ -14456,17 +14455,26 @@
       }
 
       function getNursingPracticeAudio(key) {
-        if (nursingPracticeAudioCache.has(key)) return nursingPracticeAudioCache.get(key);
-        const audio = new Audio();
-        audio.preload = "auto";
-        audio.src = `./audio/nursing-practice/${key}.m4a`;
-        audio.load();
-        nursingPracticeAudioCache.set(key, audio);
+        if (!activeNursingPracticeAudio) {
+          activeNursingPracticeAudio = new Audio();
+          activeNursingPracticeAudio.preload = "auto";
+          activeNursingPracticeAudio.volume = 0.78;
+        }
+        const audio = activeNursingPracticeAudio;
+        if (audio.dataset.audioKey !== key) {
+          audio.dataset.audioKey = key;
+          audio.src = `./audio/nursing-practice/${key}.m4a`;
+          audio.load();
+        }
         return audio;
       }
 
       function preloadNursingPracticeAudio() {
-        NURSING_PRACTICE_AUDIO_KEYS.forEach(getNursingPracticeAudio);
+        NURSING_PRACTICE_AUDIO_KEYS.forEach((key) => {
+          fetch(`./audio/nursing-practice/${key}.m4a`, { cache: "force-cache" }).catch(() => {
+            // HTTP 缓存预取失败时，真正播放会按需重新请求。
+          });
+        });
       }
 
       function stopNursingPracticeVoice() {
@@ -14484,8 +14492,6 @@
         try {
           if (activeNursingPracticeAudio) activeNursingPracticeAudio.pause();
           const audio = getNursingPracticeAudio(key);
-          activeNursingPracticeAudio = audio;
-          audio.volume = 0.78;
           try {
             audio.currentTime = 0;
           } catch (error) {

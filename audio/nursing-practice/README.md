@@ -10,7 +10,7 @@
 
 口令文本：
 
-- `breathing-full-cycle`：第 0 秒“鼻子慢慢吸气，感觉腹部轻轻鼓起”；第 5 秒“嘴巴慢慢呼气，感觉腹部轻轻收回”。
+- `breathing-full-cycle`：第 0 秒“鼻子慢慢吸气，腹部轻轻鼓起”；第 5 秒“嘴巴慢慢呼气，腹部轻轻收回”。
 - `breathing-short-cycle`：第 0 秒“慢慢吸气”；第 5 秒“慢慢呼气”。
 - `kegel-full-tighten`：轻轻收紧并上提盆底肌，保持呼吸。
 - `kegel-full-relax`：慢慢松开盆底肌，让它自然放松。
