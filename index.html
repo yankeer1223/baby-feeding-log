@@ -862,6 +862,11 @@
       margin: 0 2px 4px;
     }
 
+    .timer-control-group {
+      display: flex;
+      flex-direction: column;
+    }
+
     #timerPanel .side-picker {
       padding: 0 0 2px;
     }
@@ -1849,7 +1854,7 @@
     }
 
     .hero-practice-slide.current-practice-slide {
-      height: 76px;
+      height: 84px;
       padding: 9px 10px;
       border-color: var(--practice-ring);
       background: linear-gradient(135deg, var(--practice-soft), #fff 66%, #fff8fb);
@@ -8349,95 +8354,106 @@
       }
 
       .phone.is-timer-view #timerView > .scroll {
-        padding-bottom: calc(56px + max(9px, env(safe-area-inset-bottom)));
+        padding-bottom: calc(58px + max(9px, env(safe-area-inset-bottom)));
       }
 
       .phone.is-timer-view #timerView > .scroll > .segmented {
-        height: 34px;
-        margin-bottom: 4px;
+        height: 38px;
+        margin-bottom: 5px;
       }
 
       .phone.is-timer-view #heroCard {
-        padding: 6px 12px;
+        padding: 10px 14px 9px;
       }
 
       .phone.is-timer-view #heroCard .hero-topline {
-        min-height: 28px;
+        min-height: 32px;
       }
 
       .phone.is-timer-view #heroCard .timer-label {
-        margin-top: 0;
-        font-size: 10px;
+        font-size: 11px;
       }
 
       .phone.is-timer-view #heroCard .total-timer {
-        font-size: 40px;
-        line-height: 1.02;
+        font-size: 52px;
+        line-height: 1.05;
       }
 
       .phone.is-timer-view #heroCard .timer-meta {
-        min-height: 17px;
-        font-size: 10.5px;
+        min-height: 18px;
+        font-size: 12px;
       }
 
       .phone.is-timer-view #heroCard .hero-practice-carousel {
-        margin-top: 5px;
-        padding-top: 4px;
+        margin-top: 7px;
+        padding-top: 6px;
       }
 
-      .phone.is-timer-view .hero-practice-slide.current-practice-slide {
-        height: 68px;
+      .phone.is-timer-view .hero-practice-slide {
+        height: 76px;
       }
 
       .phone.is-timer-view .hero-practice-dots {
-        height: 8px;
+        height: 10px;
+      }
+
+      .phone.is-timer-view #timerPanel {
+        justify-content: flex-start;
+      }
+
+      .phone.is-timer-view #timerPanel > .timer-control-group {
+        margin-top: 23px;
+      }
+
+      .phone.is-timer-view .timer-control-group {
+        gap: 6px;
       }
 
       .phone.is-timer-view #timerPanel .section-heading {
-        margin-bottom: 2px;
+        margin: 0 2px;
       }
 
       .phone.is-timer-view #timerPanel .section-heading h2 {
-        font-size: 13px;
+        font-size: 14px;
       }
 
       .phone.is-timer-view #timerPanel .section-heading span {
-        font-size: 9.5px;
+        font-size: 10px;
       }
 
       .phone.is-timer-view #timerPanel .side-picker {
-        gap: 34px;
+        gap: 24px;
       }
 
       .phone.is-timer-view #timerPanel .side-button {
-        width: 90px;
-        height: 90px;
-        flex-basis: 90px;
-        padding: 8px;
+        width: min(158px, calc((100vw - 68px) / 2));
+        height: min(158px, calc((100vw - 68px) / 2));
+        flex-basis: min(158px, calc((100vw - 68px) / 2));
+        padding: 13px;
       }
 
       .phone.is-timer-view .side-button.is-active .side-sub,
       .phone.is-timer-view .side-button.is-paused .side-sub {
-        font-size: 8px;
+        font-size: 10px;
         white-space: nowrap;
       }
 
       .phone.is-timer-view #timerPanel .status-button {
-        min-height: 50px;
-        padding: 6px 9px;
-        border-radius: 16px;
+        min-height: 68px;
+        padding: 8px 10px;
+        border-radius: 17px;
       }
 
       .phone.is-timer-view .status-grid {
-        gap: 7px;
+        gap: 8px;
       }
 
       .phone.is-timer-view .status-desc {
-        font-size: 9px;
+        font-size: 9.5px;
       }
 
       .phone.is-timer-view .status-time {
-        font-size: 14px;
+        font-size: 15px;
       }
 
       .phone.is-timer-view .cta-dock {
@@ -8445,7 +8461,7 @@
       }
 
       .phone.is-timer-view #timerView .primary-button {
-        height: 48px;
+        height: 50px;
         font-size: 15px;
       }
     }
@@ -8894,51 +8910,55 @@
             </div>
           </section>
 
-          <div class="section-heading">
-            <h2>喂哪一侧</h2>
-            <span id="sideHint">点一侧开始</span>
-          </div>
-          <div class="side-picker">
-            <button class="side-button is-idle" type="button" data-side="left" aria-label="左侧开始">
-              <span class="last-side-badge" data-last-side="left" hidden>上次</span>
-              <span class="side-label">左侧</span>
-              <span class="side-main">
-                <span class="side-icon" aria-hidden="true">▶</span>
-                <span class="side-time" id="leftSideTime">00:00</span>
-              </span>
-              <span class="side-sub" id="leftSideSub">点击开始</span>
-            </button>
-            <button class="side-button is-idle" type="button" data-side="right" aria-label="右侧开始">
-              <span class="last-side-badge" data-last-side="right" hidden>上次</span>
-              <span class="side-label">右侧</span>
-              <span class="side-main">
-                <span class="side-icon" aria-hidden="true">▶</span>
-                <span class="side-time" id="rightSideTime">00:00</span>
-              </span>
-              <span class="side-sub" id="rightSideSub">点击开始</span>
-            </button>
+          <div class="timer-control-group">
+            <div class="section-heading">
+              <h2>喂哪一侧</h2>
+              <span id="sideHint">点一侧开始</span>
+            </div>
+            <div class="side-picker">
+              <button class="side-button is-idle" type="button" data-side="left" aria-label="左侧开始">
+                <span class="last-side-badge" data-last-side="left" hidden>上次</span>
+                <span class="side-label">左侧</span>
+                <span class="side-main">
+                  <span class="side-icon" aria-hidden="true">▶</span>
+                  <span class="side-time" id="leftSideTime">00:00</span>
+                </span>
+                <span class="side-sub" id="leftSideSub">点击开始</span>
+              </button>
+              <button class="side-button is-idle" type="button" data-side="right" aria-label="右侧开始">
+                <span class="last-side-badge" data-last-side="right" hidden>上次</span>
+                <span class="side-label">右侧</span>
+                <span class="side-main">
+                  <span class="side-icon" aria-hidden="true">▶</span>
+                  <span class="side-time" id="rightSideTime">00:00</span>
+                </span>
+                <span class="side-sub" id="rightSideSub">点击开始</span>
+              </button>
+            </div>
           </div>
 
-          <div class="section-heading">
-            <h2>当前状态</h2>
-            <span>状态变了再点一下</span>
-          </div>
-          <div class="status-grid" id="statusGrid" aria-label="宝宝当前吃奶状态">
-            <button class="status-button is-selected" type="button" data-status="effective" aria-pressed="true">
-              <span class="status-name"><i aria-hidden="true"></i>有效吃奶</span>
-              <span class="status-desc">连续吞咽、咕咚咕咚</span>
-              <strong class="status-time" data-status-time="effective">00:00</strong>
-            </button>
-            <button class="status-button" type="button" data-status="resting" aria-pressed="false">
-              <span class="status-name"><i aria-hidden="true"></i>安抚 / 睡着</span>
-              <span class="status-desc">轻吸、含着或睡着了</span>
-              <strong class="status-time" data-status-time="resting">00:00</strong>
-            </button>
-            <button class="status-button" type="button" data-status="crying" aria-pressed="false">
-              <span class="status-name"><i aria-hidden="true"></i>哭闹</span>
-              <span class="status-desc">哭闹、烦躁、扭动</span>
-              <strong class="status-time" data-status-time="crying">00:00</strong>
-            </button>
+          <div class="timer-control-group">
+            <div class="section-heading">
+              <h2>当前状态</h2>
+              <span>状态变了再点一下</span>
+            </div>
+            <div class="status-grid" id="statusGrid" aria-label="宝宝当前吃奶状态">
+              <button class="status-button is-selected" type="button" data-status="effective" aria-pressed="true">
+                <span class="status-name"><i aria-hidden="true"></i>有效吃奶</span>
+                <span class="status-desc">连续吞咽、咕咚咕咚</span>
+                <strong class="status-time" data-status-time="effective">00:00</strong>
+              </button>
+              <button class="status-button" type="button" data-status="resting" aria-pressed="false">
+                <span class="status-name"><i aria-hidden="true"></i>安抚 / 睡着</span>
+                <span class="status-desc">轻吸、含着或睡着了</span>
+                <strong class="status-time" data-status-time="resting">00:00</strong>
+              </button>
+              <button class="status-button" type="button" data-status="crying" aria-pressed="false">
+                <span class="status-name"><i aria-hidden="true"></i>哭闹</span>
+                <span class="status-desc">哭闹、烦躁、扭动</span>
+                <strong class="status-time" data-status-time="crying">00:00</strong>
+              </button>
+            </div>
           </div>
         </div>
 
