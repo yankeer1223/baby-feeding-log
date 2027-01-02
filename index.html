@@ -1823,151 +1823,162 @@
     }
 
     .hero-practice-slide.current-practice-slide {
-      padding: 9px 9px 9px 10px;
+      height: 76px;
+      padding: 9px 10px;
       border-color: var(--practice-ring);
       background: linear-gradient(135deg, var(--practice-soft), #fff 66%, #fff8fb);
-      display: flex;
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr) auto;
+      column-gap: 12px;
       align-items: center;
-      gap: 9px;
     }
 
-    .hero-practice-mascot {
-      position: relative;
+    .hero-practice-primary {
       width: 54px;
       height: 54px;
-      flex: 0 0 54px;
-      padding: 4px;
+      padding: 0;
       border: 0;
       border-radius: 17px;
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.92);
-      display: grid;
-      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--practice-accent), var(--practice-accent-2));
+      box-shadow: 0 8px 18px var(--practice-button-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 9px;
+      line-height: 1;
+      font-weight: 780;
       cursor: pointer;
     }
 
-    .hero-practice-mascot > span {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
+    .hero-practice-primary svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
     }
 
-    .hero-practice-mascot svg {
-      width: 38px;
-      height: 38px;
-    }
-
-    .hero-practice-mascot > span.is-expanding {
-      animation: characterOpen var(--phase-seconds) ease-in-out both;
-    }
-
-    .hero-practice-mascot > span.is-contracting {
-      animation: characterClose var(--phase-seconds) ease-in-out both;
-    }
-
-    .hero-practice-mascot > span.is-paused {
-      animation-play-state: paused;
-    }
-
-    .hero-practice-mascot > i {
-      position: absolute;
-      right: 3px;
-      bottom: 3px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      color: #796a73;
-      background: #fff;
-      box-shadow: 0 2px 6px rgba(85, 57, 70, 0.12);
-      display: grid;
-      place-items: center;
-      font-size: 9px;
-      font-style: normal;
+    .hero-practice-primary:disabled {
+      opacity: 0.48;
+      box-shadow: none;
+      cursor: not-allowed;
     }
 
     .hero-practice-copy {
       min-width: 0;
-      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      color: inherit;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
     }
 
     .hero-practice-title-row {
+      height: 24px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 5px;
+      gap: 6px;
     }
 
-    .hero-practice-round {
+    .hero-practice-mini-icon {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .hero-practice-mini-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .hero-practice-title-row strong {
+      color: #30272c;
+      font-size: 12.5px;
+      line-height: 1;
+      font-weight: 770;
+      white-space: nowrap;
+    }
+
+    .hero-practice-meta {
+      height: 20px;
+      padding-left: 22px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
       color: var(--practice-accent);
       font-size: 9px;
-      font-weight: 700;
-      white-space: nowrap;
+      line-height: 1;
+      font-weight: 740;
       font-variant-numeric: tabular-nums;
     }
 
-    .hero-practice-title {
-      max-width: 100%;
-      padding: 0;
-      border: 0;
-      color: #30272c;
-      background: transparent;
+    .hero-practice-meta b {
+      color: #33282f;
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .hero-practice-meta i {
+      color: #b9aab2;
+      font-style: normal;
+      white-space: nowrap;
+    }
+
+    .hero-practice-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-practice-quick-switch {
+      width: 44px;
+      height: 44px;
+      padding: 0 5px;
+      border: 1px solid rgba(233, 88, 134, 0.22);
+      border-radius: 13px;
+      color: var(--practice-accent);
+      background: var(--practice-soft);
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      font-size: 11.5px;
-      font-weight: 720;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 780;
       white-space: nowrap;
       cursor: pointer;
     }
 
-    .hero-practice-title i {
-      color: #a68d97;
-      font-size: 13px;
-      font-style: normal;
-      line-height: 1;
-    }
-
-    .hero-practice-phase {
-      margin-top: 5px;
-      min-height: 28px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .hero-practice-phase strong {
-      color: var(--practice-accent);
-      font-size: 10.5px;
-      line-height: 1.3;
-    }
-
-    .hero-practice-phase span {
-      color: #74666d;
-      font-size: 9.5px;
-      white-space: nowrap;
-    }
-
-    .hero-practice-phase b {
-      color: #33282f;
-      font-size: 13px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hero-practice-controls {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-left: 2px;
+    .hero-practice-quick-switch svg {
+      width: 11px;
+      height: 11px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .hero-practice-voice {
-      width: 32px;
-      height: 32px;
+      width: 44px;
+      height: 44px;
       padding: 0;
       border: 0;
-      border-radius: 10px;
+      border-radius: 13px;
       color: #86747d;
       background: #fff;
       box-shadow: 0 2px 7px rgba(104, 70, 84, 0.08);
@@ -1982,8 +1993,8 @@
     }
 
     .hero-practice-voice svg {
-      width: 17px;
-      height: 17px;
+      width: 20px;
+      height: 20px;
       fill: none;
       stroke: currentColor;
       stroke-width: 1.8;
@@ -1991,22 +2002,12 @@
       stroke-linejoin: round;
     }
 
-    .hero-practice-toggle {
-      height: 32px;
-      padding: 0 8px;
-      border: 0;
-      border-radius: 10px;
-      color: #fff;
-      background: linear-gradient(135deg, var(--practice-accent), var(--practice-accent-2));
-      box-shadow: 0 4px 10px var(--practice-button-shadow);
-      font-size: 9px;
-      font-weight: 720;
-      cursor: pointer;
-    }
-
-    .hero-practice-toggle:disabled {
-      opacity: 0.48;
-      box-shadow: none;
+    .hero-practice-primary:focus-visible,
+    .hero-practice-copy:focus-visible,
+    .hero-practice-quick-switch:focus-visible,
+    .hero-practice-voice:focus-visible {
+      outline: 2px solid var(--practice-ring);
+      outline-offset: 2px;
     }
 
     .hero-practice-dots {
@@ -8703,31 +8704,36 @@
                   </div>
                 </section>
                 <section class="hero-practice-slide current-practice-slide" id="heroPracticeSlide" data-hero-slide="1">
-                  <button class="hero-practice-mascot" id="practiceCardOpenButton" type="button" aria-label="展开当前练习动画">
-                    <span id="practiceCardMascot"></span>
-                    <i aria-hidden="true">↗</i>
+                  <button class="hero-practice-primary" id="practiceCardToggle" type="button" aria-label="开始练习">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5.2c0-1 1.1-1.6 1.9-1.1l10 6.8c.8.5.8 1.7 0 2.2l-10 6.8c-.8.5-1.9-.1-1.9-1.1V5.2z"></path>
+                    </svg>
+                    <span>开始</span>
                   </button>
-                  <div class="hero-practice-copy">
-                    <div class="hero-practice-title-row">
-                      <button class="hero-practice-title" id="practiceCardPickerButton" type="button" aria-label="切换练习">
-                        <span id="practiceCardTitle">腹式呼吸</span>
-                        <i aria-hidden="true">⌄</i>
-                      </button>
-                      <span class="hero-practice-round" id="practiceCardRound">第 1 轮</span>
-                    </div>
-                    <div class="hero-practice-phase">
-                      <strong id="practiceCardPhase">慢慢打开</strong>
-                      <span><b id="practiceCardCount">4</b> 秒</span>
-                    </div>
-                  </div>
+                  <button class="hero-practice-copy" id="practiceCardOpenButton" type="button" aria-label="打开腹式呼吸详情">
+                    <span class="hero-practice-title-row">
+                      <span class="hero-practice-mini-icon" id="practiceCardMascot" aria-hidden="true">🌸</span>
+                      <strong id="practiceCardTitle">腹式呼吸</strong>
+                    </span>
+                    <span class="hero-practice-meta">
+                      <span id="practiceCardRound">第 1 轮</span>
+                      <i aria-hidden="true">·</i>
+                      <span><b id="practiceCardCount">5</b> <span id="practiceCardCountUnit">秒</span></span>
+                    </span>
+                  </button>
                   <div class="hero-practice-controls">
+                    <button class="hero-practice-quick-switch" id="practiceCardPickerButton" type="button" aria-label="切换练习">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 8h14m0 0-4-4m4 4-4 4M20 16H6m0 0 4 4m-4-4 4-4"></path>
+                      </svg>
+                      <span>换</span>
+                    </button>
                     <button class="hero-practice-voice" id="practiceCardVoice" type="button" aria-label="开启轻柔口令" aria-pressed="false">
                       <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M4 10v4h4l5 4V6L8 10H4z"></path>
                         <path d="M4 4l16 16"></path>
                       </svg>
                     </button>
-                    <button class="hero-practice-toggle" id="practiceCardToggle" type="button">开始</button>
                   </div>
                 </section>
               </div>
@@ -10630,8 +10636,8 @@
         practiceCardPickerButton: $("#practiceCardPickerButton"),
         practiceCardTitle: $("#practiceCardTitle"),
         practiceCardRound: $("#practiceCardRound"),
-        practiceCardPhase: $("#practiceCardPhase"),
         practiceCardCount: $("#practiceCardCount"),
+        practiceCardCountUnit: $("#practiceCardCountUnit"),
         practiceCardVoice: $("#practiceCardVoice"),
         practiceCardToggle: $("#practiceCardToggle"),
         heroCard: $("#heroCard"),
@@ -14284,39 +14290,45 @@
         elements.practiceCardTitle.textContent = config.label;
         elements.practiceCardRound.textContent =
           state.practiceCompleted ? "已完成" : `第 ${cue.cycleIndex} ${config.progressNoun}`;
-        elements.practiceCardPhase.textContent =
-          state.practiceCompleted ? "一组完成" : cue.text;
         elements.practiceCardCount.textContent =
           state.practiceCompleted
-            ? "0"
+            ? String(config.repeatCount || 0)
             : String(Math.max(1, Math.ceil(state.practiceStepRemainingMs / 1000)));
+        elements.practiceCardCountUnit.textContent = state.practiceCompleted ? "次" : "秒";
         elements.practiceCardMascot.innerHTML = renderNursingPracticeIcon(state.practiceMode);
-        elements.practiceCardMascot.style.setProperty("--phase-seconds", `${cue.phase.seconds}s`);
-        const mascotKey = `${state.practiceMode}:${state.practiceAnimationVersion}`;
-        if (elements.heroPracticeSlide.dataset.mascotKey !== mascotKey) {
-          elements.heroPracticeSlide.dataset.mascotKey = mascotKey;
-          elements.practiceCardMascot.classList.remove("is-expanding", "is-contracting");
-          if (state.practiceSessionActive) {
-            void elements.practiceCardMascot.offsetWidth;
-            elements.practiceCardMascot.classList.add(`is-${cue.phase.motion}`);
-          }
-        }
-        elements.practiceCardMascot.classList.toggle("is-paused", !state.practiceRunning || state.paused);
+        elements.practiceCardOpenButton.setAttribute("aria-label", `打开${config.label}详情`);
+        elements.practiceCardPickerButton.setAttribute("aria-label", `切换练习，当前为${config.label}`);
         elements.practiceCardVoice.setAttribute("aria-pressed", String(state.practiceSoundEnabled));
         elements.practiceCardVoice.setAttribute(
           "aria-label",
           state.practiceSoundEnabled ? "关闭轻柔口令" : "开启轻柔口令"
         );
         elements.practiceCardVoice.innerHTML = renderNursingPracticeVoiceIcon(state.practiceSoundEnabled);
-        elements.practiceCardToggle.textContent = state.practiceStarting
-          ? "准备"
-          : state.practiceRunning
-            ? "暂停"
-            : !feedCanRun
-              ? "暂停中"
-              : state.practiceCompleted
-                ? "再来一组"
-                : state.practiceSessionActive ? "继续" : "开始";
+        let cardActionLabel = "开始";
+        let cardActionIcon = "play";
+        let cardActionAriaLabel = "开始练习";
+        if (state.practiceStarting) {
+          cardActionLabel = "准备";
+          cardActionAriaLabel = "正在准备口令";
+        } else if (state.practiceRunning) {
+          cardActionLabel = "暂停";
+          cardActionIcon = "pause";
+          cardActionAriaLabel = "暂停练习";
+        } else if (!feedCanRun) {
+          cardActionLabel = "暂停中";
+          cardActionAriaLabel = "亲喂暂停中";
+        } else if (state.practiceCompleted) {
+          cardActionLabel = "再来";
+          cardActionAriaLabel = "再来一组";
+        } else if (state.practiceSessionActive) {
+          cardActionLabel = "继续";
+          cardActionAriaLabel = "继续练习";
+        }
+        const cardActionIconMarkup = cardActionIcon === "pause"
+          ? `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.2"></rect><rect x="14" y="4" width="4" height="16" rx="1.2"></rect></svg>`
+          : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c0-1 1.1-1.6 1.9-1.1l10 6.8c.8.5.8 1.7 0 2.2l-10 6.8c-.8.5-1.9-.1-1.9-1.1V5.2z"></path></svg>`;
+        elements.practiceCardToggle.innerHTML = `${cardActionIconMarkup}<span>${cardActionLabel}</span>`;
+        elements.practiceCardToggle.setAttribute("aria-label", cardActionAriaLabel);
         elements.practiceCardToggle.disabled = !feedCanRun || state.practiceStarting;
       }
 
