@@ -120,13 +120,7 @@
       content: "";
       position: absolute;
       pointer-events: none;
-      width: 220px;
-      height: 220px;
-      top: -125px;
-      right: -65px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
-      filter: blur(2px);
+      display: none;
     }
 
     .topbar {
@@ -233,7 +227,8 @@
       border: 0;
       border-radius: 999px;
       color: var(--ink-soft);
-      background: rgba(255, 255, 255, 0.62);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 9px rgba(108, 65, 86, 0.06);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -257,7 +252,8 @@
       min-width: 58px;
       height: 38px;
       padding: 0 10px;
-      background: rgba(255, 255, 255, 0.62);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 9px rgba(108, 65, 86, 0.06);
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -407,6 +403,36 @@
       justify-content: space-between;
       gap: 12px;
       min-height: 32px;
+    }
+
+    .hero-start-time-button {
+      min-height: 28px;
+      padding: 0 7px 0 9px;
+      border: 1px solid rgba(233, 88, 134, 0.14);
+      border-radius: 99px;
+      color: #8b747e;
+      background: rgba(255, 255, 255, 0.82);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9.5px;
+      line-height: 1;
+      font-weight: 650;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .hero-start-time-button strong {
+      color: #3c3138;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-start-time-button em {
+      color: #c5b3bc;
+      font-size: 14px;
+      font-style: normal;
+      line-height: 1;
     }
 
     .session-pill {
@@ -5592,34 +5618,39 @@
     }
 
     .sleep-start-time-card {
-      width: 100%;
-      min-height: 44px;
-      margin-bottom: 11px;
-      padding: 0 13px;
-      border: 1px solid rgba(116, 78, 96, 0.1);
-      border-radius: 15px;
-      color: #72646c;
-      background: rgba(255, 255, 255, 0.88);
-      box-shadow: 0 4px 14px rgba(105, 64, 84, 0.05);
-      display: grid;
-      grid-template-columns: 1fr auto auto;
+      position: absolute;
+      z-index: 3;
+      top: 12px;
+      right: 12px;
+      min-height: 28px;
+      margin: 0;
+      padding: 0 7px 0 9px;
+      border: 1px solid rgba(116, 94, 186, 0.16);
+      border-radius: 99px;
+      color: #84758a;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 3px 10px rgba(89, 71, 146, 0.06);
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      text-align: left;
+      gap: 4px;
+      font-size: 9.5px;
+      line-height: 1;
+      font-weight: 650;
+      white-space: nowrap;
       cursor: pointer;
     }
 
     .sleep-start-time-card strong {
-      color: var(--ink);
-      font-size: 12px;
+      color: #3c3542;
+      font-size: 11px;
       font-variant-numeric: tabular-nums;
     }
 
     .sleep-start-time-card em {
-      color: #c7b9c1;
-      font-size: 20px;
+      color: #b9adc7;
+      font-size: 14px;
       font-style: normal;
+      line-height: 1;
     }
 
     .sleep-timer-hero,
@@ -5647,6 +5678,11 @@
     .sleep-timer-hero > * {
       position: relative;
       z-index: 1;
+    }
+
+    .sleep-timer-hero > .sleep-start-time-card {
+      position: absolute;
+      z-index: 3;
     }
 
     .sleep-timer-statusline {
@@ -8280,6 +8316,7 @@
         border: 0;
         border-radius: 0;
         box-shadow: none;
+        background: linear-gradient(180deg, #fffafd 0%, #ffffff 48%, #fffafd 100%);
       }
     }
 
@@ -8302,6 +8339,114 @@
         width: 118px;
         height: 118px;
         flex-basis: 118px;
+      }
+    }
+
+    @media (max-width: 520px) and (max-height: 860px) {
+      .phone.is-timer-view .topbar {
+        min-height: 62px;
+        padding-top: 7px;
+      }
+
+      .phone.is-timer-view #timerView > .scroll {
+        padding-bottom: calc(56px + max(9px, env(safe-area-inset-bottom)));
+      }
+
+      .phone.is-timer-view #timerView > .scroll > .segmented {
+        height: 34px;
+        margin-bottom: 4px;
+      }
+
+      .phone.is-timer-view #heroCard {
+        padding: 6px 12px;
+      }
+
+      .phone.is-timer-view #heroCard .hero-topline {
+        min-height: 28px;
+      }
+
+      .phone.is-timer-view #heroCard .timer-label {
+        margin-top: 0;
+        font-size: 10px;
+      }
+
+      .phone.is-timer-view #heroCard .total-timer {
+        font-size: 40px;
+        line-height: 1.02;
+      }
+
+      .phone.is-timer-view #heroCard .timer-meta {
+        min-height: 17px;
+        font-size: 10.5px;
+      }
+
+      .phone.is-timer-view #heroCard .hero-practice-carousel {
+        margin-top: 5px;
+        padding-top: 4px;
+      }
+
+      .phone.is-timer-view .hero-practice-slide.current-practice-slide {
+        height: 68px;
+      }
+
+      .phone.is-timer-view .hero-practice-dots {
+        height: 8px;
+      }
+
+      .phone.is-timer-view #timerPanel .section-heading {
+        margin-bottom: 2px;
+      }
+
+      .phone.is-timer-view #timerPanel .section-heading h2 {
+        font-size: 13px;
+      }
+
+      .phone.is-timer-view #timerPanel .section-heading span {
+        font-size: 9.5px;
+      }
+
+      .phone.is-timer-view #timerPanel .side-picker {
+        gap: 34px;
+      }
+
+      .phone.is-timer-view #timerPanel .side-button {
+        width: 90px;
+        height: 90px;
+        flex-basis: 90px;
+        padding: 8px;
+      }
+
+      .phone.is-timer-view .side-button.is-active .side-sub,
+      .phone.is-timer-view .side-button.is-paused .side-sub {
+        font-size: 8px;
+        white-space: nowrap;
+      }
+
+      .phone.is-timer-view #timerPanel .status-button {
+        min-height: 50px;
+        padding: 6px 9px;
+        border-radius: 16px;
+      }
+
+      .phone.is-timer-view .status-grid {
+        gap: 7px;
+      }
+
+      .phone.is-timer-view .status-desc {
+        font-size: 9px;
+      }
+
+      .phone.is-timer-view .status-time {
+        font-size: 14px;
+      }
+
+      .phone.is-timer-view .cta-dock {
+        padding: 8px 16px max(9px, env(safe-area-inset-bottom));
+      }
+
+      .phone.is-timer-view #timerView .primary-button {
+        height: 48px;
+        font-size: 15px;
       }
     }
 
@@ -8683,6 +8828,11 @@
                 <i aria-hidden="true"></i>
                 <span id="sessionText">准备开始</span>
               </div>
+              <button class="hero-start-time-button" id="nursingStartTimeButton" type="button" hidden>
+                <span>开始于</span>
+                <strong id="nursingStartTimeText"></strong>
+                <em aria-hidden="true">›</em>
+              </button>
             </div>
 
             <div class="timer-label">本次已记录</div>
@@ -9358,12 +9508,12 @@
         </div>
 
         <div id="sleepTimerPanel">
-          <button class="sleep-start-time-card" id="sleepStartTimeButton" type="button" hidden>
-            <span>本次哄睡开始于</span>
-            <strong id="sleepStartTimeText"></strong>
-            <em aria-hidden="true">›</em>
-          </button>
           <section class="sleep-timer-hero">
+            <button class="sleep-start-time-card" id="sleepStartTimeButton" type="button" hidden>
+              <span>开始于</span>
+              <strong id="sleepStartTimeText"></strong>
+              <em aria-hidden="true">›</em>
+            </button>
             <div class="sleep-timer-icon" aria-hidden="true">
               <svg viewBox="0 0 64 64">
                 <path d="M42.6 11.8C34.2 11.4 26.7 16.9 24.9 25C23 33.7 28.3 42.1 36.8 44.6C39.4 45.4 42.1 45.3 44.6 44.5C39.4 42.2 35.8 37.1 36.1 31.1C36.4 23.6 41.5 17.6 48.7 15.8C47.1 13.5 45.1 12.2 42.6 11.8Z" fill="#9884DF" stroke="#6654B4" stroke-width="2.3" stroke-linejoin="round"></path>
@@ -10599,6 +10749,8 @@
         manualPanel: $("#manualPanel"),
         activeTimerStartCard: $("#activeTimerStartCard"),
         manualBackfillCard: $("#manualBackfillCard"),
+        nursingStartTimeButton: $("#nursingStartTimeButton"),
+        nursingStartTimeText: $("#nursingStartTimeText"),
         timerStartTimeButton: $("#timerStartTimeButton"),
         timerStartTimeText: $("#timerStartTimeText"),
         activeTimerLiveSide: $("#activeTimerLiveSide"),
@@ -13991,6 +14143,14 @@
         const sums = sumDurations();
         const isIdle = !state.activeSide;
         const totalText = formatTime(sums.total);
+        const activeTimer = Boolean(state.activeSide && !state.timerEnded);
+
+        elements.nursingStartTimeButton.hidden = !activeTimer;
+        if (activeTimer) {
+          elements.nursingStartTimeText.textContent = Number.isFinite(state.sessionStartedAt)
+            ? formatPickerButtonTime(state.sessionStartedAt)
+            : "—";
+        }
 
         elements.totalTimer.textContent = totalText;
         elements.effectiveTimer.textContent = formatTime(sums.effective);
@@ -16984,6 +17144,7 @@
       function showView(view) {
         hideToast();
         state.view = view;
+        elements.phone.classList.toggle("is-timer-view", view === "timer");
         const editingSupplement = view === "supplement" && Boolean(
           state.records.find((record) =>
             record.id === state.editingRecordId && record.type === "supplement"
@@ -17898,7 +18059,7 @@
           renderManualForm();
         });
       });
-      elements.timerStartTimeButton.addEventListener("click", () => {
+      const openActiveTimerStartTimePicker = () => {
         openTimePicker(
           "本次亲喂开始时间",
           state.sessionStartedAt || Date.now(),
@@ -17908,7 +18069,9 @@
           },
           { maxTimestamp: roundToMinute(Date.now()) }
         );
-      });
+      };
+      elements.timerStartTimeButton.addEventListener("click", openActiveTimerStartTimePicker);
+      elements.nursingStartTimeButton.addEventListener("click", openActiveTimerStartTimePicker);
       elements.manualStartTimeButton.addEventListener("click", () => {
         openTimePicker("开始时间", manualStartTimestamp() || Date.now(), (timestamp) => {
           state.manualStartAt = timestamp;
