@@ -1930,8 +1930,9 @@
 
     .hero-practice-phase {
       margin-top: 5px;
+      min-height: 28px;
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 5px;
     }
 
@@ -1957,12 +1958,13 @@
       flex: 0 0 auto;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 9px;
+      margin-left: 2px;
     }
 
     .hero-practice-voice {
-      width: 29px;
-      height: 29px;
+      width: 32px;
+      height: 32px;
       padding: 0;
       border: 0;
       border-radius: 10px;
@@ -1980,8 +1982,8 @@
     }
 
     .hero-practice-voice svg {
-      width: 15px;
-      height: 15px;
+      width: 17px;
+      height: 17px;
       fill: none;
       stroke: currentColor;
       stroke-width: 1.8;
@@ -1990,7 +1992,7 @@
     }
 
     .hero-practice-toggle {
-      height: 29px;
+      height: 32px;
       padding: 0 8px;
       border: 0;
       border-radius: 10px;
@@ -2114,9 +2116,12 @@
     }
 
     .practice-rich-heading h2 {
+      height: 70px;
       max-width: 310px;
       margin: 5px auto 0;
       color: var(--practice-accent);
+      display: grid;
+      place-items: center;
       font-size: 27px;
       line-height: 1.28;
       font-weight: 780;
@@ -2126,6 +2131,10 @@
     .practice-rich-heading.is-compact h2 {
       font-size: 38px;
       line-height: 1.1;
+    }
+
+    .practice-rich-heading h2 > span {
+      display: block;
     }
 
     .practice-rich-timer {
@@ -8715,8 +8724,7 @@
                     <button class="hero-practice-voice" id="practiceCardVoice" type="button" aria-label="开启轻柔口令" aria-pressed="false">
                       <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M4 10v4h4l5 4V6L8 10H4z"></path>
-                        <path d="M16 9c1.7 1.7 1.7 4.3 0 6"></path>
-                        <path d="M19 6c3.1 3.1 3.1 8.9 0 12"></path>
+                        <path d="M4 4l16 16"></path>
                       </svg>
                     </button>
                     <button class="hero-practice-toggle" id="practiceCardToggle" type="button">开始</button>
@@ -8899,8 +8907,7 @@
           <button class="practice-voice" id="practiceVoiceToggle" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 10v4h4l5 4V6L8 10H4z"></path>
-              <path d="M16 9c1.7 1.7 1.7 4.3 0 6"></path>
-              <path d="M19 6c3.1 3.1 3.1 8.9 0 12"></path>
+              <path d="M4 4l16 16"></path>
             </svg>
             <span id="practiceVoiceText">口令 · 关</span>
           </button>
@@ -9983,7 +9990,7 @@
           fullCueCycles: FULL_CUE_CYCLES,
           phases: [
             {
-              seconds: 4,
+              seconds: 5,
               motion: "contracting",
               fullText: "向内收紧、向上提，别屏气。",
               shortText: "收紧",
@@ -10597,7 +10604,6 @@
         practiceContextTitle: $("#practiceContextTitle"),
         practiceContextTime: $("#practiceContextTime"),
         practiceVoiceToggle: $("#practiceVoiceToggle"),
-        practiceVoiceText: $("#practiceVoiceText"),
         practiceStage: $("#practiceStage"),
         practiceSwitchButton: $("#practiceSwitchButton"),
         practiceSwitchIcon: $("#practiceSwitchIcon"),
@@ -10744,6 +10750,7 @@
         practiceMode: "breathing",
         practiceSessionActive: false,
         practiceRunning: false,
+        practiceStarting: false,
         practiceCompleted: false,
         practiceStepIndex: 0,
         practiceStepRemainingMs: 5000,
@@ -14083,6 +14090,18 @@
       }
 
       let activeNursingPracticeAudio = null;
+      const nursingPracticeAudioCache = new Map();
+      const NURSING_PRACTICE_AUDIO_KEYS = [
+        "breathing-full-in",
+        "breathing-full-out",
+        "breathing-in",
+        "breathing-out",
+        "kegel-full-tighten",
+        "kegel-full-relax",
+        "kegel-tighten",
+        "kegel-relax",
+        "voice-on"
+      ];
 
       function getNursingPracticeConfig(mode = state.practiceMode) {
         return NURSING_PRACTICES[mode] || NURSING_PRACTICES.breathing;
@@ -14109,6 +14128,20 @@
         };
       }
 
+      function getNursingPracticeAudio(key) {
+        if (nursingPracticeAudioCache.has(key)) return nursingPracticeAudioCache.get(key);
+        const audio = new Audio();
+        audio.preload = "auto";
+        audio.src = `./audio/nursing-practice/${key}.m4a`;
+        audio.load();
+        nursingPracticeAudioCache.set(key, audio);
+        return audio;
+      }
+
+      function preloadNursingPracticeAudio() {
+        NURSING_PRACTICE_AUDIO_KEYS.forEach(getNursingPracticeAudio);
+      }
+
       function stopNursingPracticeVoice() {
         if (!activeNursingPracticeAudio) return;
         activeNursingPracticeAudio.pause();
@@ -14120,21 +14153,23 @@
       }
 
       function playNursingPracticeAudio(key) {
-        if (!state.practiceSoundEnabled || !key) return;
+        if (!state.practiceSoundEnabled || !key) return Promise.resolve(false);
         try {
-          if (!activeNursingPracticeAudio) {
-            activeNursingPracticeAudio = new Audio();
-            activeNursingPracticeAudio.preload = "auto";
+          if (activeNursingPracticeAudio) activeNursingPracticeAudio.pause();
+          const audio = getNursingPracticeAudio(key);
+          activeNursingPracticeAudio = audio;
+          audio.volume = 0.78;
+          try {
+            audio.currentTime = 0;
+          } catch (error) {
+            // 首次载入时浏览器可能尚未允许设置进度。
           }
-          activeNursingPracticeAudio.pause();
-          activeNursingPracticeAudio.src = `./audio/nursing-practice/${key}.m4a`;
-          activeNursingPracticeAudio.volume = 0.78;
-          activeNursingPracticeAudio.currentTime = 0;
-          activeNursingPracticeAudio.play().catch(() => {
-            // 用户尚未允许播放时保持静音，画面计时不受影响。
-          });
+          return audio.play()
+            .then(() => true)
+            .catch(() => false);
         } catch (error) {
           // 音频不可用时继续提供静音动画。
+          return Promise.resolve(false);
         }
       }
 
@@ -14155,6 +14190,7 @@
         stopNursingPracticeVoice();
         state.practiceSessionActive = false;
         state.practiceRunning = false;
+        state.practiceStarting = false;
         state.practiceCompleted = false;
         state.practiceStepIndex = 0;
         state.practiceStepRemainingMs = config.phases[0].seconds * 1000;
@@ -14166,6 +14202,16 @@
         if (state.view !== "timer") return;
         elements.nursingPracticeEntry.hidden = true;
         elements.topbarActions.hidden = true;
+      }
+
+      function renderNursingPracticeVoiceIcon(enabled) {
+        return `<svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10v4h4l5 4V6L8 10H4z"></path>
+          ${enabled
+            ? `<path d="M16 9c1.7 1.7 1.7 4.3 0 6"></path>
+               <path d="M19 6c3.1 3.1 3.1 8.9 0 12"></path>`
+            : `<path d="M4 4l16 16"></path>`}
+        </svg>`;
       }
 
       function renderNursingPracticeIcon(mode) {
@@ -14261,14 +14307,17 @@
           "aria-label",
           state.practiceSoundEnabled ? "关闭轻柔口令" : "开启轻柔口令"
         );
-        elements.practiceCardToggle.textContent = state.practiceRunning
-          ? "暂停"
-          : !feedCanRun
-            ? "暂停中"
-            : state.practiceCompleted
-              ? "再来一组"
-              : state.practiceSessionActive ? "继续" : "开始";
-        elements.practiceCardToggle.disabled = !feedCanRun;
+        elements.practiceCardVoice.innerHTML = renderNursingPracticeVoiceIcon(state.practiceSoundEnabled);
+        elements.practiceCardToggle.textContent = state.practiceStarting
+          ? "准备"
+          : state.practiceRunning
+            ? "暂停"
+            : !feedCanRun
+              ? "暂停中"
+              : state.practiceCompleted
+                ? "再来一组"
+                : state.practiceSessionActive ? "继续" : "开始";
+        elements.practiceCardToggle.disabled = !feedCanRun || state.practiceStarting;
       }
 
       function renderNursingPractice() {
@@ -14300,18 +14349,19 @@
           `返回亲喂计时，当前${elements.practiceContextTitle.textContent} ${formatTime(sums.total)}`
         );
         elements.practiceVoiceToggle.setAttribute("aria-pressed", String(state.practiceSoundEnabled));
-        elements.practiceVoiceText.textContent =
-          state.practiceSoundEnabled ? "口令 · 开" : "口令 · 关";
+        elements.practiceVoiceToggle.innerHTML =
+          `${renderNursingPracticeVoiceIcon(state.practiceSoundEnabled)}<span id="practiceVoiceText">${state.practiceSoundEnabled ? "口令 · 开" : "口令 · 关"}</span>`;
         elements.practiceTitle.textContent = config.label;
         elements.practiceSwitchIcon.innerHTML = renderNursingPracticeIcon(state.practiceMode);
         elements.practiceSwitchButton.setAttribute("aria-label", `切换练习，当前为${config.label}`);
         elements.practiceStage.classList.toggle("is-kegel", state.practiceMode === "kegel");
         elements.practiceDurationLabel.textContent = config.guidanceLabel;
-        elements.practicePhaseLabel.innerHTML = completed
+        const cueMarkup = completed
           ? "一组完成"
           : cue.text.length > 4
             ? cue.text.replace("，", "，<br>")
             : cue.text;
+        elements.practicePhaseLabel.innerHTML = `<span>${cueMarkup}</span>`;
         elements.practicePhaseLabel.parentElement.classList.toggle("is-compact", completed || cue.text.length <= 4);
         elements.practiceCount.textContent =
           completed
@@ -14368,7 +14418,10 @@
         let actionLabel = "开始";
         let actionIcon = "play";
         let continueStyle = false;
-        if (state.practiceRunning) {
+        if (state.practiceStarting) {
+          actionLabel = "准备";
+          actionIcon = "play";
+        } else if (state.practiceRunning) {
           actionLabel = "暂停";
           actionIcon = "pause";
         } else if (!feedCanRun) {
@@ -14392,7 +14445,7 @@
         elements.practiceToggle.classList.toggle("is-continue", continueStyle);
         elements.practiceToggle.classList.toggle("is-running", state.practiceRunning);
         elements.practiceToggle.setAttribute("aria-label", actionLabel);
-        elements.practiceToggle.disabled = !feedCanRun;
+        elements.practiceToggle.disabled = !feedCanRun || state.practiceStarting;
         renderNursingPracticeCard();
       }
 
@@ -14498,6 +14551,7 @@
           const config = getNursingPracticeConfig();
           state.practiceStepRemainingMs = config.phases[0].seconds * 1000;
         }
+        preloadNursingPracticeAudio();
         showView("nursing-practice");
         renderNursingPractice();
       }
@@ -14508,7 +14562,8 @@
         renderTimer();
       }
 
-      function startOrResumeNursingPractice() {
+      async function startOrResumeNursingPractice() {
+        if (state.practiceStarting) return;
         if (!state.activeSide || state.timerEnded) {
           showToast("请先继续亲喂");
           return;
@@ -14528,11 +14583,15 @@
           state.practiceStepRemainingMs = config.phases[0].seconds * 1000;
           state.practiceAnimationVersion += 1;
         }
+        const cue = getNursingPracticeCue();
+        state.practiceStarting = true;
+        renderNursingPractice();
+        await playNursingPracticeAudio(cue.audio);
+        state.practiceStarting = false;
+        if (!state.practiceSessionActive) return;
         state.practiceRunning = true;
         state.practiceLastTickAt = performance.now();
         renderNursingPractice();
-        const cue = getNursingPracticeCue();
-        playNursingPracticeAudio(cue.audio);
       }
 
       function pauseNursingPractice() {
