@@ -1434,7 +1434,7 @@
       box-shadow: none;
     }
 
-    /* 喂奶小练习 */
+    /* 亲喂轻练 */
     #nursingPracticeView {
       --practice-accent: #e95886;
       --practice-accent-2: #c73e70;
@@ -1475,9 +1475,30 @@
       box-shadow: 0 0 0 4px rgba(145, 130, 139, 0.11);
     }
 
+    .practice-context-return {
+      min-width: 0;
+      min-height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      color: inherit;
+      background: transparent;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .practice-context-return:focus-visible {
+      outline: 2px solid var(--practice-ring);
+      outline-offset: 2px;
+    }
+
     .practice-context-copy {
       min-width: 0;
-      flex: 1 1 auto;
       display: flex;
       align-items: baseline;
       gap: 6px;
@@ -1755,7 +1776,7 @@
       to { transform: scale(0.92); }
     }
 
-    /* 喂奶小练习：计时卡片与丰富动画 */
+    /* 亲喂轻练：计时卡片与丰富动画 */
     .hero-practice-carousel {
       position: relative;
       margin-top: 8px;
@@ -1830,6 +1851,11 @@
       height: 46px;
       display: grid;
       place-items: center;
+    }
+
+    .hero-practice-mascot svg {
+      width: 38px;
+      height: 38px;
     }
 
     .hero-practice-mascot > span.is-expanding {
@@ -1907,17 +1933,18 @@
       display: flex;
       align-items: baseline;
       gap: 5px;
-      white-space: nowrap;
     }
 
     .hero-practice-phase strong {
       color: var(--practice-accent);
-      font-size: 12px;
+      font-size: 10.5px;
+      line-height: 1.3;
     }
 
     .hero-practice-phase span {
       color: #74666d;
       font-size: 9.5px;
+      white-space: nowrap;
     }
 
     .hero-practice-phase b {
@@ -2006,7 +2033,7 @@
     }
 
     .practice-rich-stage {
-      min-height: 580px;
+      min-height: 700px;
       padding: 16px 15px 18px;
       border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 29px;
@@ -2024,25 +2051,46 @@
     }
 
     .practice-switch-chip {
-      height: 27px;
-      padding: 0 10px;
-      border: 1px solid rgba(112, 86, 103, 0.1);
+      height: 34px;
+      padding: 0 11px 0 10px;
+      border: 1px solid rgba(112, 86, 103, 0.14);
       border-radius: 99px;
-      color: #65576f;
-      background: rgba(255, 255, 255, 0.76);
+      color: #4e4054;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(88, 60, 83, 0.07);
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 9.5px;
-      font-weight: 700;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 750;
       cursor: pointer;
     }
 
-    .practice-switch-chip i {
-      color: #a58f9b;
-      font-size: 12px;
-      font-style: normal;
+    .practice-switch-icon {
+      width: 16px;
+      height: 16px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--practice-accent);
+      font-size: 13px;
       line-height: 1;
+    }
+
+    .practice-switch-icon svg {
+      width: 16px;
+      height: 16px;
+      overflow: visible;
+    }
+
+    .practice-switch-glyph {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      color: var(--practice-accent);
     }
 
     .practice-round {
@@ -2053,7 +2101,7 @@
     }
 
     .practice-rich-heading {
-      margin-top: 8px;
+      margin-top: 11px;
       text-align: center;
     }
 
@@ -2066,12 +2114,18 @@
     }
 
     .practice-rich-heading h2 {
-      margin: 4px 0 0;
+      max-width: 310px;
+      margin: 5px auto 0;
       color: var(--practice-accent);
-      font-size: 28px;
-      line-height: 1.2;
+      font-size: 27px;
+      line-height: 1.28;
       font-weight: 780;
       letter-spacing: 0.01em;
+    }
+
+    .practice-rich-heading.is-compact h2 {
+      font-size: 38px;
+      line-height: 1.1;
     }
 
     .practice-rich-timer {
@@ -2084,7 +2138,7 @@
 
     .practice-rich-timer strong {
       color: #40354a;
-      font-size: 55px;
+      font-size: 49px;
       line-height: 1.05;
       font-weight: 780;
       font-variant-numeric: tabular-nums;
@@ -2096,12 +2150,70 @@
       font-weight: 650;
     }
 
+    .practice-rich-motion {
+      position: relative;
+    }
+
     .practice-rich-scene {
       position: relative;
       height: 245px;
       display: grid;
       place-items: center;
-      margin-top: 1px;
+      margin-top: 0;
+    }
+
+    .practice-center-action {
+      position: absolute;
+      z-index: 12;
+      left: 50%;
+      top: 50%;
+      width: 92px;
+      height: 92px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #fff;
+      background: linear-gradient(145deg, var(--practice-accent), var(--practice-accent-2));
+      box-shadow:
+        0 12px 28px var(--practice-button-shadow),
+        0 0 0 7px rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      line-height: 1.1;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .practice-center-action svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .practice-center-action.is-continue {
+      color: var(--practice-accent);
+      border: 2px solid var(--practice-accent);
+      background: #fff;
+      box-shadow:
+        0 12px 28px var(--practice-shadow),
+        0 0 0 7px rgba(255, 255, 255, 0.78);
+    }
+
+    .practice-center-action:disabled {
+      opacity: 0.46;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .practice-rich-stage.is-kegel .practice-center-action {
+      top: 41%;
     }
 
     .practice-scene-ribbon {
@@ -2170,6 +2282,65 @@
       font-size: 8.5px;
       font-weight: 700;
       white-space: nowrap;
+    }
+
+    .pelvic-character {
+      width: 280px;
+      height: 218px;
+      transform: translateY(12px);
+    }
+
+    .pelvic-character svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .pelvic-sling {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .practice-character.is-contracting .pelvic-sling {
+      animation: pelvicTighten var(--phase-seconds) ease-in-out both;
+    }
+
+    .practice-character.is-expanding .pelvic-sling {
+      animation: pelvicRelax var(--phase-seconds) ease-in-out both;
+    }
+
+    .pelvic-inward-arrows {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+    }
+
+    .practice-character.is-contracting .pelvic-inward-arrows {
+      animation: pelvicArrowsIn var(--phase-seconds) ease-in-out both;
+    }
+
+    .practice-character.is-expanding .pelvic-inward-arrows {
+      animation: pelvicArrowsOut var(--phase-seconds) ease-in-out both;
+    }
+
+    @keyframes pelvicTighten {
+      from { transform: scaleX(1) translateY(0); }
+      to { transform: scaleX(0.72) translateY(-19px); }
+    }
+
+    @keyframes pelvicRelax {
+      from { transform: scaleX(0.72) translateY(-19px); }
+      to { transform: scaleX(1) translateY(0); }
+    }
+
+    @keyframes pelvicArrowsIn {
+      from { opacity: 0.2; transform: translateY(7px) scale(0.94); }
+      to { opacity: 1; transform: translateY(-5px) scale(1); }
+    }
+
+    @keyframes pelvicArrowsOut {
+      from { opacity: 1; transform: translateY(-5px) scale(1); }
+      to { opacity: 0; transform: translateY(7px) scale(0.94); }
     }
 
     .lift-character .character-stage {
@@ -2373,6 +2544,14 @@
       background: var(--practice-accent);
     }
 
+    .practice-rich-stage.is-kegel .practice-phase-dots {
+      gap: 5px;
+    }
+
+    .practice-rich-stage.is-kegel .practice-phase-dots i {
+      width: 13px;
+    }
+
     .practice-rich-stage .practice-safety {
       width: max-content;
       max-width: 100%;
@@ -2493,6 +2672,11 @@
       place-items: center;
       font-size: 18px;
       font-weight: 700;
+    }
+
+    .practice-icon-badge svg {
+      width: 25px;
+      height: 25px;
     }
 
     .practice-recent-card strong,
@@ -8183,13 +8367,13 @@
             <path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"></path>
           </svg>
         </button>
-        <button class="nursing-practice-entry" id="nursingPracticeEntry" type="button" aria-label="打开喂奶小练习" hidden>
+        <button class="nursing-practice-entry" id="nursingPracticeEntry" type="button" aria-label="打开亲喂轻练" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3.5l1.7 4.2 4.5.4-3.4 2.9 1 4.4-3.8-2.3-3.8 2.3 1-4.4-3.4-2.9 4.5-.4z"></path>
             <circle cx="5.3" cy="17.4" r="1.4"></circle>
             <circle cx="18.8" cy="6.1" r="1.2"></circle>
           </svg>
-          <span id="nursingPracticeEntryLabel">小练习</span>
+          <span id="nursingPracticeEntryLabel">亲喂轻练</span>
         </button>
       </div>
     </header>
@@ -8705,52 +8889,48 @@
     <section class="view" id="nursingPracticeView" hidden>
       <div class="scroll">
         <div class="practice-context" id="practiceContext">
-          <i class="practice-context-dot" aria-hidden="true"></i>
-          <div class="practice-context-copy">
-            <strong id="practiceContextTitle">左侧亲喂中</strong>
-            <span id="practiceContextTime">00:00</span>
-          </div>
+          <button class="practice-context-return" id="practiceContextReturn" type="button" aria-label="返回亲喂计时">
+            <i class="practice-context-dot" aria-hidden="true"></i>
+            <span class="practice-context-copy">
+              <strong id="practiceContextTitle">左侧亲喂中</strong>
+              <span id="practiceContextTime">00:00</span>
+            </span>
+          </button>
           <button class="practice-voice" id="practiceVoiceToggle" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 10v4h4l5 4V6L8 10H4z"></path>
               <path d="M16 9c1.7 1.7 1.7 4.3 0 6"></path>
               <path d="M19 6c3.1 3.1 3.1 8.9 0 12"></path>
             </svg>
-            <span id="practiceVoiceText">轻声口令 · 关</span>
+            <span id="practiceVoiceText">口令 · 关</span>
           </button>
         </div>
         <section class="practice-stage practice-rich-stage" id="practiceStage">
           <div class="practice-rich-top">
-            <button class="practice-switch-chip" id="practiceSwitchButton" type="button">
+            <button class="practice-switch-chip" id="practiceSwitchButton" type="button" aria-label="切换练习">
+              <span class="practice-switch-icon" id="practiceSwitchIcon" aria-hidden="true"></span>
               <span id="practiceTitle">腹式呼吸</span>
-              <i aria-hidden="true">⌄</i>
+              <svg class="practice-switch-glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 8h14m0 0-4-4m4 4-4 4M20 16H6m0 0 4 4m-4-4 4-4"></path>
+              </svg>
             </button>
             <span class="practice-round" id="practiceProgressLabel">第 1 轮</span>
           </div>
           <div class="practice-rich-heading">
-            <small id="practiceDurationLabel">持续循环</small>
-            <h2 id="practicePhaseLabel" aria-live="polite">慢慢打开</h2>
+            <small id="practiceDurationLabel">轻柔跟练</small>
+            <h2 id="practicePhaseLabel" aria-live="polite">鼻子慢慢吸气，腹部轻轻鼓起。</h2>
             <div class="practice-rich-timer">
               <strong id="practiceCount">4</strong>
               <span id="practiceCountUnit">秒</span>
             </div>
           </div>
-          <div class="practice-rich-scene" id="practiceScene"></div>
-          <div class="practice-coach" id="practiceCoach">
-            <span>小教练</span>
-            <p id="practiceCoachText">吸气，让气息来到肋骨两侧。</p>
-          </div>
-          <div class="practice-loop-note">
-            <b aria-hidden="true">∞</b>
-            <span>持续循环，跟着当下节奏就好</span>
+          <div class="practice-rich-motion">
+            <div class="practice-rich-scene" id="practiceScene"></div>
+            <button class="practice-center-action" id="practiceToggle" type="button">开始练习</button>
           </div>
           <div class="practice-phase-dots" id="practicePhaseDots" aria-hidden="true"></div>
-          <p class="practice-safety">不建议憋气，也不需要做到标准幅度；如有不适请随时停下。</p>
+          <p class="practice-safety" id="practiceSafetyText">自然呼吸，不需要憋气；如有不适请随时停下。</p>
         </section>
-      </div>
-      <div class="cta-dock practice-dock" id="practiceDock">
-        <button class="primary-button" id="practiceToggle" type="button">开始练习</button>
-        <button class="practice-switch-button" id="practiceOpenPicker" type="button">切换练习</button>
       </div>
     </section>
 
@@ -9751,30 +9931,37 @@
         crying: "哭闹难安抚",
         unsure: "说不准"
       };
+      const FULL_CUE_CYCLES = 3;
+      const KEGEL_REPETITIONS = 10;
       const NURSING_PRACTICES = {
         breathing: {
           label: "腹式呼吸",
-          shortDescription: "顺着呼吸，慢慢打开和收拢",
-          durationLabel: "持续循环",
+          shortDescription: "慢吸慢呼，让肩膀放松",
+          guidanceLabel: "轻柔跟练",
           icon: "🌸",
           iconBackground: "#ffe8e3",
           progressNoun: "轮",
+          repeatCount: null,
+          fullCueCycles: FULL_CUE_CYCLES,
           phases: [
             {
-              label: "慢慢打开",
-              seconds: 4,
+              seconds: 5,
               motion: "expanding",
-              audio: "breathing-in",
-              coach: "吸气，让气息来到肋骨两侧。"
+              fullText: "鼻子慢慢吸气，腹部轻轻鼓起。",
+              shortText: "慢吸",
+              fullAudio: "breathing-full-in",
+              shortAudio: "breathing-in"
             },
             {
-              label: "慢慢收拢",
               seconds: 6,
               motion: "contracting",
-              audio: "breathing-out",
-              coach: "呼气，慢慢收拢，不用用力。"
+              fullText: "嘴巴慢慢呼气，腹部轻轻收回。",
+              shortText: "慢呼",
+              fullAudio: "breathing-full-out",
+              shortAudio: "breathing-out"
             }
           ],
+          safety: "自然呼吸，不需要憋气；如有不适请随时停下。",
           colors: {
             accent: "#ef6962",
             accent2: "#dc5358",
@@ -9787,27 +9974,32 @@
         },
         kegel: {
           label: "凯格尔",
-          shortDescription: "轻轻收紧，再完全放松",
-          durationLabel: "持续循环",
-          icon: "🪜",
+          shortDescription: "向内收紧、向上提，再放松",
+          guidanceLabel: `盆底肌训练 · 一组 ${KEGEL_REPETITIONS} 次`,
+          icon: "pelvic",
           iconBackground: "#e5f7f0",
           progressNoun: "次",
+          repeatCount: KEGEL_REPETITIONS,
+          fullCueCycles: FULL_CUE_CYCLES,
           phases: [
             {
-              label: "轻轻收紧",
-              seconds: 5,
+              seconds: 4,
               motion: "contracting",
-              audio: "kegel-tighten",
-              coach: "轻轻向上提，保持自然呼吸。"
+              fullText: "向内收紧、向上提，别屏气。",
+              shortText: "收紧",
+              fullAudio: "kegel-full-tighten",
+              shortAudio: "kegel-tighten"
             },
             {
-              label: "慢慢放松",
-              seconds: 10,
+              seconds: 5,
               motion: "expanding",
-              audio: "kegel-relax",
-              coach: "完全放松，让身体慢慢沉下来。"
+              fullText: "慢慢放松盆底肌，不要向下用力。",
+              shortText: "放松",
+              fullAudio: "kegel-full-relax",
+              shortAudio: "kegel-relax"
             }
           ],
+          safety: "只收紧盆底，不夹臀部、大腿或腹部；有疼痛或不适请停下。",
           colors: {
             accent: "#279780",
             accent2: "#197463",
@@ -9815,73 +10007,7 @@
             shadow: "rgba(39, 151, 128, 0.19)",
             soft: "rgba(39, 151, 128, 0.1)",
             buttonShadow: "rgba(25, 116, 99, 0.26)",
-            stage: "linear-gradient(180deg, #f8fffc, #fff 62%, #f2fbf8)"
-          }
-        },
-        shoulders: {
-          label: "肩颈放松",
-          shortDescription: "坐着就能完成的轻柔舒展",
-          durationLabel: "持续循环",
-          icon: "☁️",
-          iconBackground: "#eee9ff",
-          progressNoun: "组",
-          phases: [
-            {
-              label: "放松肩膀",
-              seconds: 15,
-              motion: "contracting",
-              audio: "relax-shoulders",
-              coach: "肩膀放松，慢慢沉下来。"
-            },
-            {
-              label: "轻轻呼气",
-              seconds: 15,
-              motion: "expanding",
-              audio: null,
-              coach: "轻轻呼气，让身体再松一点。"
-            }
-          ],
-          colors: {
-            accent: "#7967c8",
-            accent2: "#5f4dad",
-            ring: "rgba(121, 103, 200, 0.3)",
-            shadow: "rgba(121, 103, 200, 0.18)",
-            soft: "rgba(121, 103, 200, 0.1)",
-            buttonShadow: "rgba(95, 77, 173, 0.24)",
-            stage: "linear-gradient(180deg, #fbf9ff, #fff 62%, #f6f2ff)"
-          }
-        },
-        ankles: {
-          label: "脚踝活动",
-          shortDescription: "勾勾脚尖，让下肢放松下来",
-          durationLabel: "持续循环",
-          icon: "🦶",
-          iconBackground: "#fff0dc",
-          progressNoun: "组",
-          phases: [
-            {
-              label: "轻轻勾脚",
-              seconds: 15,
-              motion: "expanding",
-              audio: "relax-toes",
-              coach: "脚尖轻轻回勾，再慢慢放松。"
-            },
-            {
-              label: "转动脚踝",
-              seconds: 15,
-              motion: "contracting",
-              audio: "relax-ankles",
-              coach: "慢慢转动脚踝，让身体放松下来。"
-            }
-          ],
-          colors: {
-            accent: "#d99337",
-            accent2: "#b87523",
-            ring: "rgba(217, 147, 55, 0.3)",
-            shadow: "rgba(217, 147, 55, 0.18)",
-            soft: "rgba(217, 147, 55, 0.1)",
-            buttonShadow: "rgba(184, 117, 35, 0.22)",
-            stage: "linear-gradient(180deg, #fff9ef, #fff 62%, #fff4df)"
+            stage: "linear-gradient(180deg, #f4fcf9 0%, #fff 61%, #f1faf7 100%)"
           }
         }
       };
@@ -9906,7 +10032,7 @@
           defaults.forEach((mode) => {
             if (!modes.includes(mode)) modes.push(mode);
           });
-          return modes.slice(0, 4);
+          return modes.slice(0, 2);
         } catch (error) {
           return defaults;
         }
@@ -10467,12 +10593,14 @@
         activeTimerEffectiveTotal: $("#activeTimerEffectiveTotal"),
         activeTimerCurrentSide: $("#activeTimerCurrentSide"),
         practiceContext: $("#practiceContext"),
+        practiceContextReturn: $("#practiceContextReturn"),
         practiceContextTitle: $("#practiceContextTitle"),
         practiceContextTime: $("#practiceContextTime"),
         practiceVoiceToggle: $("#practiceVoiceToggle"),
         practiceVoiceText: $("#practiceVoiceText"),
         practiceStage: $("#practiceStage"),
         practiceSwitchButton: $("#practiceSwitchButton"),
+        practiceSwitchIcon: $("#practiceSwitchIcon"),
         practiceTitle: $("#practiceTitle"),
         practiceDurationLabel: $("#practiceDurationLabel"),
         practicePhaseLabel: $("#practicePhaseLabel"),
@@ -10480,12 +10608,9 @@
         practiceCountUnit: $("#practiceCountUnit"),
         practiceProgressLabel: $("#practiceProgressLabel"),
         practiceScene: $("#practiceScene"),
-        practiceCoach: $("#practiceCoach"),
-        practiceCoachText: $("#practiceCoachText"),
         practicePhaseDots: $("#practicePhaseDots"),
         practiceToggle: $("#practiceToggle"),
-        practiceDock: $("#practiceDock"),
-        practiceOpenPicker: $("#practiceOpenPicker"),
+        practiceSafetyText: $("#practiceSafetyText"),
         practicePickerOverlay: $("#practicePickerOverlay"),
         practicePickerClose: $("#practicePickerClose"),
         practiceRecentGrid: $("#practiceRecentGrid"),
@@ -10621,7 +10746,7 @@
         practiceRunning: false,
         practiceCompleted: false,
         practiceStepIndex: 0,
-        practiceStepRemainingMs: 4000,
+        practiceStepRemainingMs: 5000,
         practiceLastTickAt: 0,
         practiceSoundEnabled: false,
         practiceAnimationVersion: 0,
@@ -13973,6 +14098,17 @@
         };
       }
 
+      function getNursingPracticeCue(mode = state.practiceMode, stepIndex = state.practiceStepIndex) {
+        const config = getNursingPracticeConfig(mode);
+        const stepState = getNursingPracticeStepState(mode, stepIndex);
+        const useFullCue = stepState.cycleIndex <= config.fullCueCycles;
+        return {
+          ...stepState,
+          text: useFullCue ? stepState.phase.fullText : stepState.phase.shortText,
+          audio: useFullCue ? stepState.phase.fullAudio : stepState.phase.shortAudio
+        };
+      }
+
       function stopNursingPracticeVoice() {
         if (!activeNursingPracticeAudio) return;
         activeNursingPracticeAudio.pause();
@@ -14009,8 +14145,8 @@
         }
         renderNursingPractice();
         if (state.practiceSoundEnabled) {
-          const stepState = getNursingPracticeStepState();
-          playNursingPracticeAudio(state.practiceRunning ? stepState.phase.audio : "voice-on");
+          const cue = getNursingPracticeCue();
+          playNursingPracticeAudio(state.practiceRunning ? cue.audio : "voice-on");
         }
       }
 
@@ -14032,27 +14168,43 @@
         elements.topbarActions.hidden = true;
       }
 
+      function renderNursingPracticeIcon(mode) {
+        if (mode !== "kegel") return getNursingPracticeConfig(mode).icon;
+        return `<svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="8" cy="13" r="2.8" fill="none" stroke="#279780" stroke-width="2.1"></circle>
+          <circle cx="32" cy="13" r="2.8" fill="none" stroke="#279780" stroke-width="2.1"></circle>
+          <path d="M8 13C12 31 28 31 32 13" fill="none" stroke="#279780" stroke-width="4" stroke-linecap="round"></path>
+          <path d="M16 10l4-4 4 4M20 6v11" fill="none" stroke="#197463" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>`;
+      }
+
       function renderPracticeCharacterMarkup(mode, motion, active, paused) {
         const config = getNursingPracticeConfig(mode);
         const stateClass = `${active ? ` is-${motion}` : ""}${paused ? " is-paused" : ""}`;
         if (mode === "kegel") {
-          return `<div class="practice-character lift-character${stateClass}">
-            <div class="character-stage">
-              <div class="lift-track"><div class="lift-cab character-motion">↑</div></div>
-            </div>
-            <span class="practice-character-copy">轻轻向上提</span>
-          </div>`;
-        }
-        if (mode === "shoulders") {
-          return `<div class="practice-character cloud-character${stateClass}">
-            <div class="character-stage"><div class="cloud-shape character-motion">松</div></div>
-            <span class="practice-character-copy">肩膀慢慢放松</span>
-          </div>`;
-        }
-        if (mode === "ankles") {
-          return `<div class="practice-character foot-character${stateClass}">
-            <div class="character-stage"><div class="foot-illustration character-motion">🦶</div></div>
-            <span class="practice-character-copy">脚尖轻轻动一动</span>
+          return `<div class="practice-character pelvic-character${stateClass}">
+            <svg viewBox="0 0 320 230" aria-hidden="true">
+              <circle cx="160" cy="118" r="104" fill="#f3fcf9" stroke="#d8f2e9" stroke-width="2"></circle>
+              <circle cx="160" cy="118" r="83" fill="none" stroke="#dff5ee" stroke-width="2" stroke-dasharray="4 8"></circle>
+              <path d="M88 62C112 38 208 38 232 62" fill="none" stroke="#d1eee4" stroke-width="8" stroke-linecap="round"></path>
+              <g class="pelvic-sling">
+                <circle cx="70" cy="111" r="10" fill="#fff" stroke="#279780" stroke-width="3"></circle>
+                <circle cx="250" cy="111" r="10" fill="#fff" stroke="#279780" stroke-width="3"></circle>
+                <path d="M70 111C97 170 223 170 250 111" fill="none" stroke="#cceee3" stroke-width="19" stroke-linecap="round"></path>
+                <path d="M70 111C98 151 222 151 250 111" fill="none" stroke="#279780" stroke-width="12" stroke-linecap="round"></path>
+                <path d="M85 115C110 141 210 141 235 115" fill="none" stroke="#8fd5c4" stroke-width="3" stroke-linecap="round"></path>
+              </g>
+              <g class="pelvic-inward-arrows">
+                <path d="M91 139C101 122 117 111 133 107" fill="none" stroke="#197463" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M133 107L122 107L129 116Z" fill="#197463"></path>
+                <path d="M229 139C219 122 203 111 187 107" fill="none" stroke="#197463" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M187 107L198 107L191 116Z" fill="#197463"></path>
+                <path d="M112 153C122 144 132 139 142 137" fill="none" stroke="#197463" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M142 137L132 134L136 144Z" fill="#197463"></path>
+                <path d="M208 153C198 144 188 139 178 137" fill="none" stroke="#197463" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M178 137L188 134L184 144Z" fill="#197463"></path>
+              </g>
+            </svg>
           </div>`;
         }
         return `<div class="practice-character breath-character${stateClass}">
@@ -14066,19 +14218,13 @@
               <ellipse cx="120" cy="57" rx="29" ry="49" transform="rotate(300 120 120)" fill="#ffd1c2" stroke="${config.colors.accent}" stroke-width="2.5"></ellipse>
             </g>
             <circle cx="120" cy="120" r="47" fill="#fff1b6" stroke="#efb955" stroke-width="3"></circle>
-            <circle cx="104" cy="113" r="4" fill="#5e483d"></circle>
-            <circle cx="136" cy="113" r="4" fill="#5e483d"></circle>
-            <path d="M106 130c8 8 20 8 28 0" fill="none" stroke="#da7169" stroke-width="3" stroke-linecap="round"></path>
-            <circle cx="96" cy="126" r="5" fill="#f4a7a2" opacity=".65"></circle>
-            <circle cx="144" cy="126" r="5" fill="#f4a7a2" opacity=".65"></circle>
           </svg>
-          <span class="practice-character-copy">像花苞一样呼吸</span>
         </div>`;
       }
 
       function renderNursingPracticeCard() {
         const config = getNursingPracticeConfig();
-        const stepState = getNursingPracticeStepState();
+        const cue = getNursingPracticeCue();
         const colors = config.colors;
         const feedActive = Boolean(state.activeSide && !state.timerEnded);
         const feedCanRun = feedActive && !state.paused;
@@ -14091,19 +14237,22 @@
         carousel.style.setProperty("--practice-button-shadow", colors.buttonShadow);
         elements.practiceCardTitle.textContent = config.label;
         elements.practiceCardRound.textContent =
-          `第 ${stepState.cycleIndex} ${config.progressNoun}`;
-        elements.practiceCardPhase.textContent = stepState.phase.label;
+          state.practiceCompleted ? "已完成" : `第 ${cue.cycleIndex} ${config.progressNoun}`;
+        elements.practiceCardPhase.textContent =
+          state.practiceCompleted ? "一组完成" : cue.text;
         elements.practiceCardCount.textContent =
-          String(Math.max(1, Math.ceil(state.practiceStepRemainingMs / 1000)));
-        elements.practiceCardMascot.textContent = config.icon;
-        elements.practiceCardMascot.style.setProperty("--phase-seconds", `${stepState.phase.seconds}s`);
+          state.practiceCompleted
+            ? "0"
+            : String(Math.max(1, Math.ceil(state.practiceStepRemainingMs / 1000)));
+        elements.practiceCardMascot.innerHTML = renderNursingPracticeIcon(state.practiceMode);
+        elements.practiceCardMascot.style.setProperty("--phase-seconds", `${cue.phase.seconds}s`);
         const mascotKey = `${state.practiceMode}:${state.practiceAnimationVersion}`;
         if (elements.heroPracticeSlide.dataset.mascotKey !== mascotKey) {
           elements.heroPracticeSlide.dataset.mascotKey = mascotKey;
           elements.practiceCardMascot.classList.remove("is-expanding", "is-contracting");
           if (state.practiceSessionActive) {
             void elements.practiceCardMascot.offsetWidth;
-            elements.practiceCardMascot.classList.add(`is-${stepState.phase.motion}`);
+            elements.practiceCardMascot.classList.add(`is-${cue.phase.motion}`);
           }
         }
         elements.practiceCardMascot.classList.toggle("is-paused", !state.practiceRunning || state.paused);
@@ -14116,14 +14265,16 @@
           ? "暂停"
           : !feedCanRun
             ? "暂停中"
-            : state.practiceSessionActive ? "继续" : "开始";
+            : state.practiceCompleted
+              ? "再来一组"
+              : state.practiceSessionActive ? "继续" : "开始";
         elements.practiceCardToggle.disabled = !feedCanRun;
       }
 
       function renderNursingPractice() {
         const config = getNursingPracticeConfig();
-        const stepState = getNursingPracticeStepState();
-        const phaseIndex = stepState.phaseIndex;
+        const cue = getNursingPracticeCue();
+        const completed = state.practiceCompleted;
         const feedActive = Boolean(state.activeSide && !state.timerEnded);
         const feedCanRun = feedActive && !state.paused;
         const sums = sumDurations();
@@ -14144,59 +14295,103 @@
             ? `${SIDE_LABELS[state.activeSide]}亲喂已暂停`
             : `正在${SIDE_LABELS[state.activeSide]}亲喂`;
         elements.practiceContextTime.textContent = formatTime(sums.total);
+        elements.practiceContextReturn.setAttribute(
+          "aria-label",
+          `返回亲喂计时，当前${elements.practiceContextTitle.textContent} ${formatTime(sums.total)}`
+        );
         elements.practiceVoiceToggle.setAttribute("aria-pressed", String(state.practiceSoundEnabled));
         elements.practiceVoiceText.textContent =
           state.practiceSoundEnabled ? "口令 · 开" : "口令 · 关";
         elements.practiceTitle.textContent = config.label;
-        elements.practiceDurationLabel.textContent = "轻柔跟练";
-        elements.practicePhaseLabel.textContent = stepState.phase.label;
+        elements.practiceSwitchIcon.innerHTML = renderNursingPracticeIcon(state.practiceMode);
+        elements.practiceSwitchButton.setAttribute("aria-label", `切换练习，当前为${config.label}`);
+        elements.practiceStage.classList.toggle("is-kegel", state.practiceMode === "kegel");
+        elements.practiceDurationLabel.textContent = config.guidanceLabel;
+        elements.practicePhaseLabel.innerHTML = completed
+          ? "一组完成"
+          : cue.text.length > 4
+            ? cue.text.replace("，", "，<br>")
+            : cue.text;
+        elements.practicePhaseLabel.parentElement.classList.toggle("is-compact", completed || cue.text.length <= 4);
         elements.practiceCount.textContent =
-          String(Math.max(1, Math.ceil(state.practiceStepRemainingMs / 1000)));
-        elements.practiceCountUnit.textContent = "秒";
+          completed
+            ? String(config.repeatCount || 0)
+            : String(Math.max(1, Math.ceil(state.practiceStepRemainingMs / 1000)));
+        elements.practiceCountUnit.textContent = completed ? "次完成" : "秒";
         elements.practiceProgressLabel.textContent =
-          `第 ${stepState.cycleIndex} ${config.progressNoun}`;
-        elements.practiceCoachText.textContent = stepState.phase.coach;
+          completed
+            ? `已完成 ${config.repeatCount} / ${config.repeatCount} 次`
+            : config.repeatCount
+              ? `第 ${cue.cycleIndex} / ${config.repeatCount} 次`
+              : `第 ${cue.cycleIndex} ${config.progressNoun}`;
+        elements.practiceSafetyText.textContent = config.safety;
 
         const sceneKey = `${state.practiceMode}:${state.practiceAnimationVersion}`;
         if (elements.practiceScene.dataset.sceneKey !== sceneKey) {
           elements.practiceScene.dataset.sceneKey = sceneKey;
           elements.practiceScene.innerHTML = `
-            <svg class="practice-scene-ribbon" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 75 C75 5 135 115 208 62 C272 18 314 54 360 22" fill="none" stroke="${colors.accent}" stroke-width="4" stroke-linecap="round" opacity=".58"></path>
-              <path d="M0 91 C84 20 150 116 230 70 C285 38 324 59 360 40" fill="none" stroke="#c8b8ef" stroke-width="2.5" stroke-linecap="round" opacity=".6"></path>
-            </svg>
+            ${state.practiceMode === "breathing" ? `
+              <svg class="practice-scene-ribbon" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 75 C75 5 135 115 208 62 C272 18 314 54 360 22" fill="none" stroke="${colors.accent}" stroke-width="4" stroke-linecap="round" opacity=".58"></path>
+                <path d="M0 91 C84 20 150 116 230 70 C285 38 324 59 360 40" fill="none" stroke="#c8b8ef" stroke-width="2.5" stroke-linecap="round" opacity=".6"></path>
+              </svg>` : ""}
             ${renderPracticeCharacterMarkup(
               state.practiceMode,
-              stepState.phase.motion,
-              state.practiceSessionActive,
-              !state.practiceRunning || state.paused
+              cue.phase.motion,
+              state.practiceSessionActive && !completed,
+              !state.practiceRunning || state.paused || completed
             )}`;
         } else {
           const character = $(".practice-character", elements.practiceScene);
           if (character) {
-            character.classList.toggle("is-paused", !state.practiceRunning || state.paused);
+            character.classList.toggle("is-paused", !state.practiceRunning || state.paused || completed);
           }
         }
 
-        if (elements.practicePhaseDots.children.length !== config.phases.length) {
+        const dotCount = config.repeatCount || config.phases.length;
+        if (elements.practicePhaseDots.children.length !== dotCount) {
           elements.practicePhaseDots.replaceChildren();
-          for (let index = 0; index < config.phases.length; index += 1) {
+          for (let index = 0; index < dotCount; index += 1) {
             const dot = document.createElement("i");
             elements.practicePhaseDots.appendChild(dot);
           }
         }
         Array.from(elements.practicePhaseDots.children).forEach((dot, index) => {
-          dot.classList.toggle("is-on", index === phaseIndex);
+          const isOn = completed
+            ? true
+            : config.repeatCount
+              ? index === cue.cycleIndex - 1
+              : index === cue.phaseIndex;
+          dot.classList.toggle("is-on", isOn);
         });
 
+        let actionLabel = "开始";
+        let actionIcon = "play";
+        let continueStyle = false;
         if (state.practiceRunning) {
-          elements.practiceToggle.textContent = "暂停";
+          actionLabel = "暂停";
+          actionIcon = "pause";
         } else if (!feedCanRun) {
-          elements.practiceToggle.textContent = "先继续亲喂";
+          actionLabel = "先继续";
+          actionIcon = "play";
+        } else if (completed) {
+          actionLabel = "再来一组";
+          actionIcon = "play";
+        } else if (state.practiceSessionActive) {
+          actionLabel = "继续";
+          actionIcon = "play";
+          continueStyle = true;
         } else {
-          elements.practiceToggle.textContent =
-            state.practiceSessionActive ? "继续练习" : "开始练习";
+          actionLabel = "开始";
+          actionIcon = "play";
         }
+        const actionIconMarkup = actionIcon === "pause"
+          ? `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.2"></rect><rect x="14" y="4" width="4" height="16" rx="1.2"></rect></svg>`
+          : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c0-1 1.1-1.6 1.9-1.1l10 6.8c.8.5.8 1.7 0 2.2l-10 6.8c-.8.5-1.9-.1-1.9-1.1V5.2z"></path></svg>`;
+        elements.practiceToggle.innerHTML = `${actionIconMarkup}<span>${actionLabel}</span>`;
+        elements.practiceToggle.classList.toggle("is-continue", continueStyle);
+        elements.practiceToggle.classList.toggle("is-running", state.practiceRunning);
+        elements.practiceToggle.setAttribute("aria-label", actionLabel);
         elements.practiceToggle.disabled = !feedCanRun;
         renderNursingPracticeCard();
       }
@@ -14209,18 +14404,28 @@
         elements.practiceRecentGrid.innerHTML = recentModes.map((mode) => {
           const config = NURSING_PRACTICES[mode];
           const isCurrent = mode === state.practiceMode;
+          const statusText = isCurrent && state.practiceCompleted
+            ? "已完成"
+            : isCurrent && state.practiceSessionActive
+              ? "正在进行"
+              : config.shortDescription;
           return `<button class="practice-recent-card" type="button" data-practice-pick="${mode}">
-            <span class="practice-icon-badge" style="background:${config.iconBackground}">${config.icon}</span>
-            <span><strong>${config.label}</strong><small>${isCurrent && state.practiceSessionActive ? "正在进行" : config.shortDescription}</small></span>
+            <span class="practice-icon-badge" style="background:${config.iconBackground}">${renderNursingPracticeIcon(mode)}</span>
+            <span><strong>${config.label}</strong><small>${statusText}</small></span>
           </button>`;
         }).join("");
         elements.practicePickerList.innerHTML = modes.map(([mode, config]) => {
           const selected = mode === state.practiceMode;
+          const statusText = selected && state.practiceCompleted
+            ? "已完成"
+            : selected && state.practiceSessionActive
+              ? "进行中"
+              : "当前";
           return `<button class="practice-picker-row${selected ? " is-selected" : ""}" type="button" data-practice-pick="${mode}">
-            <span class="practice-icon-badge" style="background:${config.iconBackground}">${config.icon}</span>
+            <span class="practice-icon-badge" style="background:${config.iconBackground}">${renderNursingPracticeIcon(mode)}</span>
             <div><strong>${config.label}</strong><small>${config.shortDescription}</small></div>
             ${selected
-              ? `<span class="practice-current-tag">${state.practiceSessionActive ? "进行中" : "当前"}</span>`
+              ? `<span class="practice-current-tag">${statusText}</span>`
               : `<em aria-hidden="true">›</em>`}
           </button>`;
         }).join("");
@@ -14250,7 +14455,7 @@
         state.practiceRecentModes = [
           mode,
           ...(state.practiceRecentModes || []).filter((item) => item !== mode)
-        ].slice(0, 4);
+        ].slice(0, 2);
         persistNursingPracticeRecents();
         resetNursingPracticeSession();
         closePracticePicker();
@@ -14286,7 +14491,7 @@
 
       function openNursingPractice() {
         if (!state.activeSide || state.timerEnded) {
-          showToast("开始亲喂后再使用小练习");
+          showToast("开始亲喂后再使用亲喂轻练");
           return;
         }
         if (!state.practiceSessionActive) {
@@ -14297,6 +14502,12 @@
         renderNursingPractice();
       }
 
+      function returnToNursingTimer() {
+        if (state.view !== "nursing-practice") return;
+        showView("timer");
+        renderTimer();
+      }
+
       function startOrResumeNursingPractice() {
         if (!state.activeSide || state.timerEnded) {
           showToast("请先继续亲喂");
@@ -14305,6 +14516,9 @@
         if (state.paused) {
           showToast("亲喂恢复后再开始练习");
           return;
+        }
+        if (state.practiceCompleted) {
+          resetNursingPracticeSession();
         }
         if (!state.practiceSessionActive) {
           resetNursingPracticeSession();
@@ -14317,8 +14531,8 @@
         state.practiceRunning = true;
         state.practiceLastTickAt = performance.now();
         renderNursingPractice();
-        const step = getNursingPracticeStepState();
-        playNursingPracticeAudio(step.phase.audio);
+        const cue = getNursingPracticeCue();
+        playNursingPracticeAudio(cue.audio);
       }
 
       function pauseNursingPractice() {
@@ -14360,12 +14574,25 @@
         state.practiceStepRemainingMs -= delta;
         const config = getNursingPracticeConfig();
         while (state.practiceStepRemainingMs <= 0) {
+          const totalPhases = config.repeatCount
+            ? config.repeatCount * config.phases.length
+            : null;
+          if (totalPhases && state.practiceStepIndex + 1 >= totalPhases) {
+            state.practiceStepRemainingMs = 0;
+            state.practiceRunning = false;
+            state.practiceCompleted = true;
+            state.practiceLastTickAt = 0;
+            state.practiceAnimationVersion += 1;
+            stopNursingPracticeVoice();
+            renderNursingPractice();
+            return;
+          }
           const overflow = -state.practiceStepRemainingMs;
           state.practiceStepIndex += 1;
-          const nextState = getNursingPracticeStepState();
-          state.practiceStepRemainingMs = nextState.phase.seconds * 1000 + overflow;
+          const nextCue = getNursingPracticeCue();
+          state.practiceStepRemainingMs = nextCue.phase.seconds * 1000 + overflow;
           state.practiceAnimationVersion += 1;
-          playNursingPracticeAudio(nextState.phase.audio);
+          playNursingPracticeAudio(nextCue.audio);
         }
         renderNursingPractice();
       }
@@ -16724,7 +16951,7 @@
           elements.pageTitle.textContent = "母乳亲喂";
           elements.lastFeedText.textContent = currentLastFeedText;
         } else if (view === "nursing-practice") {
-          elements.pageTitle.textContent = "喂奶小练习";
+          elements.pageTitle.textContent = "亲喂轻练";
           elements.lastFeedText.textContent = "";
         } else if (view === "summary") {
           elements.pageTitle.textContent = "喂养总结";
@@ -16910,9 +17137,9 @@
       elements.practiceToggle.addEventListener("click", toggleCurrentNursingPractice);
       elements.practiceCardVoice.addEventListener("click", toggleNursingPracticeSound);
       elements.practiceVoiceToggle.addEventListener("click", toggleNursingPracticeSound);
+      elements.practiceContextReturn.addEventListener("click", returnToNursingTimer);
       elements.practiceCardPickerButton.addEventListener("click", openPracticePicker);
       elements.practiceSwitchButton.addEventListener("click", openPracticePicker);
-      elements.practiceOpenPicker.addEventListener("click", openPracticePicker);
       elements.practicePickerClose.addEventListener("click", closePracticePicker);
       elements.practicePickerOverlay.addEventListener("click", (event) => {
         if (event.target === elements.practicePickerOverlay) closePracticePicker();
@@ -17548,8 +17775,7 @@
         if (state.view === "profile") {
           leaveProfile();
         } else if (state.view === "nursing-practice") {
-          showView("timer");
-          renderTimer();
+          returnToNursingTimer();
         } else if (state.view === "formula-estimate") {
           showView("bottle");
         } else if (

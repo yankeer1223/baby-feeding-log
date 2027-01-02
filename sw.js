@@ -1,4 +1,4 @@
-const CACHE_NAME = "feeding-record-v69";
+const CACHE_NAME = "feeding-record-v73";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,13 +7,14 @@ const APP_SHELL = [
   "./icons/icon-180.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./audio/nursing-practice/breathing-full-in.m4a",
+  "./audio/nursing-practice/breathing-full-out.m4a",
   "./audio/nursing-practice/breathing-in.m4a",
   "./audio/nursing-practice/breathing-out.m4a",
+  "./audio/nursing-practice/kegel-full-tighten.m4a",
+  "./audio/nursing-practice/kegel-full-relax.m4a",
   "./audio/nursing-practice/kegel-tighten.m4a",
   "./audio/nursing-practice/kegel-relax.m4a",
-  "./audio/nursing-practice/relax-shoulders.m4a",
-  "./audio/nursing-practice/relax-toes.m4a",
-  "./audio/nursing-practice/relax-ankles.m4a",
   "./audio/nursing-practice/voice-on.m4a"
 ];
 
